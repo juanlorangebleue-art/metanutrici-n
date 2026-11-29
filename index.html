@@ -725,20 +725,20 @@ var MN = (function () {
     queso:{n:'queso fresco tipo Burgos light',p:12.5,c:3,f:4,t:['lacteo'],s:'Huevos y lácteos'},
     leche:{n:'leche semidesnatada',p:3.2,c:4.7,f:1.6,t:['lacteo'],s:'Huevos y lácteos'}
   };
-  // Raciones realistas por comida [mínimo, máximo] en gramos, pensadas en medidas caseras (1 plátano, medio aguacate, 1 o 2 latas).
+  // Raciones realistas por comida [mínimo, máximo] en gramos, pensadas en medidas caseras (1 plátano, 1 aguacate pequeño, 1 o 2 latas).
   // Así el menú nunca pide cantidades difíciles de comer: si faltan calorías, se añade un acompañamiento en vez de inflar un alimento.
   var BOUNDS = {
     pollo:[100,200], pavo:[80,180], ternera:[100,180], cerdo:[100,180], salmon:[100,170], merluza:[120,250], atun:[52,156], sardinas:[50,120], caballa:[60,125],
     claras:[60,250], tofu:[80,200], yogurp:[120,250], batido:[100,250], whey:[20,35], protveg:[20,35], soja:[150,300], leche:[150,300], queso:[60,150], guisante:[80,200],
     tortitas:[20,60], lentejas:[150,300], garbanzos:[120,300], alubias:[150,300], arroz:[40,110], pasta:[50,110], quinoa:[40,100], patata:[100,350], boniato:[100,300],
     avena:[30,80], pan:[30,120], platano:[80,150], manzana:[120,200], naranja:[130,220], kiwi:[70,150], frutosr:[60,150],
-    aove:[5,20], aguacate:[30,80], nueces:[10,30], almendras:[10,30], cacahuete:[10,25]
+    aove:[5,20], aguacate:[100,100], nueces:[10,30], almendras:[10,30], cacahuete:[10,25]
   };
   // En desayunos y tentempiés las raciones son menores.
   var BOUNDS_SLOT = {
     des:{pavo:[40,100], atun:[52,104], patata:[80,200], pan:[30,100], claras:[60,200], tofu:[80,150]},
     snk:{pavo:[40,80], atun:[52,104], pan:[25,70], yogurp:[100,200], batido:[80,200], claras:[60,150], queso:[50,120], avena:[25,60], soja:[150,250], garbanzos:[60,150],
-         platano:[60,150], manzana:[100,200], kiwi:[70,150], frutosr:[50,150], tortitas:[20,40], nueces:[5,25], almendras:[5,25], cacahuete:[5,20], aguacate:[20,60]}
+         platano:[60,150], manzana:[100,200], kiwi:[70,150], frutosr:[50,150], tortitas:[20,40], nueces:[5,25], almendras:[5,25], cacahuete:[5,20], aguacate:[100,100]}
   };
   function bounds(id, slot) { var o = BOUNDS_SLOT[slot] && BOUNDS_SLOT[slot][id]; return o || BOUNDS[id] || [10, 200]; }
   // Acompañamientos que se añaden solo cuando hacen falta calorías (pan o fruta de postre).
@@ -746,7 +746,7 @@ var MN = (function () {
   // Medidas caseras para leer el menú sin báscula.
   var UNITS = {huevo:[60,'huevo','huevos','m'], atun:[52,'lata','latas','f'], sardinas:[85,'lata','latas','f'], caballa:[85,'lata','latas','f'], platano:[120,'plátano','plátanos','m'],
     manzana:[170,'manzana','manzanas','f'], naranja:[180,'naranja','naranjas','f'], kiwi:[90,'kiwi','kiwis','m'], pan:[30,'rebanada','rebanadas','f'], tortitas:[10,'tortita','tortitas','f'],
-    yogurp:[125,'yogur','yogures','m'], aguacate:[160,'aguacate','aguacates','m'], aove:[10,'cucharada','cucharadas','f'], nueces:[5,'nuez','nueces','f'], cacahuete:[15,'cucharada','cucharadas','f'],
+    yogurp:[125,'yogur','yogures','m'], aguacate:[100,'aguacate pequeño','aguacates pequeños','m'], aove:[10,'cucharada','cucharadas','f'], nueces:[5,'nuez','nueces','f'], cacahuete:[15,'cucharada','cucharadas','f'],
     whey:[30,'cacito','cacitos','m'], protveg:[30,'cacito','cacitos','m'], leche:[250,'vaso','vasos','m'], soja:[250,'vaso','vasos','m']};
   // Pasos genéricos para las combinaciones automáticas, según cómo se cocina cada alimento.
   var COOK = {pollo:'Haz el pollo a la plancha con el aceite, 4 o 5 minutos por lado.', pavo:'Haz el pavo a la plancha, 3 minutos por lado.', ternera:'Haz la ternera a la plancha, 2 o 3 minutos por lado.',
@@ -785,7 +785,6 @@ var MN = (function () {
   function homeUnit(id, g) {
     var u = UNITS[id]; if (!u) return '';
     var r = Math.round(g / u[0] * 2) / 2, half = u[3] === 'f' ? 'media' : 'medio';
-    if (id === 'aguacate') return g <= 50 ? '¼ de aguacate' : (g <= 95 ? 'medio aguacate' : (g <= 135 ? '¾ de aguacate' : '1 aguacate'));
     if (r < 0.5) return '';
     if (r === 0.5) return half + ' ' + u[1];
     var n = Math.floor(r);
@@ -817,7 +816,7 @@ var MN = (function () {
      st:['Bate el huevo con las claras y una pizca de sal.','Cuaja la tortilla en una sartén con el aceite, 2 minutos por cada lado.','Tuesta el pan y acompaña con el tomate en rodajas o rallado.']},
     {id:'d2',slot:'des',n:'Porridge de avena con leche, proteína y frutos rojos',p:'whey',c:'avena',f:'almendras',fx:{leche:200,frutosr:80},k:'whey',cat:'lacteo',sup:1,min:8,
      st:['Cuece la avena con la leche 3 o 4 minutos a fuego medio, removiendo.','Aparta del fuego, deja templar un minuto y mezcla la proteína.','Sirve con los frutos rojos y las almendras troceadas.']},
-    {id:'d3',slot:'des',n:'Yogur proteico con avena, plátano y nueces',p:'yogurp',c:'avena',f:'nueces',fx:{platano:100},k:'yogur',cat:'lacteo',min:3,
+    {id:'d3',slot:'des',n:'Yogur proteico con avena, plátano y nueces',p:'yogurp',c:'avena',f:'nueces',fx:{platano:120},k:'yogur',cat:'lacteo',min:3,
      st:['Pon el yogur en un bol y añade la avena.','Corta el plátano en rodajas y trocea las nueces por encima.']},
     {id:'d4',slot:'des',n:'Tostadas integrales con pavo, aguacate y tomate',p:'pavo',c:'pan',f:'aguacate',fx:{tomate:80},k:'pavo',cat:'ave',min:7,
      st:['Tuesta el pan.','Haz el pavo a la plancha 2 minutos por lado (o usa fiambre de pavo con más del 90 % de carne).','Unta el aguacate machacado y termina con el pavo y el tomate en rodajas.']},
@@ -825,7 +824,7 @@ var MN = (function () {
      st:['Saltea los champiñones laminados con el aceite 4 minutos.','Añade el huevo y las claras batidos y remueve a fuego suave hasta que cuajen.','Sirve con el pan tostado.']},
     {id:'d6',slot:'des',n:'Tostadas con tofu revuelto, tomate y aguacate',p:'tofu',c:'pan',f:'aguacate',fx:{tomate:80},k:'tofu',cat:'vegetal',min:10,
      st:['Desmenuza el tofu con un tenedor y saltéalo 5 minutos con una pizca de cúrcuma, sal y pimienta.','Tuesta el pan y unta el aguacate.','Pon encima el tofu y el tomate en rodajas.']},
-    {id:'d7',slot:'des',n:'Porridge de avena con bebida de soja, plátano y crema de cacahuete',p:'soja',c:'avena',f:'cacahuete',fx:{platano:100},k:'soja',cat:'vegetal',vg:1,min:8,
+    {id:'d7',slot:'des',n:'Porridge de avena con bebida de soja, plátano y crema de cacahuete',p:'soja',c:'avena',f:'cacahuete',fx:{platano:120},k:'soja',cat:'vegetal',vg:1,min:8,
      st:['Cuece la avena con la bebida de soja 3 o 4 minutos, removiendo.','Sirve con el plátano en rodajas y la crema de cacahuete por encima.']},
     {id:'d8',slot:'des',n:'Batido de proteína vegetal con bebida de soja, plátano y crema de cacahuete',p:'protveg',c:'platano',f:'cacahuete',fx:{soja:250},k:'protveg',cat:'vegetal',sup:1,vg:1,min:3,
      st:['Pon todo en la batidora con unos cubitos de hielo.','Bate 30 segundos y sírvelo al momento.']},
@@ -1127,6 +1126,35 @@ var MN = (function () {
     }
     return best;
   }
+  // Alimentos que se compran o se comen por piezas: siempre en unidades enteras (nada de media lata o medio yogur que sobre).
+  var WHOLE = {atun:52, sardinas:85, caballa:85, huevo:60, platano:120, manzana:170, naranja:180, kiwi:90, pan:30, tortitas:10, yogurp:125, aguacate:100};
+  function wholeOptions(id, slot) {
+    var u = WHOLE[id], b = bounds(id, slot), out = [];
+    for (var n = 1; n * u <= b[1] + u * 0.25; n++) if (n * u >= b[0] - u * 0.25) out.push(n * u);
+    return out.length ? out : [u];
+  }
+  function solveWhole(vars, slot, r) {
+    var W = [4, 4, 9], keys = ['p','c','f'];
+    var di = [], ci = [];
+    vars.forEach(function (id, i) { (WHOLE[id] ? di : ci).push(i); });
+    if (!di.length) return solveBounded(vars, slot, r);
+    var opts = di.map(function (i) { return wholeOptions(vars[i], slot); }), best = null;
+    var rec = function (k, chosen) {
+      if (k < di.length) { opts[k].forEach(function (g) { rec(k + 1, chosen.concat([g])); }); return; }
+      var rr = r.slice();
+      di.forEach(function (i, q) { keys.forEach(function (m, z) { rr[z] -= FOODS[vars[i]][m] * W[z] / 100 * chosen[q]; }); });
+      var x = new Array(vars.length), err;
+      di.forEach(function (i, q) { x[i] = chosen[q]; });
+      if (ci.length) {
+        var sub = solveBounded(ci.map(function (i) { return vars[i]; }), slot, rr);
+        if (!sub) return;
+        ci.forEach(function (i, q) { x[i] = sub.x[q]; }); err = sub.err;
+      } else { err = rr[0] * rr[0] + rr[1] * rr[1] + rr[2] * rr[2]; }
+      if (!best || err < best.err) best = {err: err, x: x};
+    };
+    rec(0, []);
+    return best;
+  }
   function sideOk(id, rec) {
     if ([rec.p, rec.c, rec.f].indexOf(id) >= 0 || rec.fx[id]) return false;
     if (!curD) return true;
@@ -1143,7 +1171,7 @@ var MN = (function () {
     Object.keys(rec.fx).forEach(function (id) { keys.forEach(function (m) { base[m] += FOODS[id][m] * rec.fx[id] / 100; }); });
     var r = keys.map(function (m, i) { return (target[m] - base[m]) * W[i]; });
     var tk = 4 * target.p + 4 * target.c + 9 * target.f;
-    var vars = [rec.p, rec.c, rec.f], best = solveBounded(vars, slot, r), side = null;
+    var vars = [rec.p, rec.c, rec.f], best = solveWhole(vars, slot, r), side = null;
     // Si la receta sola se queda corta (más de un 6 % de las calorías), prueba con pan o fruta de acompañamiento.
     var kOf = function (b, vs) { var k = 0; vs.forEach(function (id, i) { k += kcalOf({p: FOODS[id].p * b.x[i] / 100, c: FOODS[id].c * b.x[i] / 100, f: FOODS[id].f * b.x[i] / 100}); }); return k; };
     var baseK = kcalOf(base);
@@ -1151,14 +1179,14 @@ var MN = (function () {
       var base3 = vars, bestSide = null;
       (SIDES[slot] || []).forEach(function (sid) {
         if (!sideOk(sid, rec)) return;
-        var v2 = base3.concat([sid]), b2 = solveBounded(v2, slot, r);
+        var v2 = base3.concat([sid]), b2 = solveWhole(v2, slot, r);
         if (b2 && (!bestSide || b2.err < bestSide.b.err)) bestSide = {b: b2, sid: sid, v: v2};
       });
       // En desayunos y tentempiés se prefiere fruta antes que pan si ajusta casi igual.
       if (bestSide && bestSide.sid === 'pan' && slot !== 'pri') {
         (SIDES[slot] || []).forEach(function (sid) {
           if (sid === 'pan' || !sideOk(sid, rec)) return;
-          var b3 = solveBounded(base3.concat([sid]), slot, r);
+          var b3 = solveWhole(base3.concat([sid]), slot, r);
           if (b3 && b3.err < bestSide.b.err * 1.5 && b3.err < best.err * 0.7) bestSide = {b: b3, sid: sid, v: base3.concat([sid])};
         });
       }
@@ -1166,8 +1194,7 @@ var MN = (function () {
     }
     var items = [];
     if (best) vars.forEach(function (id, i) {
-      var g = Math.round(best.x[i] / 5) * 5;
-      if (id === 'atun' || id === 'sardinas' || id === 'caballa') g = Math.max(g, bounds(id, slot)[0]);
+      var g = WHOLE[id] ? Math.round(best.x[i]) : Math.round(best.x[i] / 5) * 5;
       if (g >= 5) items.push({id: id, g: g, side: id === side ? true : undefined});
     });
     Object.keys(rec.fx).forEach(function (id) { items.push({id: id, g: rec.fx[id], fixed: true}); });
@@ -1255,10 +1282,11 @@ var MN = (function () {
         var quick = d.tiempo === 'poco' && day < 5;
         var fast = function (r) { return !quick || (r.min || 20) <= 20; };
         var rules = [
-          function (r) { return fast(r) && (!want || catMatch(r, want)) && recent.indexOf(r.id) < 0 && row.indexOf(r.id) < 0 && usedK.indexOf(r.k) < 0 && !(r.sup && supToday) && (uses[r.id] || 0) < 2; },
-          function (r) { return fast(r) && (!want || catMatch(r, want)) && row.indexOf(r.id) < 0 && usedK.indexOf(r.k) < 0 && !(r.sup && supToday); },
+          function (r) { return fast(r) && (!want || catMatch(r, want)) && !(r.cat === 'roja' && roja >= 2) && recent.indexOf(r.id) < 0 && row.indexOf(r.id) < 0 && usedK.indexOf(r.k) < 0 && !(r.sup && supToday) && (uses[r.id] || 0) < 2; },
+          function (r) { return fast(r) && (!want || catMatch(r, want)) && !(r.cat === 'roja' && roja >= 2) && row.indexOf(r.id) < 0 && usedK.indexOf(r.k) < 0 && !(r.sup && supToday); },
           function (r) { return fast(r) && !(r.cat === 'roja' && roja >= 2) && recent.indexOf(r.id) < 0 && row.indexOf(r.id) < 0 && usedK.indexOf(r.k) < 0 && !(r.sup && supToday); },
           function (r) { return !(r.cat === 'roja' && roja >= 2) && row.indexOf(r.id) < 0 && !(r.sup && supToday); },
+          function (r) { return row.indexOf(r.id) < 0 && !(r.cat === 'roja' && roja >= 2); },
           function (r) { return row.indexOf(r.id) < 0; },
           function () { return true; }
         ];
@@ -1266,7 +1294,8 @@ var MN = (function () {
         for (var q = 0; q < rules.length && !cand.length; q++) {
           cand = pool.filter(rules[q]);
           // Si el grupo del día (por ejemplo pescado) no está entre las mejores, busca en todas las recetas de ese grupo con un ajuste aceptable.
-          if (!cand.length && q === 1 && want) cand = PALL[si].filter(function (x) { return x.e <= 0.25 && catMatch(x.r, want) && row.indexOf(x.r.id) < 0; }).map(function (x) { return x.r; });
+          if (!cand.length && q === 3) cand = PALL[si].filter(function (x) { return x.e <= 0.25 && x.r.cat !== 'roja' && row.indexOf(x.r.id) < 0 && !(x.r.sup && supToday); }).map(function (x) { return x.r; });
+          if (!cand.length && q === 1 && want) cand = PALL[si].filter(function (x) { return x.e <= 0.25 && catMatch(x.r, want) && !(x.r.cat === 'roja' && roja >= 2) && row.indexOf(x.r.id) < 0; }).map(function (x) { return x.r; });
         }
         // Prefiere las recetas menos usadas esta semana.
         var minUse = Math.min.apply(null, cand.map(function (r) { return uses[r.id] || 0; }));
