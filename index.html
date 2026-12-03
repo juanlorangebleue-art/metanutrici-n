@@ -585,11 +585,11 @@ var CONFIG = {
   // pago: enlace de pago de Stripe (Payment Link) de cada plan, p. ej. 'https://buy.stripe.com/xxxx'.
   //   Vacío = el botón abre WhatsApp como hasta ahora. En Stripe, pon como página de confirmación: https://app.metanutricion.es/#gracias
   planes: [
-    {id: 'esencial', nombre: 'Esencial', precio: 45, pago: '',
+    {id: 'esencial', nombre: 'Esencial', precio: 45, pago: 'https://buy.stripe.com/dRm8wP11yenY35R32vdAk00',
      items: ['Tu menú semanal con recetas y lista de la compra', 'Una lección y un reto cada semana', 'Seguimiento de peso, agua y entreno', 'Revisión con tu coach al final de las 12 semanas']},
-    {id: 'coaching', nombre: 'Coaching', precio: 99, pago: '', destacado: 'El más elegido',
+    {id: 'coaching', nombre: 'Coaching', precio: 99, pago: 'https://buy.stripe.com/8x2bJ1bGc6VweOz1YrdAk01', destacado: 'El más elegido',
      items: ['Todo lo de Esencial', 'Revisión semanal con tu coach por WhatsApp cada domingo', 'Ajuste del menú cada 4 semanas si lo necesitas']},
-    {id: 'hibrido', nombre: 'Híbrido gimnasio', precio: 149, pago: '',
+    {id: 'hibrido', nombre: 'Híbrido gimnasio', precio: 149, pago: 'https://buy.stripe.com/14A5kD39G4No35R9qTdAk02',
      items: ['Todo lo de Coaching', 'Una revisión presencial al mes en el gimnasio (Madrid)']}
   ],
   planInicial: 'coaching', // plan marcado por defecto
@@ -2059,7 +2059,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     var wa = 'https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(msg), pay = plan ? payUrl(plan) : '';
     h += offerBlock(plan);
     h += pay ? '<a class="btn primary" href="' + esc(pay) + '" rel="noopener">Pagar ' + eur2(plan.precio) + ' € y empezar</a>' +
-        '<p class="meta pay-note">Pago seguro con Stripe: tarjeta, Google Pay, Apple Pay o Bizum. Precio final con IVA. Nunca vemos los datos de tu tarjeta.</p>' +
+        '<p class="meta pay-note">Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay. Precio final con IVA. Nunca vemos los datos de tu tarjeta.</p>' +
         '<a class="btn small" target="_blank" rel="noopener" href="' + wa + '">Tengo dudas: hablar antes con mi coach</a>'
       : '<a class="btn primary" target="_blank" rel="noopener" href="' + wa + '">Quiero el plan ' + esc(plan ? plan.nombre : '') + ': hablar con mi coach</a>';
     h +=
