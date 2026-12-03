@@ -330,6 +330,34 @@ body.client .disclaimer { max-width: 720px; }
 .delta.ok { color: var(--mint); }
 .delta.off { color: var(--vol); }
 .goal-why { margin: 0; font-style: italic; color: var(--muted); }
+.en-rows { display: grid; gap: 10px; }
+.en-top { display: flex; justify-content: space-between; gap: 8px; }
+.en-val { font: 600 16px var(--font-display); font-variant-numeric: tabular-nums; }
+.en-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin: 4px 0 2px; }
+.en-bar i { display: block; height: 100%; background: var(--muted); border-radius: 4px; }
+.en-row.is-goal .en-bar i { background: var(--goal); }
+.en-row.is-goal .en-val { color: var(--goal); }
+.pj { width: 100%; height: auto; max-height: 190px; }
+.pj-band { fill: var(--goal); opacity: .22; }
+.pj-line { stroke: var(--goal); stroke-width: 2; stroke-dasharray: 5 4; }
+.pj-dot { fill: var(--goal); }
+.pj-grid { stroke: var(--line); }
+.pj-lab { fill: var(--muted); font-size: 11px; font-family: var(--font-body); }
+.pj-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pj-steps > div { display: grid; min-width: 0; }
+.pj-steps b { font-variant-numeric: tabular-nums; font-size: 14px; }
+.why { border-left: 3px solid var(--goal); padding: 4px 0 4px 12px; }
+.why p { margin: 2px 0; font: 600 18px/1.3 var(--font-display); }
+.gains { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.gain { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: grid; gap: 2px; min-width: 0; align-content: start; }
+.gain b { font: 600 18px var(--font-display); color: var(--mint); }
+.gain p { margin: 4px 0 0; }
+.vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vs > div { border: 1px solid var(--line); border-radius: var(--r); padding: 12px; min-width: 0; }
+.vs ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.vs > div:first-child { color: var(--muted); }
+.vs-yes { border-color: var(--goal) !important; }
+@media (max-width: 480px) { .vs { grid-template-columns: 1fr; } }
 .goal-range { font: 600 22px var(--font-display); color: var(--goal); }
 .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
 .checks li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
@@ -1943,23 +1971,86 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (st >= 1 && st <= 3) h += '<div class="err" role="alert">' + esc(x.err || '') + '</div><div class="dx-nav"><button class="btn small" data-dx="back">Atrás</button><button class="btn primary" data-dx="next">' + (st === 3 ? 'Ver mi resultado' : 'Siguiente') + '</button></div>';
     return h + '</div>';
   }
+  // Referencias públicas para el bloque «Lo que ganas». Actualízalas cuando salgan datos nuevos.
+  var REF = {menuDia: 14.7, menuFuente: 'Hostelería de España y Edenred, octubre de 2026', fueraSemana: 3};
+  function dxDate(days) { var x = new Date(); x.setDate(x.getDate() + days); return x.toLocaleDateString('es-ES', {day: 'numeric', month: 'long'}); }
+  // Coste orientativo del menú de esta persona, con los precios por defecto de la app.
+  function dxMenuCost(d) {
+    try {
+      var plan = MN.buildPlan(d, MN.pickWeek(d)), s = MN.shopping(plan), all = [];
+      Object.keys(s).forEach(function (k) { all = all.concat(s[k]); });
+      var wk = MN.shopCost(all, {});
+      return isFinite(wk) && wk > 0 ? {week: wk, day: wk / 7, lunch: wk / 7 * 0.4} : null;
+    } catch (e) { return null; }
+  }
+  // Escalera de calorías: basal, mantenimiento y objetivo, como barras proporcionales.
+  function dxEnergy(t, d) {
+    var diff = Math.round((t.kcal / t.tdee - 1) * 100), max = Math.max(t.tdee, t.kcal);
+    var rows = [['Metabolismo basal', t.tmb, 'Lo que gasta tu cuerpo en reposo'], ['Mantenimiento', t.tdee, 'Lo que gastas al día con tu actividad'],
+      ['Tu objetivo', t.kcal, diff === 0 ? 'Igual que tu mantenimiento' : (diff < 0 ? 'Un ' + (-diff) + ' % menos: déficit suave' : 'Un ' + diff + ' % más: superávit limpio')]];
+    return '<div class="dx-res"><div class="card-k">Tu energía del día</div><div class="en-rows">' + rows.map(function (r, i) {
+      return '<div class="en-row' + (i === 2 ? ' is-goal' : '') + '"><div class="en-top"><b>' + r[0] + '</b><span class="en-val">' + n0(r[1]) + ' kcal</span></div>' +
+        '<div class="en-bar"><i style="width:' + (r[1] / max * 100).toFixed(1) + '%"></i></div><span class="meta">' + r[2] + '</span></div>';
+    }).join('') + '</div></div>';
+  }
+  // Proyección a 12 semanas: banda entre el ritmo prudente y el ritmo esperado si cumples 5 de cada 7 días.
+  function dxProjection(d, g) {
+    var end = dxDate(84);
+    if (d.objetivo === 'man') return '<div class="dx-res"><div class="card-k">Tu proyección a 12 semanas</div><div class="goal-range">Peso estable (±1 kg), más fuerza y menos cintura</div>' +
+      '<p class="meta" style="margin:0">Si empiezas esta semana, el ' + end + ' revisas tu cambio con tu coach.</p></div>';
+    var W = 320, H = 150, px = 34, py = 16, w0 = d.peso, ys = [w0, w0 + g.lo, w0 + g.hi], ymin = Math.min.apply(null, ys) - 0.6, ymax = Math.max.apply(null, ys) + 0.6;
+    var X = function (wk) { return px + wk / 12 * (W - px - 26); }, Y = function (kg) { return py + (ymax - kg) / (ymax - ymin) * (H - py * 2); };
+    var top = [], bot = [];
+    for (var wk = 0; wk <= 12; wk++) { top.push(X(wk).toFixed(1) + ',' + Y(w0 + g.hi * wk / 12).toFixed(1)); bot.unshift(X(wk).toFixed(1) + ',' + Y(w0 + g.lo * wk / 12).toFixed(1)); }
+    var mid = function (wk) { return w0 + (g.lo + g.hi) / 2 * wk / 12; };
+    var marks = [4, 8, 12].map(function (wk) {
+      return '<line x1="' + X(wk) + '" x2="' + X(wk) + '" y1="' + py + '" y2="' + (H - py) + '" class="pj-grid"/><text x="' + X(wk) + '" y="' + (H - 2) + '" text-anchor="middle" class="pj-lab">sem. ' + wk + '</text>';
+    }).join('');
+    var svg = '<svg class="pj" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Proyección de peso a 12 semanas: de ' + fmtKg(w0) + ' a entre ' + fmtKg(w0 + g.lo) + ' y ' + fmtKg(w0 + g.hi) + '">' + marks +
+      '<polygon points="' + top.concat(bot).join(' ') + '" class="pj-band"/>' +
+      '<line x1="' + X(0) + '" y1="' + Y(w0) + '" x2="' + X(12) + '" y2="' + Y(mid(12)) + '" class="pj-line"/>' +
+      '<circle cx="' + X(0) + '" cy="' + Y(w0) + '" r="4" class="pj-dot"/><text x="' + (X(0) - 6) + '" y="' + (Y(w0) + 4) + '" text-anchor="end" class="pj-lab">' + n0(w0) + '</text>' +
+      '<circle cx="' + X(12) + '" cy="' + Y(mid(12)) + '" r="4" class="pj-dot"/></svg>';
+    var steps = [4, 8, 12].map(function (wk) {
+      var a = w0 + g.lo * wk / 12, b = w0 + g.hi * wk / 12;
+      return '<div><span class="meta">Semana ' + wk + '</span><b>' + fmtKg(Math.round(Math.min(a, b) * 10) / 10) + ' a ' + fmtKg(Math.round(Math.max(a, b) * 10) / 10) + '</b></div>';
+    }).join('');
+    return '<div class="dx-res"><div class="card-k">Tu proyección a 12 semanas</div><div class="goal-range">' +
+      (d.objetivo === 'def' ? signedKg(g.hi) + ' a ' + signedKg(g.lo) : signedKg(g.lo) + ' a ' + signedKg(g.hi)) + '</div>' + svg + '<div class="pj-steps">' + steps + '</div>' +
+      '<p class="meta" style="margin:0">Si cumples el plan 5 de cada 7 días. Cada cuerpo va a su ritmo y no es una promesa: es la referencia con la que tu coach ajusta. Si empiezas esta semana, tu semana 12 acaba el ' + end + '.</p>' +
+      (g.weeksNeeded ? '<p class="meta" style="margin:0">Tu meta de ' + fmtKg(g.meta) + ' está a unas ' + g.weeksNeeded + ' semanas a un ritmo saludable' + (g.weeksNeeded > 12 ? ': estas 12 semanas son la primera etapa.' : '.') + '</p>' : '') +
+      g.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</div>';
+  }
+  // Lo que gana con el plan: dinero, tiempo, acompañamiento y su porqué. Cifras con fuente o calculadas con su menú.
+  function dxGains(d, plan) {
+    var c = dxMenuCost(d), cards = [];
+    if (c && c.lunch < REF.menuDia) {
+      var save = REF.fueraSemana * (REF.menuDia - c.lunch) * 52 / 12;
+      cards.push(['Dinero', 'Unos ' + n0(save) + ' € al mes', 'Tu comida principal del menú sale por unos ' + eur(c.lunch) + '. Un menú del día cuesta ' + eur(REF.menuDia) + ' de media (' + REF.menuFuente + '). Cambiando ' + REF.fueraSemana + ' comidas fuera a la semana por tu táper' + (plan && save * 3 > plan.precio ? ', en 12 semanas ahorras más de lo que cuesta el plan.' : '.')]);
+    }
+    if (plan) cards.push(['Precio real', eur(plan.precio / 84) + ' al día', 'El plan ' + plan.nombre + ' son ' + eur2(plan.precio) + ' € por 12 semanas' + (plan.precio / 84 < 1.5 ? ', menos que un café al día' : '') + '.' + (c ? ' Tu compra de la semana con este menú: unos ' + eur(c.week) + '.' : '')]);
+    cards.push(['Tiempo y cabeza', 'Cero decisiones', 'Menú de 7 días' + (d.tiempo === 'poco' ? ' con platos de 20 minutos' : '') + ' y lista de la compra por secciones hechos para ti. Una compra a la semana y sabes qué comer cada día.']);
+    cards.push(['Constancia', 'No vas por tu cuenta', 'Cada domingo te pesas y ves tu avance' + (plan && plan.id !== 'esencial' ? ', y tu coach revisa contigo la semana por WhatsApp' : '') + '. La constancia es lo que cambia el resultado, no la fuerza de voluntad.']);
+    var why = d.motivo ? '<div class="why"><span class="card-k">Tu porqué</span><p>«' + esc(d.motivo) + '»</p><span class="meta">Lo tendrás presente en tu app cada semana.</span></div>' : '';
+    return '<div class="dx-res"><div class="card-k">Lo que ganas con el plan</div>' + why + '<div class="gains">' + cards.map(function (x) {
+      return '<div class="gain"><span class="meta">' + x[0] + '</span><b>' + esc(x[1]) + '</b><p class="meta">' + esc(x[2]) + '</p></div>';
+    }).join('') + '</div>' +
+      '<div class="vs"><div><span class="card-k">Por tu cuenta</span><ul><li>Pensar cada día qué comer</li><li>Calorías a ojo</li><li>Nadie te pregunta cómo vas</li><li>Empezar de cero cada lunes</li></ul></div>' +
+      '<div class="vs-yes"><span class="card-k">Con MetaNutrición</span><ul><li>Menú y compra resueltos</li><li>Tus ' + n0(MN.calc(d).kcal) + ' kcal ya repartidas</li><li>Revisión cada domingo</li><li>Un plan de 12 semanas que sigue aunque falles un día</li></ul></div></div></div>';
+  }
   function dxResult(d) {
     var first = esc(d.nombre.split(' ')[0]);
     if (MN.healthBlock(d)) return '<h2>' + first + ', tu caso necesita un profesional sanitario</h2><p class="meta">Por la información de salud que has marcado, este programa orientativo no es para ti. Te recomendamos acudir a un dietista-nutricionista colegiado o a tu médico.</p>' +
       '<button class="btn small" data-dx="restart">Volver a empezar</button>';
     var t = MN.calc(d), g = MN.goalPlan(d), tr = MN.training(d);
-    var range = d.objetivo === 'man' ? 'Peso estable (±1 kg) con menos cintura y más fuerza' :
-      (d.objetivo === 'def' ? signedKg(g.hi) + ' a ' + signedKg(g.lo) : signedKg(g.lo) + ' a ' + signedKg(g.hi)) + ' en 12 semanas';
+    var plan0 = planById(state.dx.plan);
     var h = '<div class="card-k">Tu punto de partida</div><h2>' + first + ', esto es lo que necesitas</h2>' +
       '<div class="kpis"><div><div class="kcal">' + n0(t.kcal) + '<small>kcal al día</small></div></div>' +
       macro('Proteína', t.p, t.p * 4 / t.kcal) + macro('Carbohidratos', t.c, t.c * 4 / t.kcal) + macro('Grasas', t.f, t.f * 9 / t.kcal) + '</div>' +
-      '<div class="dx-res"><div class="card-k">Ritmo saludable orientativo</div><div class="goal-range">' + range + '</div>' +
-      '<p class="meta" style="margin:0">Es una estimación si cumples el plan 5 de cada 7 días. Cada cuerpo responde a su ritmo.</p>' +
-      (g.weeksNeeded ? '<p class="meta" style="margin:0">Tu meta de ' + fmtKg(g.meta) + ' está a unas ' + g.weeksNeeded + ' semanas a un ritmo saludable.</p>' : '') +
-      g.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</div>' +
+      dxEnergy(t, d) + dxProjection(d, g) +
       '<div class="dx-res"><div class="card-k">Tu entreno</div><p style="margin:0">' + (tr.start ? 'Empezar con 2 días' : tr.sessions.length + ' días') + ' de fuerza ' + (tr.lugar === 'casa' ? 'en casa' : 'en el gimnasio') + ': ' +
       tr.sessions.map(function (x) { return x.name.toLowerCase() + ' ' + x.focus.toLowerCase(); }).join(', ') + '. Y ' + tr.steps + ' pasos al día.</p></div>' +
-      '';
+      dxGains(d, plan0);
     var plan = planById(state.dx.plan), code = dxCode(d);
     // El código se guarda solo en este dispositivo para el paso final después de pagar (#gracias).
     lsSet(DXSTORE, JSON.stringify({code: code, nombre: d.nombre, plan: plan ? plan.id : '', src: srcTag(), at: todayISO()}));
