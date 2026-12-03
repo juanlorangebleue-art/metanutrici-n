@@ -34,3 +34,18 @@ Edita el bloque `CONFIG` al principio de `index.html` (busca `var CONFIG`):
 - Todas las recetas tienen pasos de preparación y tiempo aproximado.
 
 Los textos de las 12 lecciones, los retos y los suplementos están en el bloque `PROGRAM`.
+
+## Seguridad
+
+- `index.html` lleva una política de seguridad (CSP) que solo deja ejecutar los scripts que están en el archivo. **Después de cambiar cualquier `<script>`, ejecuta `node tools/csp.js`** (y `node tools/csp.js --check` para comprobarlo). Si no, la app no arranca.
+- Los códigos que llegan por WhatsApp (diagnóstico `MN1`, check-in `MN2`) y las fichas pegadas se validan campo a campo antes de usarse.
+- La app no se deja abrir dentro de un marco de otra web, y el enlace personal del cliente se quita de la barra de direcciones al abrirlo.
+- GitHub Pages no permite cabeceras propias: `frame-ancestors` y `X-Frame-Options` no se pueden poner; por eso la protección contra marcos va en el código.
+
+## Seguimiento de clientes
+
+Cada domingo la app pide al cliente un check-in obligatorio (peso, cintura, hambre, energía, sueño, estrés, pasos y lo que más le ha costado; menú, entrenos y agua salen de sus toques diarios). Hasta que lo hace, no se desbloquea la lección de la semana. Lo envía por WhatsApp con un código `MN2`; el coach lo pega en la pestaña **Seguimiento** y ve avisos por cliente y puede descargar todo en CSV.
+
+## Demo
+
+Con `demo: true` en `CONFIG` (y `coachPublicKey` y `appUrl` vacíos) el botón de pago abre un pago simulado de 0 € y aparece una barra para saltar entre el diagnóstico y el panel del coach. Nunca en la app publicada.
