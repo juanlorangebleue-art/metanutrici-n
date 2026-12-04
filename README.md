@@ -21,11 +21,31 @@ Edita el bloque `CONFIG` al principio de `index.html` (busca `var CONFIG`):
 | `plazasLibres` | Plazas fundadoras que quedan; 0 oculta el aviso |
 | `garantiaDias` | Días de garantía de devolución |
 | `coach` | Nombre, texto y foto de la tarjeta «Tu coach» |
+| `vsl` | Vídeo de venta del paso «Tu método», antes del precio: `youtube` (enlace), `vimeo` (enlace) o `mp4` (archivo del repositorio), más `titulo`, `duracion` y `poster` (imagen del repositorio). Vacío = no se muestra |
+| `supabase` | `url` y `key` (clave publicable) del proyecto de Supabase para el acceso automático. Son públicas. Vacío = acceso manual como antes |
+| `accessPublicKey` | Clave pública del acceso automático (la crea `tools/clave-acceso.html`) |
 
 ## Enlaces útiles
 
+- `app.metanutricion.es/#entrar`: entrar en el área privada con el email (acceso automático).
 - `app.metanutricion.es/#coach`: muestra «Soy el coach» para importar tu clave en un dispositivo nuevo (ya no aparece a los visitantes).
 - `#diagnostico-ig`, `#diagnostico-gym`, `#diagnostico-wa`, `#diagnostico-tt`, `#diagnostico-yt`: abren el diagnóstico y añaden «Vengo de…» al mensaje de WhatsApp para saber de dónde llega cada cliente.
+
+## Embudo
+
+El diagnóstico tiene tres fases, con una barra que las muestra arriba y la acción principal en una barra flotante abajo:
+
+1. **Diagnóstico** (parte alta del embudo): portada, cuatro preguntas y su resultado (calorías, ritmo saludable y entreno).
+2. **Tu método** (parte media): el vídeo de venta (`CONFIG.vsl`), lo que le ha frenado y cómo lo resuelve el programa, su semana 12, la nota del coach y lo que gana. El vídeo solo se carga al pulsarlo.
+3. **Tu plan** (parte final): compromiso de días, planes, garantía, preguntas frecuentes y pago con Stripe.
+
+## Acceso automático después de pagar
+
+Con Supabase configurado, el área privada se activa sola tras el pago: Stripe avisa a una función que guarda el acceso, y el cliente entra con un código que le llega por email. Guía paso a paso en [docs/acceso-automatico.md](docs/acceso-automatico.md). Sin configurar, todo sigue como antes.
+
+## Diseño
+
+Una sola familia tipográfica: Inter variable, servida desde `fonts/`. Los titulares grandes usan su corte Display automáticamente (peso 700-800, tracking cerrado). Profundidad en tres niveles de sombra (`--e1` a `--e3`), barras flotantes con desenfoque, y movimiento con propósito (entrada de cada paso, cifras que cuentan, respuesta al pulsar) que se apaga con «reducir movimiento».
 
 ## Menús
 
