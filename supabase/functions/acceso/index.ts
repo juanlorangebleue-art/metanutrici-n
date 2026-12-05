@@ -1,6 +1,9 @@
 // MetaNutrición · entrega del acceso al área privada.
-// La app llama aquí con la sesión del cliente (después de que escriba el código del email).
-// Si su email tiene un pago activo en «accesos», se devuelve un acceso firmado que la app comprueba con CONFIG.accessPublicKey.
+// Dos formas de pedirlo:
+//   a) Justo después de pagar: Stripe devuelve al cliente a la app con el id de su pago (?s=cs_...). La app lo manda aquí y entra
+//      sin escribir nada. El id solo lo conoce quien pagó (Stripe lo pone en su navegador) y es imposible de adivinar.
+//   b) En otro móvil: con la sesión del cliente (después de escribir el código de 6 cifras o pulsar el botón del email).
+// Si hay un pago activo en «accesos», se devuelve un acceso firmado que la app comprueba con CONFIG.accessPublicKey.
 // El servidor no recibe ni guarda datos de salud: el plan se calcula en el móvil con el diagnóstico guardado allí.
 //
 // Secretos que necesita (Supabase > Edge Functions > Secrets):
@@ -9,7 +12,8 @@
 // Ajuste obligatorio: «Verify JWT» desactivado (el navegador hace una llamada previa sin sesión; la sesión se comprueba aquí dentro).
 //
 // GET  /acceso         → { ok: true } tras una consulta mínima a la base de datos (lo usa el aviso diario para que el proyecto gratuito no se pause)
-// POST /acceso         → { token, plan, expira } o { estado: 'sin_pago' | 'reembolsado' | 'disputa' | 'anulado' | 'caducado' }
+// POST /acceso         → { token, plan, expira, email } o { estado: 'sin_pago' | 'reembolsado' | 'disputa' | 'anulado' | 'caducado' }
+//                        cuerpo opcional { session: 'cs_...' } para la forma a); sin él, cabecera Authorization con la sesión (forma b)
 
 const URL_SB = Deno.env.get('SUPABASE_URL')!;
 const KEY = serviceKey();
@@ -59,14 +63,27 @@ Deno.serve(async (req) => {
   }
   if (req.method !== 'POST') return res(405, { error: 'Método no permitido' });
 
-  // 1. ¿Quién es? Supabase Auth valida la sesión que manda la app.
-  const jwt = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
-  if (!jwt) return res(401, { error: 'Falta la sesión' });
-  const u = await fetch(`${URL_SB}/auth/v1/user`, { headers: { apikey: KEY, Authorization: `Bearer ${jwt}` } });
-  if (!u.ok) return res(401, { error: 'Sesión no válida o caducada' });
-  const user = await u.json();
-  const email = String(user.email ?? '').toLowerCase();
-  if (!email || (!user.email_confirmed_at && !user.confirmed_at)) return res(401, { error: 'Email sin confirmar' });
+  // 1. ¿Quién es? Por el id del pago de Stripe (vuelta del pago) o por la sesión de Supabase Auth (código del email).
+  let email = '';
+  let body: any = {};
+  try { body = await req.json(); } catch { /* sin cuerpo */ }
+  const ses = typeof body?.session === 'string' ? body.session : '';
+  if (ses) {
+    if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(ses)) return res(400, { error: 'Pago no válido' });
+    const r = await fetch(`${URL_SB}/rest/v1/accesos?stripe_session=eq.${encodeURIComponent(ses)}&select=email&limit=1`, { headers: dbHeaders() });
+    if (!r.ok) return res(503, { error: 'Base de datos no disponible' });
+    const fila = (await r.json())[0];
+    if (!fila) return res(403, { estado: 'sin_pago' }); // el aviso de Stripe puede tardar unos segundos: la app reintenta
+    email = String(fila.email);
+  } else {
+    const jwt = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
+    if (!jwt) return res(401, { error: 'Falta la sesión' });
+    const u = await fetch(`${URL_SB}/auth/v1/user`, { headers: { apikey: KEY, Authorization: `Bearer ${jwt}` } });
+    if (!u.ok) return res(401, { error: 'Sesión no válida o caducada' });
+    const user = await u.json();
+    email = String(user.email ?? '').toLowerCase();
+    if (!email || (!user.email_confirmed_at && !user.confirmed_at)) return res(401, { error: 'Email sin confirmar' });
+  }
 
   // 2. ¿Tiene un pago? Primero el acceso activo que más dura; si no hay, el último que tuvo (para decirle por qué no entra).
   const q = await fetch(`${URL_SB}/rest/v1/accesos?email=eq.${encodeURIComponent(email)}&select=id,codigo,nombre,plan,estado,inicio,expira&order=expira.desc&limit=10`, { headers: dbHeaders() });
@@ -85,5 +102,5 @@ Deno.serve(async (req) => {
   // 3. Acceso firmado. Solo nombre de pila, plan y fechas.
   const token = await firmar({ v: 2, id: activa.codigo, st: activa.inicio, exp: ultimo, n: String(activa.nombre ?? '').split(' ')[0] || '', plan: activa.plan });
   await fetch(`${URL_SB}/rest/v1/accesos?id=eq.${activa.id}`, { method: 'PATCH', headers: dbHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ ultimo_acceso: new Date().toISOString() }) });
-  return res(200, { token, plan: activa.plan, expira: ultimo });
+  return res(200, { token, plan: activa.plan, expira: ultimo, email });
 });

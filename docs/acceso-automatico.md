@@ -1,16 +1,16 @@
 # Acceso automático después de pagar
 
-Cuando alguien paga en Stripe, su área privada se activa sola: vuelve a la app, escribe el email con el que pagó, recibe un código y entra. Tú no tienes que mandar ningún enlace.
+Cuando alguien paga en Stripe, su área privada se activa sola: Stripe la devuelve a la app y entra directamente, sin escribir nada. En otro móvil entra con su email y un código de 6 cifras. Tú no tienes que mandar ningún enlace.
 
 Todo funciona en planes gratuitos: Supabase (base de datos, login por email y dos funciones) y Brevo (envío de los emails del código). Tardas unos 45 minutos la primera vez.
 
 ## Cómo funciona
 
 1. La persona hace el diagnóstico. Sus datos de salud se quedan en su móvil.
-2. Paga con el enlace de Stripe de su plan. Stripe la devuelve a `app.metanutricion.es/#gracias`.
+2. Paga con el enlace de Stripe de su plan. Stripe la devuelve a `app.metanutricion.es/?s=cs_...#gracias` con la referencia de su pago (solo la conoce quien pagó).
 3. Stripe avisa a la función `stripe-webhook` de Supabase. La función comprueba que el aviso viene de verdad de Stripe y guarda una fila en la tabla `accesos`: email, nombre, plan, fechas y referencia del pago. Nada de salud.
-4. En `#gracias` escribe su email. Supabase le envía un código de 6 cifras (y un botón para entrar).
-5. Con el código, la app pide su acceso a la función `acceso`. Si el email tiene un pago activo, la función devuelve un acceso firmado con tu clave privada. La app lo comprueba con la clave pública y abre el área privada.
+4. En `#gracias` la app ve «Pago completado · Activando tu acceso» y pide el acceso a la función `acceso` con esa referencia. Si el aviso de Stripe tarda unos segundos, la app reintenta sola.
+5. En otro móvil, en `#entrar` escribe su email y Supabase le envía un código de 6 cifras (y un botón para entrar). En los dos casos, si el email tiene un pago activo, la función devuelve un acceso firmado con tu clave privada. La app lo comprueba con la clave pública y abre el área privada.
 6. Si devuelves el dinero en Stripe, o hay una reclamación, la fila pasa a `reembolsado` o `disputa` y la app cierra el acceso la próxima vez que se abra con internet.
 
 Los enlaces que creas tú desde el panel del coach siguen funcionando igual. Mientras no termines estos pasos, la app sigue con el sistema de antes (diagnóstico por WhatsApp y enlace manual).
@@ -57,7 +57,9 @@ Si prefieres la terminal: `supabase functions deploy stripe-webhook` y `supabase
 2. URL: `https://xxxx.supabase.co/functions/v1/stripe-webhook` (tu Project URL del paso 1).
 3. Eventos: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` y `charge.dispute.created`.
 4. Crea el endpoint, pulsa **Reveal** en **Signing secret** (empieza por `whsec_`) y pégalo en Supabase como `STRIPE_WEBHOOK_SECRET`.
-5. Los enlaces de pago no cambian: siguen devolviendo a `https://app.metanutricion.es/#gracias`.
+5. En cada enlace de pago (Payment Links › el enlace › Editar › Después del pago), pon como página de confirmación:
+   `https://app.metanutricion.es/?s={CHECKOUT_SESSION_ID}#gracias`
+   Stripe cambia `{CHECKOUT_SESSION_ID}` por la referencia del pago y así la persona entra sin escribir nada.
 
 ### 6. Configura el email del código (15 min)
 
@@ -103,7 +105,7 @@ Supabase pausa los proyectos gratuitos que pasan 7 días sin actividad, y entonc
 ### 9. Prueba real
 
 1. Haz el diagnóstico en tu móvil y paga el plan Esencial con tu tarjeta.
-2. En `#gracias`, escribe tu email, mete el código y comprueba que entras.
+2. Al terminar el pago debes entrar solo en tu área privada. Después, en otro móvil, abre `#entrar`, escribe tu email, mete el código y comprueba que también entras.
 3. En Supabase › Table Editor › `accesos` verás tu fila. En Stripe, devuelve el pago: la fila pasa a `reembolsado` y, al volver a abrir la app con internet, el acceso se cierra.
 
 ## Datos y RGPD

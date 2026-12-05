@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i371qTEjTomzZKOkzZzaHFxfoaAaxyMIwQdOQGpGpVA=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-RAzKYpzuVW5y25HFX06HfukG/Oy+HW86qGEDRQONPP8=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nAymWRTiqFbiep5BXvIf/W1hOZfQrdDjNBLdtAyw0e8=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-lmC3GJnBrrs5LWd2STMFM8g2SMvpxazFbkRKOrD6U3k=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -587,7 +587,7 @@ details summary { cursor: pointer; color: var(--soft); font-size: 14px; font-wei
   border: 1px solid var(--hair-2); box-shadow: var(--e3); }
 .dock .btn { min-height: 50px; white-space: nowrap; }
 .dock .btn.primary { flex: 1; }
-.dx .dock .btn.ghost { flex: none; width: auto; padding-inline: 16px; background: transparent; border-color: transparent; color: var(--soft); }
+.dock .btn.ghost, .dx .dock .btn.ghost:not(.small) { flex: none; width: auto; padding-inline: 16px; background: transparent; border-color: transparent; color: var(--soft); }
 .dock-err { max-width: 600px; margin: 0 auto 8px; background: var(--raise); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); border-radius: 14px; padding: 10px 14px; box-shadow: var(--e2); }
 .dock-sum { display: grid; line-height: 1.15; padding-left: 8px; min-width: 0; }
 .dock-sum b { font: 750 20px/1 var(--font-display); letter-spacing: -0.03em; }
@@ -693,6 +693,11 @@ dl.gains { margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
 .act-steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--raise); border: 1px solid var(--hair-2); font-weight: 700; font-size: 13px; color: var(--ink); }
 .act-steps li.done::before { content: "✓"; background: var(--brand); color: #03120C; border-color: transparent; }
 .act-steps li.on { color: var(--ink); }
+.act-claim .act-steps { justify-self: stretch; }
+.act-bar { width: 100%; height: 4px; border-radius: 2px; background: var(--hair); overflow: hidden; }
+.act-bar i { display: block; height: 100%; width: 40%; border-radius: 2px; background: var(--mint); animation: act-slide 1.2s var(--ease) infinite; }
+@keyframes act-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .act-bar i { animation: none; width: 100%; opacity: .5; } }
 
 /* Movimiento con propósito */
 @media (prefers-reduced-motion: no-preference) {
@@ -940,7 +945,7 @@ var CONFIG = {
   revoked: [],         // códigos de enlaces anulados, p. ej. ['k3x9pq']: ese enlace deja de abrir la app
   // Planes de 12 semanas que se ofrecen al final del diagnóstico. Precios finales con IVA.
   // pago: enlace de pago de Stripe (Payment Link) de cada plan, p. ej. 'https://buy.stripe.com/xxxx'.
-  //   Vacío = el botón abre WhatsApp como hasta ahora. En Stripe, pon como página de confirmación: https://app.metanutricion.es/#gracias
+  //   Vacío = el botón abre WhatsApp como hasta ahora. En Stripe, pon como página de confirmación: https://app.metanutricion.es/?s={CHECKOUT_SESSION_ID}#gracias (entra sin escribir nada)
   planes: [
     {id: 'esencial', nombre: 'Esencial', precio: 45, pago: 'https://buy.stripe.com/dRm8wP11yenY35R32vdAk00',
      resumen: 'La app y tu método, a tu ritmo.',
@@ -2582,7 +2587,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   }
   function faqBlock() {
     var q = [
-      ['¿Cómo entro después de pagar?', sbOn() ? 'Al momento. Al terminar el pago vuelves aquí, escribes el email con el que pagaste y te llega un código para entrar en tu área privada. No tienes que esperar a nadie.' : 'Tu coach te envía tu enlace personal por WhatsApp en menos de ' + (+CONFIG.entregaHoras || 24) + ' horas.'],
+      ['¿Cómo entro después de pagar?', sbOn() ? 'Al momento. Al terminar el pago entras directamente en tu área privada, sin contraseñas ni esperas. En otro móvil entras con tu email y un código de 6 cifras.' : 'Tu coach te envía tu enlace personal por WhatsApp en menos de ' + (+CONFIG.entregaHoras || 24) + ' horas.'],
       ['¿Se renueva solo?', 'No. Es un pago único por 12 semanas. Al final lo revisamos juntos y decides si sigues.'],
       ['¿Y si no tengo tiempo para cocinar?', 'Platos de 20 minutos entre semana y una sesión de cocina el domingo que te deja tres días hechos.'],
       ['¿Es una dieta?', 'No. Es un programa de hábitos para adultos sanos, sin alimentos prohibidos. No sustituye a un dietista-nutricionista ni a tu médico.']];
@@ -2593,14 +2598,12 @@ if (typeof module !== 'undefined') module.exports = MN;
   function dxOffer(d) {
     var plan = planById(state.dx.plan), pay = plan ? payUrl(plan) : '', wa = waLink(dxPlanMsg(d, plan));
     var h = '<h2>Tu plan para las próximas 12 semanas</h2>' + dxCommit(d);
-    if (!d.compromiso) return h + '<p class="meta">Elige tus días y te enseño cómo empezar. ¿Prefieres hablarlo antes? <a class="linkish" target="_blank" rel="noopener" href="' + wa + '">Escríbeme por WhatsApp</a>.</p>' +
+    if (!d.compromiso) return h + '<p class="meta">Elige tus días y verás tu plan y su precio.</p>' +
       dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" id="toCommit">Elige tus días para seguir</button>');
     h += offerBlock(plan) +
       (pay ? '<p class="meta pay-note">' + ICON.lock + 'Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay. Precio final con IVA. Nunca vemos los datos de tu tarjeta.' + (sbOn() ? ' Acceso inmediato a tu área privada.' : '') + '</p>' : '') +
       guaranteeBlock() + faqBlock() +
-      '<a class="btn ghost" target="_blank" rel="noopener" href="' + wa + '">Tengo dudas: hablar antes con mi coach</a>' +
-      '<p class="meta fine">Estimación orientativa para adultos sanos. No sustituye el consejo de un profesional sanitario.</p>' +
-      '<button class="btn ghost small" data-dx="restart">Volver a empezar</button>';
+      '<p class="meta fine">Estimación orientativa para adultos sanos. No sustituye el consejo de un profesional sanitario.</p>';
     var sum = plan ? '<div class="dock-sum"><b>' + eur2(plan.precio) + ' €</b><span>' + esc(plan.nombre) + ' · 12 semanas</span></div>' : '';
     h += dock(sum + (pay ? '<a class="btn primary" href="' + esc(pay) + '" rel="noopener">' + (CONFIG.demo ? 'Pagar 0 € (prueba)' : 'Pagar y empezar') + ICON.arrow + '</a>'
       : '<a class="btn primary" target="_blank" rel="noopener" href="' + wa + '">Quiero el plan ' + esc(plan ? plan.nombre : '') + '</a>'));
@@ -2645,6 +2648,11 @@ if (typeof module !== 'undefined') module.exports = MN;
   function sbVerify(email, code) { return sbFetch('/auth/v1/verify', {type: 'email', email: email, token: code}); }
   function sbRefresh(rt) { return sbFetch('/auth/v1/token?grant_type=refresh_token', {refresh_token: rt}); }
   function sbAccess(at) { return sbFetch('/functions/v1/acceso', {}, at); }
+  // Vuelta de Stripe con el id del pago (?s=cs_...): basta para entrar sin escribir nada. Se guarda aparte para comprobar el acceso más adelante.
+  var PAYSTORE = 'metanutricion-pago';
+  function sbClaim(cs) { return sbFetch('/functions/v1/acceso', {session: cs}); }
+  function stripeSession() { var m = (location.search || '').match(/[?&](?:s|session_id)=(cs_(?:live|test)_[A-Za-z0-9]{10,200})/); return m ? m[1] : ''; }
+  function cleanUrl() { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   function sbSaveSession(s) { if (s && s.refresh_token) lsSet(SESSTORE, JSON.stringify({rt: s.refresh_token})); }
   // Vuelta desde el enlace del email: Supabase deja la sesión en el #. Se lee y se borra de la barra de direcciones.
   function sbHashSession() {
@@ -2664,6 +2672,9 @@ if (typeof module !== 'undefined') module.exports = MN;
   function activateView() {
     var a = state.act || (state.act = {stage: 'email', email: '', err: '', from: 'entrar'}), paid = a.from === 'gracias';
     var h = '<div class="dx act fwd">';
+    if (a.claim) return h + '<div class="act-card act-claim"><div class="act-ok">' + ICON.check + '</div><h2>Pago completado</h2>' +
+      '<p class="lead">' + esc(a.msg || 'Preparando tu área privada') + '…</p><ol class="act-steps"><li class="done">Pago con Stripe</li><li class="on">Activando tu acceso</li><li>Tu plan, listo</li></ol>' +
+      '<div class="act-bar" aria-hidden="true"><i></i></div></div></div>';
     h += paid ? '<div class="act-ok">' + ICON.check + '</div><h2>Pago completado. Activa tu área privada</h2><p class="lead">Escribe el email que pusiste al pagar: te llega un código y entras al momento.</p>'
       : '<h2>Entra en tu área privada</h2><p class="lead">Escribe el email con el que pagaste. Te enviamos un código: sin contraseñas.</p>';
     var s2 = a.stage === 'email' ? 'on' : 'done', s3 = a.stage === 'email' ? '' : 'on';
@@ -2698,16 +2709,30 @@ if (typeof module !== 'undefined') module.exports = MN;
       sbSaveSession(s); return activate(s.access_token, 0);
     }).catch(function () { a.stage = 'code'; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
   }
+  function useAccess(r) {
+    return verifyToken(r.token).then(function (p) {
+      if (!p) throw new Error('firma');
+      state.act = null; lsSet(CLIENTSTORE, r.token); cleanUrl();
+      return enterClient(r.token, false).then(function () { window.scrollTo(0, 0); });
+    });
+  }
+  // Recién pagado: entra con el id del pago de Stripe, sin email ni código. Si el aviso de Stripe aún no ha llegado, espera unos segundos.
+  function claim(cs, tries) {
+    var a = state.act; a.claim = true; a.msg = tries > 1 ? 'Confirmando tu pago con Stripe' : 'Preparando tu área privada'; render();
+    return sbClaim(cs).then(function (r) {
+      if (r.token) { lsSet(PAYSTORE, cs); return useAccess(r); }
+      if (r.estado === 'sin_pago' && tries < 10) return wait(2500).then(function () { return claim(cs, tries + 1); });
+      a.claim = false; a.stage = 'email'; a.email = r.email || '';
+      a.err = r.estado === 'sin_pago' ? 'Tu pago se está confirmando. Escribe el email con el que pagaste y te mandamos un código para entrar.' : (ACT_ERR[r.estado] || 'No hemos podido abrir tu acceso automáticamente. Escribe tu email y te mandamos un código.');
+      render();
+    }).catch(function () { a.claim = false; a.stage = 'email'; a.err = 'Sin conexión. Revisa tu internet: cuando vuelva, escribe tu email y te mandamos un código.'; render(); });
+  }
   // Pide el acceso firmado. Si el aviso de Stripe aún no ha llegado (segundos), lo reintenta unas veces.
   function activate(at, tries) {
     var a = state.act || (state.act = {stage: 'busy', email: '', from: 'entrar'});
     a.stage = 'busy'; a.msg = tries ? 'Esperando la confirmación del pago' : 'Abriendo tu área privada'; a.err = ''; render();
     return sbAccess(at).then(function (r) {
-      if (r.token) return verifyToken(r.token).then(function (p) {
-        if (!p) throw new Error('firma');
-        state.act = null; lsSet(CLIENTSTORE, r.token); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-        return enterClient(r.token, false).then(function () { window.scrollTo(0, 0); });
-      });
+      if (r.token) return useAccess(r);
       if (r.estado === 'sin_pago' && tries < 5) return wait(3000).then(function () { return activate(at, tries + 1); });
       a.stage = a.email ? 'code' : 'email'; a.err = ACT_ERR[r.estado] || 'No hemos podido abrir tu acceso. Inténtalo en un minuto o escríbeme por WhatsApp.'; render();
     }).catch(function () { a.stage = a.email ? 'code' : 'email'; a.err = 'No hemos podido comprobar tu acceso. Revisa tu conexión e inténtalo de nuevo.'; render(); });
@@ -2716,14 +2741,13 @@ if (typeof module !== 'undefined') module.exports = MN;
   function revalidate() {
     if (!sbOn() || navigator.onLine === false) return;
     var s = null; try { s = JSON.parse(lsGet(SESSTORE) || 'null'); } catch (e) {}
-    if (!s || !s.rt) return;
-    sbRefresh(s.rt).then(function (n) {
-      if (!n.access_token) return; sbSaveSession(n);
-      return sbAccess(n.access_token).then(function (r) {
-        if (r.token) { verifyToken(r.token).then(function (p) { if (p) lsSet(CLIENTSTORE, r.token); }); return; }
-        if (/^(reembolsado|disputa|anulado)$/.test(r.estado || '') && state.mode === 'client' && !state.preview) { lsSet(CLIENTSTORE, ''); state.mode = 'revoked'; render(); }
-      });
-    }).catch(function () {});
+    var cs = lsGet(PAYSTORE);
+    var check = function (r) {
+      if (r.token) { verifyToken(r.token).then(function (p) { if (p) lsSet(CLIENTSTORE, r.token); }); return; }
+      if (/^(reembolsado|disputa|anulado)$/.test(r.estado || '') && state.mode === 'client' && !state.preview) { lsSet(CLIENTSTORE, ''); state.mode = 'revoked'; render(); }
+    };
+    if (s && s.rt) sbRefresh(s.rt).then(function (n) { if (!n.access_token) return; sbSaveSession(n); return sbAccess(n.access_token).then(check); }).catch(function () {});
+    else if (cs) sbClaim(cs).then(check).catch(function () {});
   }
   // Diagnóstico guardado en este móvil (código MN1): con él se prepara el plan del acceso automático.
   function mn1Decode(txt) {
@@ -3534,11 +3558,14 @@ if (typeof module !== 'undefined') module.exports = MN;
   }
   // #gracias (vuelta de Stripe) y #entrar: acceso automático si está configurado; si no, la página de gracias de siempre.
   function openActivation() {
-    var paid = /^#gracias/.test(location.hash), stored = lsGet(CLIENTSTORE);
+    var paid = /^#gracias/.test(location.hash), stored = lsGet(CLIENTSTORE), cs = sbOn() ? stripeSession() : '';
     // Quien ya tiene su acceso en este móvil entra directo (si acaba de renovar, el acceso nuevo llega al comprobarlo en segundo plano).
-    if (stored && !coachKey) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} enterClient(stored, false); return; }
+    if (stored && !coachKey && !cs) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} enterClient(stored, false); return; }
     if (!sbOn()) { state.mode = paid ? 'thanks' : 'locked'; render(); return; }
-    state.mode = 'activar'; state.act = {stage: 'email', email: '', err: '', from: paid ? 'gracias' : 'entrar'}; render();
+    if (cs) cleanUrl();
+    state.mode = 'activar'; state.act = {stage: 'email', email: '', err: '', from: paid ? 'gracias' : 'entrar'};
+    if (cs) { claim(cs, 1); return; }
+    render();
   }
   function startCoach() {
     state.mode = 'coach';
