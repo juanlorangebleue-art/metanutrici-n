@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1LDCo/BOMcgqv2txf9Z7ezoecnn1L7KkcWkAEstf68c=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-RAzKYpzuVW5y25HFX06HfukG/Oy+HW86qGEDRQONPP8=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i371qTEjTomzZKOkzZzaHFxfoaAaxyMIwQdOQGpGpVA=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-RAzKYpzuVW5y25HFX06HfukG/Oy+HW86qGEDRQONPP8=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -951,8 +951,8 @@ var CONFIG = {
   ],
   // Acceso automático después de pagar (ver docs/acceso-automatico.md). Vacío = el acceso lo envía el coach a mano, como antes.
   // url y key son públicas (dirección del proyecto y clave publicable «anon»): nunca pongas aquí la clave secreta ni la de servicio.
-  supabase: {url: '', key: ''},
-  accessPublicKey: '',  // clave pública del acceso automático (la genera tools/clave-acceso.html; la privada va solo en Supabase)
+  supabase: {url: 'https://ovigwkpnykqcakchatay.supabase.co', key: 'sb_publishable_MLEgVZqZico9n2hgmGOwnw_GXYncym8'},
+  accessPublicKey: 'Fij9ixww2vTLuFc5K04do02TqL3y4q1B5ZRIM70trek.2NbxROL7LizDdE1lNv2eXef622OuyGxdHefSfxg1i98',  // clave pública del acceso automático (la genera tools/clave-acceso.html; la privada va solo en Supabase)
   // Vídeo de venta (VSL) del paso «Tu método», justo antes del precio. Rellena uno de los tres; vacío = no se muestra.
   // youtube: enlace del vídeo (mejor «oculto», no privado) · vimeo: enlace del vídeo · mp4: archivo subido al repositorio, p. ej. 'video/vsl.mp4'
   vsl: {youtube: '', vimeo: '', mp4: '', poster: '', titulo: 'Cómo funciona tu programa', duracion: ''},
