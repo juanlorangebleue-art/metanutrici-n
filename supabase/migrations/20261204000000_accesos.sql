@@ -27,5 +27,6 @@ create index if not exists accesos_pago_idx on public.accesos (stripe_pago);
 -- Seguridad: nadie entra desde la app ni con la clave pública. Solo las dos funciones del servidor (clave de servicio).
 alter table public.accesos enable row level security;
 revoke all on table public.accesos from anon, authenticated;
+grant select, insert, update, delete on table public.accesos to service_role; -- las funciones del servidor
 
 comment on table public.accesos is 'Pagos de Stripe que dan acceso al área privada de MetaNutrición. Para anular un acceso a mano, cambia estado a anulado. Borra las filas de clientes que lo pidan (RGPD); las facturas siguen en Stripe.';
