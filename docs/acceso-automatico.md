@@ -1,6 +1,6 @@
 # Acceso automático después de pagar
 
-Cuando alguien paga en Stripe, su área privada se activa sola: Stripe la devuelve a la app y entra directamente, sin escribir nada. En otro móvil entra con su email y un código de 6 cifras. Tú no tienes que mandar ningún enlace.
+Cuando alguien paga en Stripe, su área privada se activa sola: Stripe la devuelve a la app, crea su contraseña y entra. En otro móvil u ordenador entra con su email y su contraseña (si la olvida, recibe un código de 6 cifras y elige otra). Tú no tienes que mandar ningún enlace.
 
 Todo funciona en planes gratuitos: Supabase (base de datos, login por email y dos funciones) y Brevo (envío de los emails del código). Tardas unos 45 minutos la primera vez.
 
@@ -10,8 +10,9 @@ Todo funciona en planes gratuitos: Supabase (base de datos, login por email y do
 2. Paga con el enlace de Stripe de su plan. Stripe la devuelve a `app.metanutricion.es/?s=cs_...#gracias` con la referencia de su pago (solo la conoce quien pagó).
 3. Stripe avisa a la función `stripe-webhook` de Supabase. La función comprueba que el aviso viene de verdad de Stripe y guarda una fila en la tabla `accesos`: email, nombre, plan, fechas y referencia del pago. Nada de salud.
 4. En `#gracias` la app ve «Pago completado · Activando tu acceso» y pide el acceso a la función `acceso` con esa referencia. Si el aviso de Stripe tarda unos segundos, la app reintenta sola.
-5. En otro móvil, en `#entrar` escribe su email y Supabase le envía un código de 6 cifras (y un botón para entrar). En los dos casos, si el email tiene un pago activo, la función devuelve un acceso firmado con tu clave privada. La app lo comprueba con la clave pública y abre el área privada.
-6. Si devuelves el dinero en Stripe, o hay una reclamación, la fila pasa a `reembolsado` o `disputa` y la app cierra el acceso la próxima vez que se abra con internet.
+5. Con el acceso ya activo, la app le pide crear una contraseña (o «Ahora no»). La función `acceso` crea su usuario en Supabase Auth con el email del pago ya confirmado; solo se puede hacer en las 72 horas siguientes al pago.
+6. En otro dispositivo, en `#entrar` escribe email y contraseña. Si la olvidó, «¿Olvidaste tu contraseña?» le envía un código de 6 cifras y elige una nueva. En todos los casos, si el email tiene un pago activo, la función devuelve un acceso firmado con tu clave privada. La app lo comprueba con la clave pública y abre el área privada.
+7. Si devuelves el dinero en Stripe, o hay una reclamación, la fila pasa a `reembolsado` o `disputa` y la app cierra el acceso la próxima vez que se abra con internet.
 
 Los enlaces que creas tú desde el panel del coach siguen funcionando igual. Mientras no termines estos pasos, la app sigue con el sistema de antes (diagnóstico por WhatsApp y enlace manual).
 

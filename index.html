@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nAymWRTiqFbiep5BXvIf/W1hOZfQrdDjNBLdtAyw0e8=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-lmC3GJnBrrs5LWd2STMFM8g2SMvpxazFbkRKOrD6U3k=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nAymWRTiqFbiep5BXvIf/W1hOZfQrdDjNBLdtAyw0e8=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-MQvGCVHHQglQTz6+8RaBfNd0WEagTzP95Wsw/7vX3so=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -94,7 +94,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
 legend { font: 600 12px var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin-bottom: 4px; }
 .row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
 label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
-input[type=number], input[type=text], select, textarea {
+input[type=number], input[type=text], input[type=password], select, textarea {
   width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
   padding: 9px 10px; color: var(--ink); font-size: 16px;
 }
@@ -507,7 +507,7 @@ legend { font-size: 15px; color: var(--ink); }
 .btn.is-busy::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
 .linkish { color: var(--mint); }
-input[type=number], input[type=text], input[type=email], select, textarea { border-radius: 12px; padding: 12px 14px; background: #0C1310; border: 1px solid var(--hair-2); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); transition: border-color .2s var(--ease), box-shadow .2s var(--ease); width: 100%; color: var(--ink); font-size: 16px; }
+input[type=number], input[type=text], input[type=email], input[type=password], select, textarea { border-radius: 12px; padding: 12px 14px; background: #0C1310; border: 1px solid var(--hair-2); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); transition: border-color .2s var(--ease), box-shadow .2s var(--ease); width: 100%; color: var(--ink); font-size: 16px; }
 input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); outline: none; }
 label.f { font-size: 14px; color: var(--soft); gap: 6px; }
 .err:empty { display: none; }
@@ -801,6 +801,20 @@ body.client { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .demo-bar { max-width: 1200px; margin: 0 auto; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: #04130D; background: var(--vol); border-radius: 0 0 12px 12px; }
 .demo-bar a { color: #04130D; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Panel del coach: misma estructura que la app del cliente; la ficha (formulario) solo se ve en su sección. */
+body.coach.ficha .form { display: grid; }
+body.coach .shell { display: flex; flex-direction: column; gap: 16px; }
+body.coach .form { order: 2; position: static; max-height: none; overflow: visible; }
+body.coach .result { order: 1; }
+body.coach .seg { overflow-x: auto; max-width: 100%; }
+body.coach .seg-b { white-space: nowrap; }
+.coach-hint { margin: 0; }
+
+.pw { position: relative; display: block; }
+.pw input { width: 100%; padding-right: 76px; }
+.pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--mint); font: 600 14px/1 var(--font, inherit); padding: 10px; cursor: pointer; }
+.act input[readonly] { color: var(--soft); }
 </style>
 </head>
 <body>
@@ -1915,7 +1929,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   var FORM_DEF = {meta:'', entreno:3, lugar:'gym', tiempo:'normal', motivo:''};
   var STORES = [['Mercadona','https://tienda.mercadona.es/search-results?query='],['Carrefour','https://www.carrefour.es/?q='],
                 ['Dia','https://www.dia.es/search?q='],['Lidl','https://www.lidl.es/q/search?q=']];
-  var state = {d: null, week: null, tab: 'menu', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
+  var state = {d: null, week: null, tab: 'resumen', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
   var coachKey = null, prices = {};
   function svgI(d) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   // Iconos dibujados (un mismo trazo), en lugar de emojis.
@@ -1972,7 +1986,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   /* ---------- Render principal ---------- */
   function render() {
     var res = $('result');
-    document.body.className = (state.d ? 'goal-' + state.d.objetivo : '') + (state.mode !== 'coach' ? ' client' : '');
+    document.body.className = (state.d ? 'goal-' + state.d.objetivo : '') + ' client' + (state.mode === 'coach' ? ' coach' + (state.tab === 'ficha' ? ' ficha' : '') : '');
     $('exampleBadge').hidden = !(state.mode === 'coach' && state.isExample);
 
     if (state.mode === 'locked' || state.mode === 'dx') { $('goalPill').hidden = true; res.innerHTML = dxView(); dxAfter(); return; }
@@ -1986,8 +2000,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     $('goalPill').textContent = MN.GOAL_NAME[d.objetivo];
 
     if (MN.healthBlock(d)) {
-      res.innerHTML = '<div class="panel blocked"><h2>Este caso necesita un profesional sanitario</h2>' +
-        '<p>Por la información de salud indicada, MetaNutrición no puede generar un plan orientativo. Recomienda al cliente acudir a un dietista-nutricionista colegiado o a su médico.</p></div>';
+      res.innerHTML = (state.mode === 'coach' ? coachHead(d, null) : '') + '<div class="panel blocked"><h2>Este caso necesita un profesional sanitario</h2>' +
+        '<p>Por la información de salud indicada, MetaNutrición no puede generar un plan orientativo. Recomienda al cliente acudir a un dietista-nutricionista colegiado o a su médico.</p></div>' +
+        (state.mode === 'coach' ? coachNav('ficha') : '');
+      if (state.mode === 'coach') { state.tab = 'ficha'; document.body.classList.add('ficha'); }
       return;
     }
     var plan = MN.buildPlan(d, state.week), t = plan.t;
@@ -1998,38 +2014,52 @@ if (typeof module !== 'undefined') module.exports = MN;
       return;
     }
     var avgDev = plan.days.reduce(function (s, x) { return s + Math.abs(x.dev); }, 0) / 7;
-    var html = '';
-    if (false) {
-      html += '<div class="panel client-bar"><span class="meta">Plan personal de <b>' + esc(d.nombre) + '</b> · válido hasta el <b>' + fmtDate(state.client.exp) + '</b>. Tus datos están bloqueados: si algo cambia, pide a tu coach un enlace nuevo.</span>' +
-        (state.preview ? '<button class="btn small" id="exitPreview">Volver al modo coach</button>' : '') + '</div>';
-    }
     var oc = MN.optionCount(d), totalOpts = oc.reduce(function (s, x) { return s + x.recipes + x.combos; }, 0);
-    html += '<section class="panel summary"><div class="summary-head"><h2 class="client-name">' + esc(d.nombre) + '</h2>' +
-      '<span class="meta">' + (d.sexo === 'h' ? 'Hombre' : 'Mujer') + ' · ' + d.edad + ' años · ' + d.altura + ' cm · ' + String(d.peso).replace('.', ',') + ' kg · ' + MN.LEVEL_NAME[d.nivel] + '</span></div>' +
-      '<div class="kpis"><div><div class="kcal">' + n0(t.kcal) + '<small>kcal al día</small></div></div>' +
-      macro('Proteína', t.p, t.p*4/t.kcal) + macro('Carbohidratos', t.c, t.c*4/t.kcal) + macro('Grasas', t.f, t.f*9/t.kcal) + '</div>' +
-      '<div class="calc-line"><span>Metabolismo basal <b>' + n0(t.tmb) + ' kcal</b></span><span>Mantenimiento <b>' + n0(t.tdee) + ' kcal</b></span>' +
-      '<span>Ajuste por objetivo <b>×' + String(t.factor.toFixed(2)).replace('.', ',') + '</b></span>' +
-      '<span>Precisión del menú <b class="' + (avgDev <= 0.05 ? 'ok' : 'off') + '">±' + (avgDev*100).toFixed(1).replace('.', ',') + ' %</b></span>' +
-      '<span>Opciones que cumplen tus macros <b>' + n0(totalOpts) + '</b></span></div>' +
-      (state.mode === 'coach' ? '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' : '') +
-      t.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
-
-    var tabs = [['menu','Menú semanal'],['objetivo','Objetivo y entreno'],['compra','Compra y gastos'],['libre','Comida libre'],['poster','Póster para la nevera']];
-    if (state.mode === 'coach') tabs.push(['seguimiento','Seguimiento'], ['cliente','Cliente']);
-    if (!tabs.some(function (x) { return x[0] === state.tab; })) state.tab = 'menu';
-    html += '<div class="tabs" role="tablist">' + tabs.map(function (x) {
-      return '<button class="tab" role="tab" data-tab="' + x[0] + '" aria-selected="' + (state.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
-
-    if (state.tab === 'menu') html += menuView(plan);
-    if (state.tab === 'objetivo') html += '<div class="cards">' + goalCard(plan, null) + balanceCard(plan) + trainingCard(true) + '</div>';
-    if (state.tab === 'compra') html += shopView(plan);
-    if (state.tab === 'libre') html += cheatView(plan);
-    if (state.tab === 'poster') html += posterView(plan, true);
-    if (state.tab === 'cliente') html += clientTabView();
-    if (state.tab === 'seguimiento') html += segView();
+    // Panel del coach con la misma estructura que la app del cliente: saludo, secciones en la barra flotante de abajo.
+    var tab = state.tab === 'objetivo' ? 'resumen' : state.tab;
+    if (['resumen','menu','compra','libre','poster','ficha','seguimiento','cliente'].indexOf(tab) < 0) tab = 'resumen';
+    state.tab = tab;
+    var html = coachHead(d, plan);
+    if (tab === 'resumen') {
+      html += '<section class="panel summary"><div class="summary-head"><h2 class="client-name">' + esc(d.nombre) + '</h2>' +
+        '<span class="meta">' + (d.sexo === 'h' ? 'Hombre' : 'Mujer') + ' · ' + d.edad + ' años · ' + d.altura + ' cm · ' + String(d.peso).replace('.', ',') + ' kg · ' + MN.LEVEL_NAME[d.nivel] + '</span></div>' +
+        '<div class="kpis"><div><div class="kcal">' + n0(t.kcal) + '<small>kcal al día</small></div></div>' +
+        macro('Proteína', t.p, t.p*4/t.kcal) + macro('Carbohidratos', t.c, t.c*4/t.kcal) + macro('Grasas', t.f, t.f*9/t.kcal) + '</div>' +
+        '<div class="calc-line"><span>Metabolismo basal <b>' + n0(t.tmb) + ' kcal</b></span><span>Mantenimiento <b>' + n0(t.tdee) + ' kcal</b></span>' +
+        '<span>Ajuste por objetivo <b>×' + String(t.factor.toFixed(2)).replace('.', ',') + '</b></span>' +
+        '<span>Precisión del menú <b class="' + (avgDev <= 0.05 ? 'ok' : 'off') + '">±' + (avgDev*100).toFixed(1).replace('.', ',') + ' %</b></span>' +
+        '<span>Opciones que cumplen sus macros <b>' + n0(totalOpts) + '</b></span></div>' +
+        '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' +
+        t.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
+      html += '<div class="cards">' + goalCard(plan, null) + balanceCard(plan) + trainingCard(true) + '</div>';
+    }
+    if (tab === 'menu' || tab === 'compra' || tab === 'libre' || tab === 'poster') {
+      html += '<div class="seg" role="group">' + [['menu','Semana'],['compra','Compra'],['libre','Comida libre'],['poster','Póster']].map(function (x) {
+        return '<button class="seg-b" data-tab="' + x[0] + '" aria-pressed="' + (tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      if (tab === 'menu') html += menuView(plan);
+      if (tab === 'compra') html += shopView(plan);
+      if (tab === 'libre') html += cheatView(plan);
+      if (tab === 'poster') html += posterView(plan, true);
+    }
+    if (tab === 'ficha') html += '<p class="meta coach-hint">Cambia los datos de ' + esc(d.nombre.split(' ')[0]) + ' y pulsa «Generar plan». También puedes pegar el código MN1 de su diagnóstico.</p>';
+    if (tab === 'cliente') html += clientTabView();
+    if (tab === 'seguimiento') html += segView();
+    html += coachNav(tab);
+    document.body.classList.toggle('ficha', tab === 'ficha');
     res.innerHTML = html;
     $('printArea').innerHTML = posterView(plan, false);
+  }
+  function coachHead(d, plan) {
+    return '<header class="app-head"><div><div class="hello">Panel del coach</div>' +
+      '<div class="meta">' + esc(d.nombre) + ' · ' + MN.GOAL_NAME[d.objetivo] + (plan ? ' · ' + n0(plan.t.kcal) + ' kcal' : '') + '</div></div></header>';
+  }
+  function coachNav(tab) {
+    var menuOn = ['menu','compra','libre','poster'].indexOf(tab) >= 0;
+    return '<nav class="bnav" aria-label="Secciones del coach">' + [['resumen','Resumen','M4 19V5M4 19h16M8 15l4-4 3 3 5-6'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],
+      ['ficha','Ficha','M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4'],['seguimiento','Check-ins','M5 12l4 4 10-10'],['cliente','Cliente','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6']].map(function (x) {
+      var on = x[0] === tab || (x[0] === 'menu' && menuOn);
+      return '<button class="bnav-b" data-tab="' + x[0] + '" aria-current="' + (on ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
+    }).join('') + '</nav>';
   }
   function macro(label, g, share) {
     return '<div class="macro"><div class="lab"><span>' + label + '</span><span>' + Math.round(share*100) + ' %</span></div>' +
@@ -2639,15 +2669,25 @@ if (typeof module !== 'undefined') module.exports = MN;
      4. La app verifica la firma con CONFIG.accessPublicKey y abre el área privada con el diagnóstico guardado en este móvil. */
   var SESSTORE = 'metanutricion-sesion';
   function sbOn() { var s = CONFIG.supabase || {}; return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(s.url || '') && !!s.key && !!CONFIG.accessPublicKey && !!window.fetch; }
-  function sbFetch(path, body, tok) {
+  function sbFetch(path, body, tok, method) {
     var hd = {'apikey': CONFIG.supabase.key, 'Content-Type': 'application/json'}; if (tok) hd.Authorization = 'Bearer ' + tok;
-    return fetch(CONFIG.supabase.url.replace(/\/$/, '') + path, {method: 'POST', headers: hd, body: JSON.stringify(body || {}), credentials: 'omit', cache: 'no-store'})
+    return fetch(CONFIG.supabase.url.replace(/\/$/, '') + path, {method: method || 'POST', headers: hd, body: JSON.stringify(body || {}), credentials: 'omit', cache: 'no-store'})
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j && typeof j === 'object' ? j : {}; j._status = r.status; return j; }); });
   }
   function sbSendCode(email) { return sbFetch('/auth/v1/otp?redirect_to=' + encodeURIComponent(baseUrl()), {email: email, create_user: true}); }
   function sbVerify(email, code) { return sbFetch('/auth/v1/verify', {type: 'email', email: email, token: code}); }
   function sbRefresh(rt) { return sbFetch('/auth/v1/token?grant_type=refresh_token', {refresh_token: rt}); }
   function sbAccess(at) { return sbFetch('/functions/v1/acceso', {}, at); }
+  function sbLogin(email, pw) { return sbFetch('/auth/v1/token?grant_type=password', {email: email, password: pw}); }
+  function sbSetPass(at, pw) { return sbFetch('/auth/v1/user', {password: pw}, at, 'PUT'); }
+  // Recién pagado: crea su usuario (email del pago + contraseña) con la referencia del pago de Stripe.
+  function sbCreatePass(cs, pw) { return sbFetch('/functions/v1/acceso', {session: cs, password: pw}); }
+  // Demo sin Supabase: simula el servidor para ver las pantallas reales sin cobrar ni crear usuarios.
+  function demoAct() { return CONFIG.demo && !sbOn(); }
+  function demoEnter() {
+    var d = localDx() || EXAMPLE; state.d = d;
+    return makeToken(12).then(function (tok) { state.act = null; lsSet(CLIENTSTORE, tok); return enterClient(tok, false); }).then(function () { window.scrollTo(0, 0); });
+  }
   // Vuelta de Stripe con el id del pago (?s=cs_...): basta para entrar sin escribir nada. Se guarda aparte para comprobar el acceso más adelante.
   var PAYSTORE = 'metanutricion-pago';
   function sbClaim(cs) { return sbFetch('/functions/v1/acceso', {session: cs}); }
@@ -2669,31 +2709,84 @@ if (typeof module !== 'undefined') module.exports = MN;
     caducado: 'Tus 12 semanas han terminado. Escríbeme para renovar.'
   };
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function pwField(id, label, auto) {
+    return '<label class="f">' + label + '<span class="pw"><input type="password" id="' + id + '" autocomplete="' + auto + '" minlength="8" maxlength="72" placeholder="Mínimo 8 caracteres">' +
+      '<button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar contraseña">Ver</button></span></label>';
+  }
   function activateView() {
-    var a = state.act || (state.act = {stage: 'email', email: '', err: '', from: 'entrar'}), paid = a.from === 'gracias';
-    var h = '<div class="dx act fwd">';
+    var a = state.act || (state.act = {stage: 'login', email: '', err: '', from: 'entrar'}), paid = a.from === 'gracias';
+    var h = '<div class="dx act fwd">', err = '<p class="err" role="alert">' + esc(a.err || '') + '</p>';
+    var busy = function (id, txt) { return '<button class="btn primary big' + (a.busy ? ' is-busy' : '') + '" id="' + id + '"' + (a.busy ? ' disabled' : '') + '>' + (a.busy ? esc(a.msg || 'Un momento') : txt) + '</button>'; };
     if (a.claim) return h + '<div class="act-card act-claim"><div class="act-ok">' + ICON.check + '</div><h2>Pago completado</h2>' +
-      '<p class="lead">' + esc(a.msg || 'Preparando tu área privada') + '…</p><ol class="act-steps"><li class="done">Pago con Stripe</li><li class="on">Activando tu acceso</li><li>Tu plan, listo</li></ol>' +
+      '<p class="lead">' + esc(a.msg || 'Preparando tu área privada') + '…</p><ol class="act-steps"><li class="done">Pago con Stripe</li><li class="on">Activando tu acceso</li><li>Tu contraseña</li></ol>' +
       '<div class="act-bar" aria-hidden="true"><i></i></div></div></div>';
+    // 1. Recién pagado: su acceso ya está activo; crea la contraseña para entrar desde cualquier dispositivo.
+    if (a.stage === 'pass') return h + '<div class="act-card"><div class="act-ok">' + ICON.check + '</div><h2>Tu acceso está activo</h2>' +
+      '<p class="lead">Crea tu contraseña para entrar desde cualquier móvil u ordenador.</p>' +
+      '<ol class="act-steps"><li class="done">Pago con Stripe</li><li class="done">Acceso activado</li><li class="on">Tu contraseña</li></ol>' +
+      '<label class="f">Email<input type="email" id="actEmail" value="' + esc(a.email) + '" readonly autocomplete="username"></label>' +
+      pwField('actPass', 'Crea tu contraseña', 'new-password') + busy('actCreate', 'Crear contraseña y entrar') + err +
+      '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actSkip">Ahora no, entrar ya</button></p></div></div>';
+    // 2. Nueva contraseña tras entrar con un código (la olvidó o no la creó).
+    if (a.stage === 'newpass') return h + '<div class="act-card"><h2>Elige tu nueva contraseña</h2><p class="lead">La usarás para entrar con <b>' + esc(a.email) + '</b>.</p>' +
+      pwField('actPass', 'Nueva contraseña', 'new-password') + busy('actNewPass', 'Guardar y entrar') + err + '</div></div>';
+    // 3. Entrar: email y contraseña.
+    if (a.stage === 'login') return h + '<h2>Entra en tu área privada</h2><p class="lead">Con el email con el que pagaste y tu contraseña.</p><div class="act-card">' +
+      '<label class="f">Email<input type="email" id="actEmail" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(a.email) + '" placeholder="tu@email.com"></label>' +
+      pwField('actPass', 'Contraseña', 'current-password') + busy('actLogin', 'Entrar') + err +
+      '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actForgot">¿Olvidaste tu contraseña o aún no la tienes?</button></p></div></div>';
+    // 4. Código por email (recuperar contraseña, o si el acceso automático no pudo abrirse).
     h += paid ? '<div class="act-ok">' + ICON.check + '</div><h2>Pago completado. Activa tu área privada</h2><p class="lead">Escribe el email que pusiste al pagar: te llega un código y entras al momento.</p>'
-      : '<h2>Entra en tu área privada</h2><p class="lead">Escribe el email con el que pagaste. Te enviamos un código: sin contraseñas.</p>';
-    var s2 = a.stage === 'email' ? 'on' : 'done', s3 = a.stage === 'email' ? '' : 'on';
-    h += '<ol class="act-steps">' + (paid ? '<li class="done">Pago con Stripe</li>' : '') + '<li class="' + s2 + '">Tu email</li><li class="' + s3 + '">Código y entras</li></ol><div class="act-card">';
+      : '<h2>' + (a.reset ? 'Recupera tu acceso' : 'Entra con un código') + '</h2><p class="lead">Escribe el email con el que pagaste. Te enviamos un código de 6 cifras' + (a.reset ? ' y después eliges tu contraseña.' : '.') + '</p>';
+    h += '<div class="act-card">';
     if (a.stage === 'email') h += '<label class="f">Email<input type="email" id="actEmail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(a.email) + '" placeholder="tu@email.com"></label>' +
       '<button class="btn primary big' + (a.sending ? ' is-busy' : '') + '" id="actSend">' + ICON.mail + 'Enviarme el código</button>';
     else h += (a.email ? '<p style="margin:0">Te hemos enviado un código a <b>' + esc(a.email) + '</b>. Si no lo ves, mira en spam o en promociones.</p>' +
         '<label class="f">Código del email<input type="text" id="actCode" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="······"></label>' : '') +
-      '<button class="btn primary big' + (a.stage === 'busy' ? ' is-busy' : '') + '" id="actVerify">' + (a.stage === 'busy' ? esc(a.msg || 'Comprobando') : 'Entrar') + '</button>' +
-      (a.email ? '<p class="meta" style="margin:0">También puedes pulsar el botón del email desde este móvil. <button class="opt-btn" id="actRestart">Cambiar email o pedir otro código</button></p>' : '');
-    h += '<p class="err" role="alert">' + esc(a.err || '') + '</p></div>';
-    h += paid ? '<div class="dx-sec"><h3>¿Elegiste Coaching?</h3><p class="meta" style="margin:0">Envía también tu diagnóstico a tu coach para que lo tenga antes de vuestra primera videollamada.</p>' + coachDxBox(true) + '</div>'
-      : accessBox(false).replace('Ya tengo plan: entrar con mi código', 'Tengo un enlace que me envió mi coach');
+      '<button class="btn primary big' + (a.stage === 'busy' ? ' is-busy' : '') + '" id="actVerify">' + (a.stage === 'busy' ? esc(a.msg || 'Comprobando') : 'Continuar') + '</button>' +
+      (a.email ? '<p class="meta" style="margin:0"><button class="opt-btn" id="actRestart">Cambiar email o pedir otro código</button></p>' : '');
+    h += err + (paid ? '' : '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actToLogin">Volver a entrar con contraseña</button></p>') + '</div>';
     return h + '</div>';
+  }
+  function pwVal() { return (($('actPass') || {}).value || ''); }
+  function pwBad(pw) { return pw.length < 8 ? 'La contraseña necesita al menos 8 caracteres.' : pw.length > 72 ? 'La contraseña es demasiado larga.' : ''; }
+  function actLogin() {
+    var a = state.act, em = (($('actEmail') || {}).value || '').trim().toLowerCase(), pw = pwVal();
+    a.email = em;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { a.err = 'Revisa el email: parece incompleto.'; render(); return; }
+    if (!pw) { a.err = 'Escribe tu contraseña.'; render(); if ($('actPass')) $('actPass').focus(); return; }
+    a.busy = true; a.msg = 'Entrando'; a.err = ''; render();
+    if (demoAct()) { wait(900).then(demoEnter); return; }
+    sbLogin(em, pw).then(function (s) {
+      if (!s.access_token) { a.busy = false; a.err = s._status === 429 ? 'Demasiados intentos. Espera un minuto.' : 'Email o contraseña incorrectos. Si no recuerdas la contraseña, pide un código.'; render(); return; }
+      sbSaveSession(s); a.busy = false; return activate(s.access_token, 0);
+    }).catch(function () { a.busy = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actCreate() {
+    var a = state.act, pw = pwVal(), bad = pwBad(pw);
+    if (bad) { a.err = bad; render(); if ($('actPass')) $('actPass').focus(); return; }
+    a.busy = true; a.msg = 'Creando tu acceso'; a.err = ''; render();
+    if (demoAct()) { wait(900).then(demoEnter); return; }
+    sbCreatePass(a.cs, pw).then(function (r) {
+      if (!r.ok) { a.busy = false; a.err = 'No hemos podido guardar la contraseña. Puedes entrar ya y crearla después con «¿Olvidaste tu contraseña?».'; render(); return; }
+      return sbLogin(a.email, pw).then(function (s) { if (s.access_token) sbSaveSession(s); }).catch(function () {}).then(function () { return useAccess(a.pending); });
+    }).catch(function () { a.busy = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actNewPass() {
+    var a = state.act, pw = pwVal(), bad = pwBad(pw);
+    if (bad) { a.err = bad; render(); return; }
+    a.busy = true; a.msg = 'Guardando'; a.err = ''; render();
+    sbSetPass(a.at, pw).then(function (r) {
+      a.busy = false;
+      if (r._status >= 300) { a.err = r._status === 422 ? 'Elige una contraseña distinta y más segura.' : 'No hemos podido guardarla. Inténtalo en un minuto.'; render(); return; }
+      return activate(a.at, 0);
+    }).catch(function () { a.busy = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
   }
   function actSend() {
     var a = state.act, em = (($('actEmail') || {}).value || '').trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { a.email = em; a.err = 'Revisa el email: parece incompleto.'; render(); return; }
     a.email = em; a.err = ''; a.sending = true; render();
+    if (demoAct()) { wait(700).then(function () { a.sending = false; a.stage = 'code'; render(); }); return; }
     sbSendCode(em).then(function (r) {
       a.sending = false;
       if (r._status >= 200 && r._status < 300) { a.stage = 'code'; render(); if ($('actCode')) $('actCode').focus(); return; }
@@ -2704,9 +2797,12 @@ if (typeof module !== 'undefined') module.exports = MN;
     var a = state.act, code = (($('actCode') || {}).value || '').replace(/\D/g, '');
     if (code.length < 6) { a.err = 'Escribe el código que te ha llegado por email (6 cifras o más).'; render(); return; }
     a.stage = 'busy'; a.msg = 'Comprobando el código'; a.err = ''; render();
+    if (demoAct()) { wait(700).then(function () { if (a.reset) { a.stage = 'newpass'; render(); } else demoEnter(); }); return; }
     sbVerify(a.email, code).then(function (s) {
       if (!s.access_token) { a.stage = 'code'; a.err = 'Ese código no es válido o ha caducado. Pide uno nuevo.'; render(); return; }
-      sbSaveSession(s); return activate(s.access_token, 0);
+      sbSaveSession(s);
+      if (a.reset) { a.stage = 'newpass'; a.at = s.access_token; a.err = ''; render(); if ($('actPass')) $('actPass').focus(); return; }
+      return activate(s.access_token, 0);
     }).catch(function () { a.stage = 'code'; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
   }
   function useAccess(r) {
@@ -2720,7 +2816,13 @@ if (typeof module !== 'undefined') module.exports = MN;
   function claim(cs, tries) {
     var a = state.act; a.claim = true; a.msg = tries > 1 ? 'Confirmando tu pago con Stripe' : 'Preparando tu área privada'; render();
     return sbClaim(cs).then(function (r) {
-      if (r.token) { lsSet(PAYSTORE, cs); return useAccess(r); }
+      if (r.token) {
+        lsSet(PAYSTORE, cs);
+        return verifyToken(r.token).then(function (p) {
+          if (!p) throw new Error('firma');
+          lsSet(CLIENTSTORE, r.token); a.claim = false; a.stage = 'pass'; a.email = r.email || ''; a.cs = cs; a.pending = r; a.err = ''; render();
+        });
+      }
       if (r.estado === 'sin_pago' && tries < 10) return wait(2500).then(function () { return claim(cs, tries + 1); });
       a.claim = false; a.stage = 'email'; a.email = r.email || '';
       a.err = r.estado === 'sin_pago' ? 'Tu pago se está confirmando. Escribe el email con el que pagaste y te mandamos un código para entrar.' : (ACT_ERR[r.estado] || 'No hemos podido abrir tu acceso automáticamente. Escribe tu email y te mandamos un código.');
@@ -2734,8 +2836,8 @@ if (typeof module !== 'undefined') module.exports = MN;
     return sbAccess(at).then(function (r) {
       if (r.token) return useAccess(r);
       if (r.estado === 'sin_pago' && tries < 5) return wait(3000).then(function () { return activate(at, tries + 1); });
-      a.stage = a.email ? 'code' : 'email'; a.err = ACT_ERR[r.estado] || 'No hemos podido abrir tu acceso. Inténtalo en un minuto o escríbeme por WhatsApp.'; render();
-    }).catch(function () { a.stage = a.email ? 'code' : 'email'; a.err = 'No hemos podido comprobar tu acceso. Revisa tu conexión e inténtalo de nuevo.'; render(); });
+      a.stage = 'login'; a.err = ACT_ERR[r.estado] || 'No hemos podido abrir tu acceso. Inténtalo en un minuto o escríbeme por WhatsApp.'; render();
+    }).catch(function () { a.stage = 'login'; a.err = 'No hemos podido comprobar tu acceso. Revisa tu conexión e inténtalo de nuevo.'; render(); });
   }
   // Al abrir la app con un acceso automático, se comprueba en segundo plano si sigue activo (devolución, anulación o renovación).
   function revalidate() {
@@ -3390,6 +3492,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   });
   $('result').addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return;
+    if (e.target.id === 'actPass' || (e.target.id === 'actEmail' && state.act && /^(login|pass)$/.test(state.act.stage))) { e.preventDefault(); var st0 = state.act.stage; if (st0 === 'login') actLogin(); else if (st0 === 'pass') actCreate(); else if (st0 === 'newpass') actNewPass(); return; }
     if (e.target.id === 'actEmail') { e.preventDefault(); actSend(); }
     if (e.target.id === 'actCode') { e.preventDefault(); actVerify(); }
   });
@@ -3407,7 +3510,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (b.dataset.seg) { state.segId = b.dataset.seg; render(); return; }
     if (b.id === 'segBack') { state.segId = null; render(); return; }
     if (b.id === 'demoPayOk') { location.hash = '#gracias'; return; }
-    if (b.dataset.tab) { if (state.mode === 'client' && b.dataset.tab === 'libre') { state.ctab = 'menu'; state.msub = 'libre'; } else state.tab = b.dataset.tab; state.open = -1; render(); return; }
+    if (b.dataset.tab) { if (state.mode === 'client' && b.dataset.tab === 'libre') { state.ctab = 'menu'; state.msub = 'libre'; } else state.tab = b.dataset.tab; state.open = -1; render(); if (b.classList.contains('bnav-b')) window.scrollTo(0, 0); return; }
     if (b.dataset.ctab) { state.ctab = b.dataset.ctab; state.lesson = 0; state.open = -1; render(); window.scrollTo(0, 0); return; }
     if (b.dataset.msub) { state.msub = b.dataset.msub; render(); return; }
     if (b.dataset.goto) { state.ctab = 'menu'; state.msub = b.dataset.goto; render(); window.scrollTo(0, 0); return; }
@@ -3424,6 +3527,13 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (b.id === 'toCommit') { var cb = $('dxCommit'); if (cb) cb.scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
     if (b.dataset.vsl) { playVsl(b); return; }
     if (b.id === 'actSend') { actSend(); return; }
+    if (b.id === 'actLogin') { actLogin(); return; }
+    if (b.id === 'actCreate') { actCreate(); return; }
+    if (b.id === 'actNewPass') { actNewPass(); return; }
+    if (b.id === 'actSkip') { var pa = state.act.pending; if (demoAct()) demoEnter(); else useAccess(pa); return; }
+    if (b.id === 'actForgot') { state.act.stage = 'email'; state.act.reset = true; state.act.err = ''; render(); return; }
+    if (b.id === 'actToLogin') { state.act.stage = 'login'; state.act.reset = false; state.act.err = ''; render(); return; }
+    if (b.dataset.eye) { var pi = $(b.dataset.eye); if (pi) { var sh = pi.type === 'password'; pi.type = sh ? 'text' : 'password'; b.textContent = sh ? 'Ocultar' : 'Ver'; b.setAttribute('aria-label', sh ? 'Ocultar contraseña' : 'Mostrar contraseña'); } return; }
     if (b.id === 'actVerify') { actVerify(); return; }
     if (b.id === 'actRestart') { state.act.stage = 'email'; state.act.err = ''; render(); return; }
     if (b.id === 'needDxGo') { state.mode = 'dx'; state.dx = {step: 1, d: JSON.parse(JSON.stringify(DX_DEF)), err: '', plan: CONFIG.planInicial, anim: 'fwd'}; render(); window.scrollTo(0, 0); return; }
@@ -3553,17 +3663,22 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (document.querySelector('.demo-bar')) return;
     var bar = document.createElement('div'); bar.className = 'demo-bar';
     var t = document.createElement('b'); t.textContent = 'Demo · pagos de 0 €'; bar.appendChild(t);
-    [['#diagnostico-ig', 'Diagnóstico'], ['#coach', 'Panel del coach']].forEach(function (x) { var a = document.createElement('a'); a.href = x[0]; a.textContent = x[1]; bar.appendChild(a); });
+    [['#diagnostico-ig', 'Diagnóstico'], ['#entrar', 'Entrar'], ['#coach', 'Panel del coach']].forEach(function (x) { var a = document.createElement('a'); a.href = x[0]; a.textContent = x[1]; bar.appendChild(a); });
     document.body.insertBefore(bar, document.body.firstChild);
   }
   // #gracias (vuelta de Stripe) y #entrar: acceso automático si está configurado; si no, la página de gracias de siempre.
   function openActivation() {
     var paid = /^#gracias/.test(location.hash), stored = lsGet(CLIENTSTORE), cs = sbOn() ? stripeSession() : '';
     // Quien ya tiene su acceso en este móvil entra directo (si acaba de renovar, el acceso nuevo llega al comprobarlo en segundo plano).
-    if (stored && !coachKey && !cs) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} enterClient(stored, false); return; }
+    if (stored && !coachKey && !cs && !demoAct()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} enterClient(stored, false); return; }
+    if (demoAct()) {
+      state.mode = 'activar'; state.act = {stage: paid ? 'pass' : 'login', email: paid ? 'tu@email.com' : '', err: '', from: paid ? 'gracias' : 'entrar'};
+      if (paid) { state.act.claim = true; render(); wait(2200).then(function () { state.act.claim = false; render(); }); return; }
+      render(); return;
+    }
     if (!sbOn()) { state.mode = paid ? 'thanks' : 'locked'; render(); return; }
     if (cs) cleanUrl();
-    state.mode = 'activar'; state.act = {stage: 'email', email: '', err: '', from: paid ? 'gracias' : 'entrar'};
+    state.mode = 'activar'; state.act = {stage: paid ? 'email' : 'login', email: '', err: '', from: paid ? 'gracias' : 'entrar'};
     if (cs) { claim(cs, 1); return; }
     render();
   }

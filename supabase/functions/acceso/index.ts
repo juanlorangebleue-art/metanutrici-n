@@ -2,7 +2,9 @@
 // Dos formas de pedirlo:
 //   a) Justo después de pagar: Stripe devuelve al cliente a la app con el id de su pago (?s=cs_...). La app lo manda aquí y entra
 //      sin escribir nada. El id solo lo conoce quien pagó (Stripe lo pone en su navegador) y es imposible de adivinar.
-//   b) En otro móvil: con la sesión del cliente (después de escribir el código de 6 cifras o pulsar el botón del email).
+//      Con { session, password } crea además su usuario de Supabase Auth (email del pago + contraseña) para entrar en otros dispositivos.
+//      Solo durante las 72 horas siguientes al pago: después, la contraseña se cambia con «¿Olvidaste tu contraseña?» (código por email).
+//   b) En otro móvil: con la sesión del cliente (email y contraseña, o el código de 6 cifras del email).
 // Si hay un pago activo en «accesos», se devuelve un acceso firmado que la app comprueba con CONFIG.accessPublicKey.
 // El servidor no recibe ni guarda datos de salud: el plan se calcula en el móvil con el diagnóstico guardado allí.
 //
@@ -13,7 +15,7 @@
 //
 // GET  /acceso         → { ok: true } tras una consulta mínima a la base de datos (lo usa el aviso diario para que el proyecto gratuito no se pause)
 // POST /acceso         → { token, plan, expira, email } o { estado: 'sin_pago' | 'reembolsado' | 'disputa' | 'anulado' | 'caducado' }
-//                        cuerpo opcional { session: 'cs_...' } para la forma a); sin él, cabecera Authorization con la sesión (forma b)
+//                        cuerpo opcional { session: 'cs_...', password? } para la forma a); sin él, cabecera Authorization con la sesión (forma b)
 
 const URL_SB = Deno.env.get('SUPABASE_URL')!;
 const KEY = serviceKey();
@@ -53,6 +55,21 @@ async function firmar(payload: unknown): Promise<string> {
   return `${body}.${b64u(sig)}`;
 }
 
+// Crea el usuario con el email del pago ya confirmado, o le cambia la contraseña si ya existía (p. ej. entró antes con un código).
+async function guardarPassword(email: string, password: string): Promise<boolean> {
+  const c = await fetch(`${URL_SB}/auth/v1/admin/users`, { method: 'POST', headers: dbHeaders(), body: JSON.stringify({ email, password, email_confirm: true }) });
+  if (c.ok) return true;
+  if (c.status !== 422) return false;
+  // Ya existe: su id sale de un enlace generado (no se envía ningún email) y se actualiza la contraseña.
+  const g = await fetch(`${URL_SB}/auth/v1/admin/generate_link`, { method: 'POST', headers: dbHeaders(), body: JSON.stringify({ type: 'magiclink', email }) });
+  if (!g.ok) return false;
+  const gj = await g.json();
+  const id = gj?.id ?? gj?.user?.id;
+  if (!id) return false;
+  const u = await fetch(`${URL_SB}/auth/v1/admin/users/${id}`, { method: 'PUT', headers: dbHeaders(), body: JSON.stringify({ password, email_confirm: true }) });
+  return u.ok;
+}
+
 Deno.serve(async (req) => {
   const h = { ...cors(req), 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
   const res = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: h });
@@ -65,16 +82,24 @@ Deno.serve(async (req) => {
 
   // 1. ¿Quién es? Por el id del pago de Stripe (vuelta del pago) o por la sesión de Supabase Auth (código del email).
   let email = '';
+  let creada = false;
   let body: any = {};
   try { body = await req.json(); } catch { /* sin cuerpo */ }
   const ses = typeof body?.session === 'string' ? body.session : '';
   if (ses) {
     if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(ses)) return res(400, { error: 'Pago no válido' });
-    const r = await fetch(`${URL_SB}/rest/v1/accesos?stripe_session=eq.${encodeURIComponent(ses)}&select=email&limit=1`, { headers: dbHeaders() });
+    const r = await fetch(`${URL_SB}/rest/v1/accesos?stripe_session=eq.${encodeURIComponent(ses)}&select=email,creado&limit=1`, { headers: dbHeaders() });
     if (!r.ok) return res(503, { error: 'Base de datos no disponible' });
     const fila = (await r.json())[0];
     if (!fila) return res(403, { estado: 'sin_pago' }); // el aviso de Stripe puede tardar unos segundos: la app reintenta
     email = String(fila.email);
+    if (typeof body.password === 'string') {
+      const pw = body.password;
+      if (pw.length < 8 || pw.length > 72) return res(400, { error: 'La contraseña necesita entre 8 y 72 caracteres' });
+      if (Date.now() - new Date(fila.creado).getTime() > 72 * 3600 * 1000) return res(403, { error: 'Plazo terminado: usa «¿Olvidaste tu contraseña?»' });
+      if (!(await guardarPassword(email, pw))) return res(502, { error: 'No se pudo guardar la contraseña' });
+      creada = true;
+    }
   } else {
     const jwt = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
     if (!jwt) return res(401, { error: 'Falta la sesión' });
@@ -102,5 +127,5 @@ Deno.serve(async (req) => {
   // 3. Acceso firmado. Solo nombre de pila, plan y fechas.
   const token = await firmar({ v: 2, id: activa.codigo, st: activa.inicio, exp: ultimo, n: String(activa.nombre ?? '').split(' ')[0] || '', plan: activa.plan });
   await fetch(`${URL_SB}/rest/v1/accesos?id=eq.${activa.id}`, { method: 'PATCH', headers: dbHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ ultimo_acceso: new Date().toISOString() }) });
-  return res(200, { token, plan: activa.plan, expira: ultimo, email });
+  return res(200, { token, plan: activa.plan, expira: ultimo, email, ...(creada ? { ok: true } : {}) });
 });
