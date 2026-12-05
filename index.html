@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-b5OqOlzLZfOeE8h03QTRlV2FuINh332MQt2/OakmFCI=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-Dk30l+ikG3hz05cxw0sRkk/Ut4ie8S0QORei9xxVAzM=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nAymWRTiqFbiep5BXvIf/W1hOZfQrdDjNBLdtAyw0e8=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-MQvGCVHHQglQTz6+8RaBfNd0WEagTzP95Wsw/7vX3so=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -43,7 +43,7 @@
   --paper-muted: #5B6B65;
   --brand-print: #007A56;
   --goal: var(--brand);
-  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r: 12px;
 }
@@ -94,7 +94,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
 legend { font: 600 12px var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin-bottom: 4px; }
 .row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
 label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
-input[type=number], input[type=text], select, textarea {
+input[type=number], input[type=text], input[type=password], select, textarea {
   width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
   padding: 9px 10px; color: var(--ink); font-size: 16px;
 }
@@ -331,7 +331,7 @@ body.client .disclaimer { max-width: 720px; }
 .delta { font: 600 22px var(--font-display); color: var(--muted); }
 .delta.ok { color: var(--mint); }
 .delta.off { color: var(--vol); }
-.goal-why { margin: 0; font-style: italic; color: var(--muted); }
+.goal-why { margin: 0; color: var(--muted); }
 .en-rows { display: grid; gap: 10px; }
 .en-top { display: flex; justify-content: space-between; gap: 8px; }
 .en-val { font: 600 16px var(--font-display); font-variant-numeric: tabular-nums; }
@@ -442,147 +442,345 @@ body.client .topbar .tag, body.client #goalPill { display: none; }
 body.client .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 body.client .day { padding-left: 0; padding-right: 0; min-width: 0; text-align: center; }
 
-/* ===== Rediseño 2026-12: tono editorial de cuaderno de coach =====
-   Misma paleta aprobada (verde casi negro + esmeralda). Titulares y cifras en Instrument Serif, texto en Inter.
-   Menos cajas: secciones separadas por filetes finos. Sin etiquetas en mayúsculas ni emojis como iconos. */
-:root { --font-display: "Instrument Serif", Georgia, "Times New Roman", serif; --soft: #B9C9C2; --r: 14px; --ease: cubic-bezier(.16, 1, .3, 1); }
+/* ===== Diseño v3 (2026-12): capas flotantes =====
+   Una sola familia: Inter variable. Los titulares grandes usan su corte Display (tamaño óptico) con peso 700-800 y tracking cerrado;
+   el texto, Inter 400. Misma paleta aprobada. Profundidad en tres niveles de sombra (--e1 a --e3): lo que flota está más cerca y más claro.
+   Movimiento con propósito: entrada de cada paso según la dirección, cifras que cuentan hasta su valor y respuesta al pulsar. Todo se apaga con «reducir movimiento». */
+:root {
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --soft: #B9C9C2;
+  --raise: #1A2520;
+  --hair: rgba(236, 245, 241, 0.07);
+  --hair-2: rgba(236, 245, 241, 0.12);
+  --r: 18px; --r-lg: 24px; --r-sm: 12px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --spring: cubic-bezier(.34, 1.4, .64, 1);
+  --e1: inset 0 1px 0 rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.35), 0 6px 16px -6px rgba(0,0,0,.45);
+  --e2: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 6px rgba(0,0,0,.3), 0 18px 36px -12px rgba(0,0,0,.6);
+  --e3: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.35), 0 36px 72px -18px rgba(0,0,0,.75);
+  --glow: 0 10px 30px -8px rgba(0, 168, 120, .55);
+}
 ::selection { background: color-mix(in srgb, var(--brand) 45%, transparent); color: var(--ink); }
 html { scrollbar-color: #2A3833 var(--bg); -webkit-text-size-adjust: 100%; }
-body { font-size: 16px; line-height: 1.55; caret-color: var(--mint); -webkit-tap-highlight-color: transparent; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; line-height: 1.08; }
+body {
+  font-size: 16px; line-height: 1.55; caret-color: var(--mint); -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "cv11", "ss03"; /* a de un piso y cifras más abiertas: más legibles en móvil */
+  background: radial-gradient(120% 60% at 50% -10%, rgba(0,168,120,.10), transparent 60%) no-repeat, var(--bg);
+  min-height: 100dvh;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.028em; line-height: 1.08; }
 a { text-underline-offset: 3px; }
+.num, .kcal, .plan-price, .res-kcal .num, .stats b, .adh-big, .streak b { font-variant-numeric: tabular-nums; }
 .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
-.logo { font: 400 26px/1 var(--font-display); letter-spacing: -0.01em; }
-.logo b { font-weight: 400; font-style: italic; color: var(--mint); }
-.tag { text-transform: none; letter-spacing: 0; font-size: 13px; }
-.pill { text-transform: none; letter-spacing: 0; font: 500 13px var(--font-body); }
-.card-k, legend, .meal-slot, .shop h3, .data-tools h3 { font: 500 13px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); }
-legend { font-size: 15px; color: var(--ink); }
-.data-tools h3.seg-title { font: 400 28px/1.1 var(--font-display); color: var(--ink); }
-.kcal { font: 400 64px/0.95 var(--font-display); color: var(--ink); text-shadow: none; letter-spacing: -0.02em; }
-.kcal small { font-size: 14px; }
-.macro .val { font: 600 18px var(--font-body); }
-.bar i, .dx-prog i { background: var(--mint); }
-.btn { border-radius: 12px; min-height: 44px; font-weight: 600; transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .12s var(--ease); }
-.btn:active { transform: scale(.98); }
-.btn.primary { color: #04130D; }
-.btn.small { min-height: 36px; }
-.btn.big { min-height: 54px; font-size: 17px; width: 100%; }
-.btn.ghost { background: transparent; }
-.btn .ic { width: 16px; height: 16px; }
-.linkish { color: var(--mint); }
-input[type=number], input[type=text], select, textarea { border-radius: 10px; padding: 11px 12px; background: #0D1411; }
-label.f { font-size: 14px; color: var(--soft); }
-.err:empty { display: none; }
 
-/* Embudo */
-.dx { padding: 8px 0 24px; gap: 22px; max-width: 620px; }
-.dx h2 { font: 400 38px/1.05 var(--font-display); }
-.dx-title { font: 400 clamp(42px, 11vw, 64px)/1 var(--font-display); letter-spacing: -0.02em; margin: 8px 0 0; text-wrap: balance; }
-.dx-title em { font-style: italic; color: var(--mint); }
-.dx-hero { display: grid; gap: 18px; }
+/* Barra superior: flota sobre el contenido con desenfoque, así el contenido pasa por debajo sin cortarse */
+.topbar { background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--hair); padding-block: 12px; }
+.logo { font: 750 20px/1 var(--font-display); letter-spacing: -0.03em; }
+.logo b { font-weight: 750; color: var(--mint); }
+.tag { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.pill { text-transform: none; letter-spacing: 0; font: 600 13px var(--font-body); }
+.card-k, legend, .meal-slot, .shop h3, .data-tools h3 { font: 600 13px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+legend { font-size: 15px; color: var(--ink); }
+.data-tools h3.seg-title { font: 700 26px/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
+
+/* Superficies: tarjetas que flotan */
+.panel { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: var(--e1); }
+.kcal { font: 750 60px/0.95 var(--font-display); color: var(--ink); text-shadow: none; letter-spacing: -0.04em; }
+.kcal small { font-size: 14px; letter-spacing: 0; font-weight: 400; }
+.macro .val { font: 650 18px var(--font-body); }
+.bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.06); }
+.bar i, .dx-prog i { background: linear-gradient(90deg, var(--brand), var(--mint)); border-radius: inherit; }
+
+/* Botones: el principal flota con brillo esmeralda; al pulsar se hunde un poco */
+.btn { border-radius: 14px; min-height: 46px; font-weight: 600; border-color: var(--hair-2); background: var(--raise); box-shadow: var(--e1);
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), box-shadow .25s var(--ease), transform .25s var(--spring); }
+.btn:hover { border-color: color-mix(in srgb, var(--brand) 60%, transparent); }
+.btn:active { transform: scale(.97); transition-duration: .08s; }
+.btn.primary { color: #03120C; background: linear-gradient(180deg, #19C793, var(--brand)); border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), var(--glow); }
+.btn.primary:hover { background: linear-gradient(180deg, #3BE0AD, #0BBF8A); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; box-shadow: none; }
+.btn.small { min-height: 38px; border-radius: 11px; }
+.btn.big { min-height: 56px; font-size: 17px; width: 100%; border-radius: 16px; letter-spacing: -0.01em; }
+.btn.ghost { background: transparent; box-shadow: none; border-color: var(--hair-2); }
+.btn .ic { width: 18px; height: 18px; }
+.btn.is-busy { pointer-events: none; }
+.btn.is-busy::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.linkish { color: var(--mint); }
+input[type=number], input[type=text], input[type=email], input[type=password], select, textarea { border-radius: 12px; padding: 12px 14px; background: #0C1310; border: 1px solid var(--hair-2); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); transition: border-color .2s var(--ease), box-shadow .2s var(--ease); width: 100%; color: var(--ink); font-size: 16px; }
+input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); outline: none; }
+label.f { font-size: 14px; color: var(--soft); gap: 6px; }
+.err:empty { display: none; }
+.err { font-size: 14px; }
+
+/* ---------- Embudo: tres fases ---------- */
+.dx { padding: 8px 0 calc(120px + env(safe-area-inset-bottom, 0px)); gap: 18px; max-width: 600px; }
+.dx h2 { font: 750 34px/1.04 var(--font-display); letter-spacing: -0.035em; }
 .lead { margin: 0; font-size: 17px; line-height: 1.5; color: var(--soft); max-width: 60ch; }
-.dx-prog { height: 3px; }
-.dx-count { margin: -12px 0 0; font-size: 13px; color: var(--muted); }
-.ticks { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
-.ticks li { display: flex; gap: 10px; align-items: flex-start; }
+
+/* Raíl de fases: Diagnóstico · Tu método · Tu plan */
+.phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.phase { display: grid; gap: 7px; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.phase i { display: block; height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; position: relative; }
+.phase i::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--brand), var(--mint)); border-radius: inherit; transition: transform .6s var(--ease); }
+.phase.on { color: var(--ink); }
+.phase.done { color: var(--soft); }
+
+/* Portada */
+.dx-hero { display: grid; gap: 20px; padding-top: 8px; }
+.dx-title { font: 800 clamp(40px, 11vw, 66px)/0.98 var(--font-display); letter-spacing: -0.04em; margin: 0; text-wrap: balance; }
+.dx-title em { font-style: normal; color: var(--mint); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--soft); font-size: 14px; margin: 0; padding: 0; list-style: none; }
+.hero-meta li { display: inline-flex; gap: 6px; align-items: center; }
+.hero-meta .ic { color: var(--mint); width: 16px; height: 16px; }
+/* Pila de tarjetas de ejemplo: lo que verá en su app, en capas */
+.stack { position: relative; height: 372px; margin: 6px 0 4px; perspective: 900px; }
+.fcard { position: absolute; background: var(--raise); border: 1px solid var(--hair-2); border-radius: 20px; padding: 16px 18px; box-shadow: var(--e3); display: grid; gap: 8px; }
+.fcard .meta { margin: 0; font-size: 12.5px; }
+.fcard b { font-weight: 650; }
+.fc-kcal { left: 0; top: 116px; width: min(64%, 270px); transform: rotate(-3deg); z-index: 2; }
+.fc-kcal .big { font: 800 46px/0.9 var(--font-display); letter-spacing: -0.045em; }
+.fc-kcal .big small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--soft); margin-left: 4px; }
+.fc-meal { right: 0; top: 0; width: min(58%, 250px); transform: rotate(4deg); z-index: 1; background: #16211C; }
+.fc-meal .chip-t { justify-self: start; font-size: 12px; font-weight: 600; color: var(--mint); background: color-mix(in srgb, var(--brand) 16%, transparent); border-radius: 999px; padding: 3px 9px; }
+.fc-check { right: 6%; bottom: 0; width: min(62%, 260px); transform: rotate(-1.5deg); z-index: 3; display: flex; gap: 12px; align-items: center; }
+.fc-check .tick { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #03120C; box-shadow: var(--glow); }
+.fc-check .tick .ic { width: 20px; height: 20px; stroke-width: 2.4; }
+.stack-note { position: absolute; left: 0; bottom: 6px; font-size: 12px; color: var(--muted); }
+.mbars { display: grid; gap: 6px; }
+.mbars div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: center; font-size: 12px; color: var(--soft); }
+.mbars span { height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
+.mbars span i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand), var(--mint)); border-radius: inherit; }
+
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ticks li { display: flex; gap: 12px; align-items: flex-start; }
 .ticks .ic { color: var(--mint); margin-top: 3px; }
-.coach-card { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 18px 0 0; }
+.coach-card { display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); padding: 16px; box-shadow: var(--e1); }
 .coach-card .card-k { margin-bottom: 2px; }
-.coach-card b { font: 400 24px/1.1 var(--font-display); }
-.coach-pic { background: var(--surface-2); color: var(--mint); border: 1px solid var(--brand); font: 400 24px var(--font-display); }
+.coach-card b { font: 700 19px/1.15 var(--font-display); letter-spacing: -0.02em; }
+.coach-pic { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: linear-gradient(160deg, #1E3A30, #0F1C17); color: var(--mint); border: 1px solid var(--hair-2); font: 750 20px var(--font-display); box-shadow: var(--e1); }
+details.access, details.coachkey { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); padding: 14px 16px; }
+details summary { cursor: pointer; color: var(--soft); font-size: 14px; font-weight: 500; }
+
+/* Preguntas */
 .f-group { display: grid; gap: 10px; }
-.f-lab { font-size: 15px; font-weight: 500; color: var(--ink); }
-.chip span { font-size: 15px; padding: 9px 14px; color: var(--soft); transition: background-color .2s var(--ease), border-color .2s var(--ease); }
-.chip input:checked + span { background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--ink); }
-.dx-goal { padding: 16px 18px; gap: 4px; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
-.dx-goal b { font: 400 26px/1.1 var(--font-display); }
-.dx-goal[aria-pressed="true"] { background: color-mix(in srgb, var(--brand) 10%, var(--surface-2)); }
-.dx-nav { padding-top: 4px; }
-.dx-sec { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
-.dx-sec h3 { font: 400 30px/1.1 var(--font-display); text-wrap: balance; }
-.res-head { display: grid; gap: 14px; }
-.res-head h2 { font-size: 40px; }
-.res-kcal { display: grid; gap: 2px; }
-.res-kcal .num { font: 400 96px/0.9 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.f-lab { font-size: 15px; font-weight: 600; color: var(--ink); }
+.chips { gap: 8px; }
+.chip span { font-size: 15px; padding: 10px 15px; color: var(--soft); background: var(--surface); border: 1px solid var(--hair-2); border-radius: 999px; box-shadow: var(--e1);
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .25s var(--spring); }
+.chip:active span { transform: scale(.96); }
+.chip input:checked + span { background: color-mix(in srgb, var(--brand) 20%, var(--surface)); border-color: var(--mint); color: var(--ink); }
+.dx-goals { gap: 12px; }
+.dx-goal { padding: 18px 20px; gap: 4px; border-radius: var(--r); border: 1px solid var(--hair-2); background: var(--surface); box-shadow: var(--e1);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), box-shadow .3s var(--ease), transform .3s var(--spring); }
+.dx-goal b { font: 700 21px/1.15 var(--font-display); letter-spacing: -0.02em; }
+.dx-goal:active { transform: scale(.98); }
+.dx-goal[aria-pressed="true"] { background: color-mix(in srgb, var(--brand) 12%, var(--raise)); border-color: var(--mint); box-shadow: var(--e2), 0 0 0 1px var(--mint); transform: translateY(-2px); }
+.consent { font-size: 14px; color: var(--soft); background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-sm); padding: 14px; }
+.consent input { width: 20px; height: 20px; flex: none; }
+
+/* Dock: la acción principal flota abajo, al alcance del pulgar */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--bg) 35%, color-mix(in srgb, var(--bg) 0%, transparent)); }
+.dock-in { max-width: 600px; margin: 0 auto; display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 22px;
+  background: color-mix(in srgb, var(--raise) 82%, transparent); backdrop-filter: saturate(1.5) blur(18px); -webkit-backdrop-filter: saturate(1.5) blur(18px);
+  border: 1px solid var(--hair-2); box-shadow: var(--e3); }
+.dock .btn { min-height: 50px; white-space: nowrap; }
+.dock .btn.primary { flex: 1; }
+.dock .btn.ghost, .dx .dock .btn.ghost:not(.small) { flex: none; width: auto; padding-inline: 16px; background: transparent; border-color: transparent; color: var(--soft); }
+.dock-err { max-width: 600px; margin: 0 auto 8px; background: var(--raise); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); border-radius: 14px; padding: 10px 14px; box-shadow: var(--e2); }
+.dock-sum { display: grid; line-height: 1.15; padding-left: 8px; min-width: 0; }
+.dock-sum b { font: 750 20px/1 var(--font-display); letter-spacing: -0.03em; }
+.dock-sum span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Secciones del resultado: tarjetas que flotan sobre el fondo */
+.dx-sec { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-lg); padding: 22px 20px; box-shadow: var(--e1); }
+.dx-sec h3 { font: 700 24px/1.12 var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+.res-head { display: grid; gap: 16px; padding: 24px 20px; border-radius: var(--r-lg); background: linear-gradient(165deg, #183A2E 0%, #12201B 55%, var(--surface) 100%); border: 1px solid var(--hair-2); box-shadow: var(--e3); position: relative; overflow: hidden; }
+.res-head::before { content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(46,230,166,.22), transparent 65%); pointer-events: none; }
+.res-head h2 { font-size: 26px; letter-spacing: -0.025em; position: relative; }
+.res-kcal { display: grid; gap: 4px; position: relative; }
+.res-kcal .num { font: 800 clamp(72px, 22vw, 104px)/0.86 var(--font-display); letter-spacing: -0.05em; }
 .res-kcal .unit { color: var(--soft); font-size: 15px; }
-.goal-range { font: 400 34px/1.1 var(--font-display); }
-.obst { margin: 0; display: grid; gap: 16px; }
-.obst > div { display: grid; gap: 4px; }
-.obst dt { font: italic 400 24px/1.15 var(--font-display); color: var(--ink); }
-.obst dd { margin: 0; color: var(--soft); }
-.feel { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.feel li { font: 400 30px/1.15 var(--font-display); display: flex; align-items: center; gap: 12px; }
-.feel li::before { content: ""; width: 18px; height: 1px; background: var(--mint); flex: none; }
-blockquote.why { margin: 6px 0 0; border: 0; padding: 0; font: italic 400 26px/1.2 var(--font-display); color: var(--ink); display: grid; gap: 6px; }
-blockquote.why .meta { font: 400 13px var(--font-body); }
-.letter { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; border-top: 1px solid var(--line); margin-top: 12px; }
+.res-head .kpis { gap: 14px; position: relative; }
+.goal-range { font: 750 30px/1.08 var(--font-display); letter-spacing: -0.03em; }
+.en-val { font: 650 15px var(--font-body); }
+.en-bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.06); }
+.en-bar i { border-radius: inherit; transform-origin: left; }
+.obst { margin: 0; display: grid; gap: 10px; }
+.obst > div { display: grid; gap: 4px; background: var(--raise); border: 1px solid var(--hair); border-radius: var(--r-sm); padding: 14px 16px; }
+.obst dt { font: 650 17px/1.25 var(--font-body); color: var(--ink); }
+.obst dd { margin: 0; color: var(--soft); font-size: 15px; }
+.feel { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.feel li { font: 650 16px/1.2 var(--font-body); padding: 10px 14px; border-radius: 999px; background: color-mix(in srgb, var(--brand) 14%, var(--raise)); border: 1px solid color-mix(in srgb, var(--mint) 35%, transparent); }
+blockquote.why { margin: 4px 0 0; border: 0; padding: 0; font: 700 22px/1.25 var(--font-display); letter-spacing: -0.02em; color: var(--ink); display: grid; gap: 6px; }
+blockquote.why .meta { font: 400 13px var(--font-body); letter-spacing: 0; }
+.letter { background: linear-gradient(170deg, var(--raise), var(--surface)); box-shadow: var(--e2); }
 .letter p, .letter ol { margin: 0; }
 .letter ol { padding-left: 20px; display: grid; gap: 8px; }
-.letter .sign { font: italic 400 28px/1 var(--font-display); color: var(--mint); }
-dl.gains { margin: 0; display: grid; gap: 0; grid-template-columns: 1fr; }
-.gain { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
-.gain:first-child { border-top: 0; padding-top: 0; }
-.gain dt { color: var(--muted); font-size: 14px; padding-top: 6px; }
-.gain dd { margin: 0; display: grid; gap: 2px; }
-.gain b { font: 400 26px/1.1 var(--font-display); color: var(--ink); }
-.vs-h { font-size: 14px; font-weight: 600; }
-.vs > div { border-radius: 14px; padding: 14px; }
-.vs-yes { background: color-mix(in srgb, var(--brand) 8%, transparent); }
+.letter .sign { font: 700 18px/1 var(--font-display); color: var(--mint); letter-spacing: -0.02em; }
+dl.gains { margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+.gain { background: var(--raise); border: 1px solid var(--hair); border-radius: var(--r-sm); padding: 14px 16px; display: grid; grid-template-columns: 1fr; gap: 2px; }
+.gain dt { color: var(--muted); font-size: 13px; padding: 0; }
+.gain dd { margin: 0; display: grid; gap: 4px; }
+.gain b { font: 750 22px/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
+.vs-h { font-size: 14px; font-weight: 650; }
+.vs > div { border-radius: var(--r-sm); padding: 14px; border: 1px solid var(--hair); }
+.vs-yes { background: color-mix(in srgb, var(--brand) 10%, var(--raise)); border-color: color-mix(in srgb, var(--mint) 45%, transparent) !important; box-shadow: var(--e2); }
+
+/* VSL: hueco del vídeo, se carga solo al pulsar */
+.vsl { display: grid; gap: 10px; }
+.vsl-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--hair-2); padding: 0; cursor: pointer; color: var(--ink);
+  background: radial-gradient(80% 90% at 30% 20%, #1F4B3B, #0E1A15 70%); box-shadow: var(--e3); transition: transform .35s var(--spring), box-shadow .3s var(--ease); }
+.vsl-frame:active { transform: scale(.985); }
+.vsl-frame img, .vsl-frame video, .vsl-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.vsl-play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #03120C; box-shadow: 0 12px 32px rgba(0,0,0,.5); transition: transform .3s var(--spring); }
+.vsl-frame:hover .vsl-play { transform: scale(1.06); }
+.vsl-play svg { width: 28px; height: 28px; margin-left: 4px; fill: currentColor; }
+.vsl-cap { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; text-align: left; }
+.vsl-cap b { font: 700 17px/1.2 var(--font-display); letter-spacing: -0.02em; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.vsl-cap span { font-size: 12.5px; font-weight: 600; background: rgba(0,0,0,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.vsl-ph { border-style: dashed; }
+
+/* Compromiso */
 .commit-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.commit-b { display: grid; justify-items: center; gap: 0; padding: 12px 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
-.commit-b b { font: 400 34px/1 var(--font-display); }
+.commit-b { display: grid; justify-items: center; gap: 0; padding: 14px 0 10px; border: 1px solid var(--hair-2); border-radius: 16px; background: var(--raise); color: var(--ink); cursor: pointer; font: inherit; box-shadow: var(--e1);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .3s var(--spring), box-shadow .3s var(--ease); }
+.commit-b:active { transform: scale(.95); }
+.commit-b b { font: 800 30px/1 var(--font-display); letter-spacing: -0.04em; }
 .commit-b span { font-size: 12px; color: var(--muted); }
-.commit-b[aria-checked="true"] { border-color: var(--mint); background: color-mix(in srgb, var(--brand) 16%, var(--surface)); }
+.commit-b[aria-checked="true"] { border-color: var(--mint); background: color-mix(in srgb, var(--brand) 22%, var(--raise)); box-shadow: var(--e2), 0 0 0 1px var(--mint); transform: translateY(-3px); }
 .commit-b[aria-checked="true"] b { color: var(--mint); }
-.commit-msg { margin: 0; font: italic 400 22px/1.25 var(--font-display); color: var(--mint); }
-.offer { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 24px 0 0; background: none; }
-.plan { border-radius: 16px; padding: 18px; gap: 8px; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
-.plan[aria-checked="true"] { border-color: var(--mint); box-shadow: inset 0 0 0 1px var(--mint); background: color-mix(in srgb, var(--brand) 10%, var(--surface)); }
-.plan-head b { font: 400 28px/1 var(--font-display); display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.plan-price { font: 400 36px/1 var(--font-display); color: var(--ink); }
-.plan-tag { font: 600 12px/1 var(--font-body); color: var(--mint); background: none; border: 1px solid var(--brand); padding: 4px 8px; }
+.commit-msg { margin: 0; font: 650 17px/1.35 var(--font-body); color: var(--mint); }
+
+/* Oferta */
+.offer { background: var(--surface); }
+.plans { display: grid; gap: 12px; }
+.plan { border-radius: 20px; padding: 20px; gap: 8px; border: 1px solid var(--hair-2); background: var(--raise); box-shadow: var(--e1);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), box-shadow .3s var(--ease), transform .35s var(--spring); }
+.plan:active { transform: scale(.985); }
+.plan[aria-checked="true"] { border-color: var(--mint); box-shadow: var(--e3), 0 0 0 1px var(--mint); background: linear-gradient(170deg, color-mix(in srgb, var(--brand) 16%, var(--raise)), var(--raise)); transform: translateY(-2px); }
+.plan-head b { font: 750 22px/1 var(--font-display); letter-spacing: -0.025em; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.plan-price { font: 800 32px/1 var(--font-display); letter-spacing: -0.04em; color: var(--ink); }
+.plan-tag { font: 650 12px/1 var(--font-body); color: #03120C; background: var(--mint); border: 0; padding: 5px 9px; border-radius: 999px; letter-spacing: 0; }
 .plan-sum { font-size: 15px; color: var(--ink); }
 .plan ul { color: var(--soft); }
+.plan .radio { position: absolute; right: 18px; bottom: 18px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--hair-2); transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+.plan[aria-checked="true"] .radio { border-color: var(--mint); background: radial-gradient(circle, var(--mint) 45%, transparent 50%); }
 .pay-note { display: flex; gap: 8px; align-items: flex-start; }
 .pay-note .ic { width: 15px; height: 15px; margin-top: 2px; color: var(--mint); }
+.guarantee { display: flex; gap: 14px; align-items: center; }
+.guarantee .seal { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: var(--mint); background: color-mix(in srgb, var(--brand) 14%, var(--raise)); border: 1px solid color-mix(in srgb, var(--mint) 40%, transparent); }
+.guarantee .seal .ic { width: 24px; height: 24px; }
+.guarantee p { margin: 0; }
+.faq details { border-top: 1px solid var(--hair); padding: 12px 0; }
+.faq details:first-of-type { border-top: 0; padding-top: 0; }
+.faq summary { font-size: 16px; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 32px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--muted); transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: 8px 0 0; color: var(--soft); }
 .fine { font-size: 12.5px; margin: 0; }
+
+/* Activación del área privada */
+.act { display: grid; gap: 16px; }
+.act-card { background: var(--surface); border: 1px solid var(--hair-2); border-radius: var(--r-lg); padding: 24px 20px; box-shadow: var(--e3); display: grid; gap: 14px; }
+.act-ok { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #03120C; box-shadow: var(--glow); }
+.act-ok .ic { width: 28px; height: 28px; stroke-width: 2.4; }
+.code-in { font: 700 28px/1 var(--font-display) !important; letter-spacing: .35em !important; text-align: center; padding: 16px 12px !important; font-variant-numeric: tabular-nums; }
+.act-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+.act-steps li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; color: var(--soft); counter-increment: s; }
+.act-steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--raise); border: 1px solid var(--hair-2); font-weight: 700; font-size: 13px; color: var(--ink); }
+.act-steps li.done::before { content: "✓"; background: var(--brand); color: #03120C; border-color: transparent; }
+.act-steps li.on { color: var(--ink); }
+.act-claim .act-steps { justify-self: stretch; }
+.act-bar { width: 100%; height: 4px; border-radius: 2px; background: var(--hair); overflow: hidden; }
+.act-bar i { display: block; height: 100%; width: 40%; border-radius: 2px; background: var(--mint); animation: act-slide 1.2s var(--ease) infinite; }
+@keyframes act-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .act-bar i { animation: none; width: 100%; opacity: .5; } }
+
+/* Movimiento con propósito */
 @media (prefers-reduced-motion: no-preference) {
   .meal, .summary { animation: none; }
-  .res-kcal .num, .dx-hero .dx-title { animation: settle .9s var(--ease) both; }
+  .dx.fwd > * { animation: in-fwd .55s var(--ease) both; }
+  .dx.back > * { animation: in-back .45s var(--ease) both; }
+  .dx > *:nth-child(2) { animation-delay: .04s; } .dx > *:nth-child(3) { animation-delay: .08s; } .dx > *:nth-child(4) { animation-delay: .12s; }
+  .dx > *:nth-child(5) { animation-delay: .16s; } .dx > *:nth-child(n+6) { animation-delay: .2s; }
+  .dx > .dock { animation: dock-in .6s var(--ease) .15s both; }
+  .fc-kcal { animation: float-a 7s ease-in-out infinite alternate; }
+  .fc-meal { animation: float-b 8s ease-in-out infinite alternate; }
+  .fc-check { animation: float-c 6.5s ease-in-out infinite alternate; }
+  .en-bar i, .mbars span i { animation: grow 1.1s var(--ease) .25s both; }
+  .pj-band { animation: reveal 1.4s var(--ease) .3s both; }
+  .bnav { animation: dock-in .6s var(--ease) both; }
+  .card { animation: in-fwd .5s var(--ease) both; }
+  .cards > .card:nth-child(2) { animation-delay: .05s; } .cards > .card:nth-child(3) { animation-delay: .1s; } .cards > .card:nth-child(n+4) { animation-delay: .15s; }
 }
-@keyframes settle { from { transform: translateY(10px); filter: blur(3px); } to { transform: none; filter: none; } }
+@keyframes in-fwd { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes in-back { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes dock-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes float-a { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(-2deg) translateY(-8px); } }
+@keyframes float-b { from { transform: rotate(4deg) translateY(0); } to { transform: rotate(3deg) translateY(6px); } }
+@keyframes float-c { from { transform: rotate(-1.5deg) translateY(0); } to { transform: rotate(-.5deg) translateY(-6px); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-/* App del cliente */
-.hello { font: 400 36px/1.05 var(--font-display); }
-.streak { gap: 2px; }
+/* ---------- App del cliente ---------- */
+.hello { font: 800 32px/1.02 var(--font-display); letter-spacing: -0.035em; }
+.streak { gap: 2px; background: var(--raise); border: 1px solid var(--hair-2); border-radius: 18px; box-shadow: var(--e2); }
 .streak .ic { color: var(--vol); width: 20px; height: 20px; }
-.streak b { font: 400 26px/1 var(--font-display); }
-.card { padding: 18px; }
-.card-t { font: 400 27px/1.1 var(--font-display); }
+.streak b { font: 800 24px/1 var(--font-display); letter-spacing: -0.04em; }
+.card { padding: 20px; border-radius: var(--r-lg); }
+.card-t { font: 700 22px/1.15 var(--font-display); letter-spacing: -0.025em; }
 .card .meta { margin: 0; }
-.wk-bar i { background: var(--mint); }
-.menu-log { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.wk-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.06); }
+.wk-bar i { background: linear-gradient(90deg, var(--brand), var(--mint)); border-radius: inherit; }
+.lesson-card { background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 22%, var(--raise)), var(--surface) 70%); border-color: color-mix(in srgb, var(--mint) 30%, transparent); box-shadow: var(--e2); }
+.menu-log { display: grid; gap: 8px; border-top: 1px solid var(--hair); padding-top: 12px; }
 .seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.seg3-b, .scale-b { border: 1px solid var(--line); border-radius: 10px; background: #0D1411; color: var(--soft); padding: 10px 6px; cursor: pointer; font: inherit; font-size: 14px; min-height: 44px; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
-.seg3-b[aria-pressed="true"], .scale-b[aria-checked="true"] { border-color: var(--mint); color: var(--ink); background: color-mix(in srgb, var(--brand) 18%, transparent); font-weight: 600; }
-.ci-due { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 9%, var(--surface)); }
-.ci { padding: 20px; display: grid; gap: 18px; }
-.ci h2 { font-size: 34px; }
+.seg3-b, .scale-b { border: 1px solid var(--hair-2); border-radius: 12px; background: #0C1310; color: var(--soft); padding: 10px 6px; cursor: pointer; font: inherit; font-size: 14px; min-height: 44px;
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .25s var(--spring); }
+.seg3-b:active, .scale-b:active { transform: scale(.96); }
+.seg3-b[aria-pressed="true"], .scale-b[aria-checked="true"] { border-color: var(--mint); color: var(--ink); background: color-mix(in srgb, var(--brand) 20%, transparent); font-weight: 600; }
+.ci-due { border-color: color-mix(in srgb, var(--mint) 45%, transparent); background: color-mix(in srgb, var(--brand) 10%, var(--surface)); box-shadow: var(--e2); }
+.ci { padding: 22px 20px; display: grid; gap: 18px; }
+.ci h2 { font-size: 30px; }
 .ci .opt-btn { justify-self: start; }
-.ci-auto { margin: 0; background: var(--surface-2); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--soft); }
+.ci-auto { margin: 0; background: var(--raise); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: var(--soft); }
 .ci-auto b { color: var(--ink); }
 .scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; }
 .scale.wrap { display: flex; flex-wrap: wrap; }
 .scale.wrap .scale-b { padding-inline: 12px; }
+.seg { border-radius: 14px; background: var(--surface); border-color: var(--hair); box-shadow: var(--e1); }
+.seg-b { border-radius: 10px; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.seg-b[aria-pressed=true] { background: var(--raise); color: var(--ink); box-shadow: var(--e1), inset 0 0 0 1px var(--hair-2); }
+.day { border-radius: 12px; border-color: var(--hair-2); font: 600 13px var(--font-body); transition: background-color .2s var(--ease), transform .25s var(--spring); }
+.day[aria-pressed=true] { background: var(--brand); border-color: transparent; color: #03120C; box-shadow: var(--glow); }
+.lesson-row { border-radius: var(--r); }
+.lesson-row .ln { border-color: color-mix(in srgb, var(--mint) 50%, transparent); background: var(--raise); font: 700 15px var(--font-body); }
 .lesson-row .ln .ic { width: 16px; height: 16px; }
 .lesson-row > .ic { color: var(--muted); }
 .emo-s, .cheat .emo { display: none; }
 .bemo .ic { width: 26px; height: 26px; color: var(--vol); }
+.badge { border-radius: 16px; }
 .badge:not(.on) .bemo .ic { color: var(--muted); }
-.stats b { font: 400 30px/1 var(--font-display); }
-.adh-big { font: 400 44px/1 var(--font-display); }
-.lesson h2 { font-size: 32px; }
+.stats b { font: 800 28px/1 var(--font-display); letter-spacing: -0.04em; }
+.adh-big { font: 800 42px/1 var(--font-display); letter-spacing: -0.04em; }
+.delta { font: 750 22px var(--font-display); letter-spacing: -0.03em; }
+.lesson h2 { font-size: 28px; }
+.why p { font: 650 17px/1.35 var(--font-body); }
+.obst dt, .why p { font-style: normal; }
+.qopt { border-radius: 12px; border-color: var(--hair-2); }
+dialog.sheet { border-radius: 24px; border-color: var(--hair-2); box-shadow: var(--e3); }
+dialog.sheet::backdrop { background: rgba(3, 6, 5, .6); backdrop-filter: blur(4px); }
+/* Barra de pestañas: flota separada de los bordes, como en las apps nativas */
+.bnav { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); border-radius: 24px; padding: 6px; border: 1px solid var(--hair-2);
+  background: color-mix(in srgb, var(--raise) 80%, transparent); backdrop-filter: saturate(1.5) blur(18px); -webkit-backdrop-filter: saturate(1.5) blur(18px); box-shadow: var(--e3); }
+.bnav-b { border-radius: 18px; transition: color .2s var(--ease), background-color .2s var(--ease), transform .25s var(--spring); }
+.bnav-b:active { transform: scale(.94); }
+.bnav-b[aria-current=page] { color: var(--mint); background: color-mix(in srgb, var(--brand) 14%, transparent); }
+body.client { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 760px) { .bnav { left: 50%; right: auto; width: 560px; transform: translateX(-50%); bottom: 18px; } @keyframes dock-in { from { opacity: 0; } to { opacity: 1; } } }
 
 /* Panel de seguimiento del coach */
 .table-wrap { overflow-x: auto; margin: 0 -4px; }
@@ -590,18 +788,33 @@ dl.gains { margin: 0; display: grid; gap: 0; grid-template-columns: 1fr; }
 .seg-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 13px; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .seg-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .seg-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.seg-table .note-row td { color: var(--soft); font-style: italic; border-bottom-style: dashed; }
+.seg-table .note-row td { color: var(--soft); border-bottom-style: dashed; }
 .flag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; margin: 2px 4px 2px 0; }
 .flag.bad { color: var(--bad); background: rgba(255, 122, 122, 0.12); }
 .flag.warn { color: var(--vol); background: rgba(245, 184, 65, 0.12); }
 .flag.ok { color: var(--mint); background: rgba(46, 230, 166, 0.10); }
 
-.en-val { font: 600 15px var(--font-body); font-variant-numeric: tabular-nums; }
-.btn.ghost { font-weight: 500; font-size: 15px; width: 100%; text-align: center; }
+.btn.ghost { font-weight: 500; font-size: 15px; }
+.dx .btn.ghost:not(.small) { width: 100%; }
 .btn.ghost.small { width: auto; }
 /* Barra de la demo */
-.demo-bar { max-width: 1200px; margin: 0 auto; padding: 10px 0; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: #04130D; background: var(--vol); border-radius: 0 0 12px 12px; padding-inline: 14px; }
+.demo-bar { max-width: 1200px; margin: 0 auto; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: #04130D; background: var(--vol); border-radius: 0 0 12px 12px; }
 .demo-bar a { color: #04130D; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Panel del coach: misma estructura que la app del cliente; la ficha (formulario) solo se ve en su sección. */
+body.coach.ficha .form { display: grid; }
+body.coach .shell { display: flex; flex-direction: column; gap: 16px; }
+body.coach .form { order: 2; position: static; max-height: none; overflow: visible; }
+body.coach .result { order: 1; }
+body.coach .seg { overflow-x: auto; max-width: 100%; }
+body.coach .seg-b { white-space: nowrap; }
+.coach-hint { margin: 0; }
+
+.pw { position: relative; display: block; }
+.pw input { width: 100%; padding-right: 76px; }
+.pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--mint); font: 600 14px/1 var(--font, inherit); padding: 10px; cursor: pointer; }
+.act input[readonly] { color: var(--soft); }
 </style>
 </head>
 <body>
@@ -746,7 +959,7 @@ var CONFIG = {
   revoked: [],         // códigos de enlaces anulados, p. ej. ['k3x9pq']: ese enlace deja de abrir la app
   // Planes de 12 semanas que se ofrecen al final del diagnóstico. Precios finales con IVA.
   // pago: enlace de pago de Stripe (Payment Link) de cada plan, p. ej. 'https://buy.stripe.com/xxxx'.
-  //   Vacío = el botón abre WhatsApp como hasta ahora. En Stripe, pon como página de confirmación: https://app.metanutricion.es/#gracias
+  //   Vacío = el botón abre WhatsApp como hasta ahora. En Stripe, pon como página de confirmación: https://app.metanutricion.es/?s={CHECKOUT_SESSION_ID}#gracias (entra sin escribir nada)
   planes: [
     {id: 'esencial', nombre: 'Esencial', precio: 45, pago: 'https://buy.stripe.com/dRm8wP11yenY35R32vdAk00',
      resumen: 'La app y tu método, a tu ritmo.',
@@ -755,6 +968,13 @@ var CONFIG = {
      resumen: 'Tu coach revisa contigo cada semana.',
      items: ['Todo lo de Esencial', 'Tu coach lee tu check-in y te responde por WhatsApp cada semana', 'Videollamada de 20 minutos al empezar y cada 4 semanas', 'Ajuste del menú cuando lo necesites']}
   ],
+  // Acceso automático después de pagar (ver docs/acceso-automatico.md). Vacío = el acceso lo envía el coach a mano, como antes.
+  // url y key son públicas (dirección del proyecto y clave publicable «anon»): nunca pongas aquí la clave secreta ni la de servicio.
+  supabase: {url: 'https://ovigwkpnykqcakchatay.supabase.co', key: 'sb_publishable_MLEgVZqZico9n2hgmGOwnw_GXYncym8'},
+  accessPublicKey: 'Fij9ixww2vTLuFc5K04do02TqL3y4q1B5ZRIM70trek.2NbxROL7LizDdE1lNv2eXef622OuyGxdHefSfxg1i98',  // clave pública del acceso automático (la genera tools/clave-acceso.html; la privada va solo en Supabase)
+  // Vídeo de venta (VSL) del paso «Tu método», justo antes del precio. Rellena uno de los tres; vacío = no se muestra.
+  // youtube: enlace del vídeo (mejor «oculto», no privado) · vimeo: enlace del vídeo · mp4: archivo subido al repositorio, p. ej. 'video/vsl.mp4'
+  vsl: {youtube: '', vimeo: '', mp4: '', poster: '', titulo: 'Cómo funciona tu programa', duracion: ''},
   // demo: true solo en la copia de pruebas. El botón de pago abre un pago simulado de 0 € y no cobra nada. Nunca en la app publicada.
   demo: false,
   planInicial: 'coaching', // plan marcado por defecto
@@ -1709,10 +1929,13 @@ if (typeof module !== 'undefined') module.exports = MN;
   var FORM_DEF = {meta:'', entreno:3, lugar:'gym', tiempo:'normal', motivo:''};
   var STORES = [['Mercadona','https://tienda.mercadona.es/search-results?query='],['Carrefour','https://www.carrefour.es/?q='],
                 ['Dia','https://www.dia.es/search?q='],['Lidl','https://www.lidl.es/q/search?q=']];
-  var state = {d: null, week: null, tab: 'menu', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
+  var state = {d: null, week: null, tab: 'resumen', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
   var coachKey = null, prices = {};
+  function svgI(d) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   // Iconos dibujados (un mismo trazo), en lugar de emojis.
   var ICON = {check: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', lock: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>', flame: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-5.5.5-8z"/></svg>', step: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4v-4h4v-4h4V7h3"/></svg>', drop: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5z"/></svg>', book: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>', target: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg>', trend: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>', cap: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>'};
+  ICON.shield = svgI('M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5'); ICON.clock = svgI('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2');
+  ICON.mail = svgI('M3 6h18v12H3zM3 7l9 6 9-6'); ICON.arrow = svgI('M5 12h14M13 6l6 6-6 6');
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1763,11 +1986,13 @@ if (typeof module !== 'undefined') module.exports = MN;
   /* ---------- Render principal ---------- */
   function render() {
     var res = $('result');
-    document.body.className = (state.d ? 'goal-' + state.d.objetivo : '') + (state.mode !== 'coach' ? ' client' : '');
+    document.body.className = (state.d ? 'goal-' + state.d.objetivo : '') + ' client' + (state.mode === 'coach' ? ' coach' + (state.tab === 'ficha' ? ' ficha' : '') : '');
     $('exampleBadge').hidden = !(state.mode === 'coach' && state.isExample);
 
-    if (state.mode === 'locked' || state.mode === 'dx') { $('goalPill').hidden = true; res.innerHTML = dxView(); return; }
+    if (state.mode === 'locked' || state.mode === 'dx') { $('goalPill').hidden = true; res.innerHTML = dxView(); dxAfter(); return; }
     if (state.mode === 'thanks') { $('goalPill').hidden = true; res.innerHTML = thanksView(); return; }
+    if (state.mode === 'activar') { $('goalPill').hidden = true; res.innerHTML = activateView(); return; }
+    if (state.mode === 'needdx') { $('goalPill').hidden = true; res.innerHTML = needDxView(); return; }
     if (state.mode === 'demopay') { $('goalPill').hidden = true; res.innerHTML = demoPayView(); return; }
     if (state.mode === 'invalid' || state.mode === 'expired' || state.mode === 'revoked') { $('goalPill').hidden = true; res.innerHTML = gateView(); return; }
     $('goalPill').hidden = false;
@@ -1775,8 +2000,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     $('goalPill').textContent = MN.GOAL_NAME[d.objetivo];
 
     if (MN.healthBlock(d)) {
-      res.innerHTML = '<div class="panel blocked"><h2>Este caso necesita un profesional sanitario</h2>' +
-        '<p>Por la información de salud indicada, MetaNutrición no puede generar un plan orientativo. Recomienda al cliente acudir a un dietista-nutricionista colegiado o a su médico.</p></div>';
+      res.innerHTML = (state.mode === 'coach' ? coachHead(d, null) : '') + '<div class="panel blocked"><h2>Este caso necesita un profesional sanitario</h2>' +
+        '<p>Por la información de salud indicada, MetaNutrición no puede generar un plan orientativo. Recomienda al cliente acudir a un dietista-nutricionista colegiado o a su médico.</p></div>' +
+        (state.mode === 'coach' ? coachNav('ficha') : '');
+      if (state.mode === 'coach') { state.tab = 'ficha'; document.body.classList.add('ficha'); }
       return;
     }
     var plan = MN.buildPlan(d, state.week), t = plan.t;
@@ -1787,38 +2014,52 @@ if (typeof module !== 'undefined') module.exports = MN;
       return;
     }
     var avgDev = plan.days.reduce(function (s, x) { return s + Math.abs(x.dev); }, 0) / 7;
-    var html = '';
-    if (false) {
-      html += '<div class="panel client-bar"><span class="meta">Plan personal de <b>' + esc(d.nombre) + '</b> · válido hasta el <b>' + fmtDate(state.client.exp) + '</b>. Tus datos están bloqueados: si algo cambia, pide a tu coach un enlace nuevo.</span>' +
-        (state.preview ? '<button class="btn small" id="exitPreview">Volver al modo coach</button>' : '') + '</div>';
-    }
     var oc = MN.optionCount(d), totalOpts = oc.reduce(function (s, x) { return s + x.recipes + x.combos; }, 0);
-    html += '<section class="panel summary"><div class="summary-head"><h2 class="client-name">' + esc(d.nombre) + '</h2>' +
-      '<span class="meta">' + (d.sexo === 'h' ? 'Hombre' : 'Mujer') + ' · ' + d.edad + ' años · ' + d.altura + ' cm · ' + String(d.peso).replace('.', ',') + ' kg · ' + MN.LEVEL_NAME[d.nivel] + '</span></div>' +
-      '<div class="kpis"><div><div class="kcal">' + n0(t.kcal) + '<small>kcal al día</small></div></div>' +
-      macro('Proteína', t.p, t.p*4/t.kcal) + macro('Carbohidratos', t.c, t.c*4/t.kcal) + macro('Grasas', t.f, t.f*9/t.kcal) + '</div>' +
-      '<div class="calc-line"><span>Metabolismo basal <b>' + n0(t.tmb) + ' kcal</b></span><span>Mantenimiento <b>' + n0(t.tdee) + ' kcal</b></span>' +
-      '<span>Ajuste por objetivo <b>×' + String(t.factor.toFixed(2)).replace('.', ',') + '</b></span>' +
-      '<span>Precisión del menú <b class="' + (avgDev <= 0.05 ? 'ok' : 'off') + '">±' + (avgDev*100).toFixed(1).replace('.', ',') + ' %</b></span>' +
-      '<span>Opciones que cumplen tus macros <b>' + n0(totalOpts) + '</b></span></div>' +
-      (state.mode === 'coach' ? '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' : '') +
-      t.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
-
-    var tabs = [['menu','Menú semanal'],['objetivo','Objetivo y entreno'],['compra','Compra y gastos'],['libre','Comida libre'],['poster','Póster para la nevera']];
-    if (state.mode === 'coach') tabs.push(['seguimiento','Seguimiento'], ['cliente','Cliente']);
-    if (!tabs.some(function (x) { return x[0] === state.tab; })) state.tab = 'menu';
-    html += '<div class="tabs" role="tablist">' + tabs.map(function (x) {
-      return '<button class="tab" role="tab" data-tab="' + x[0] + '" aria-selected="' + (state.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
-
-    if (state.tab === 'menu') html += menuView(plan);
-    if (state.tab === 'objetivo') html += '<div class="cards">' + goalCard(plan, null) + balanceCard(plan) + trainingCard(true) + '</div>';
-    if (state.tab === 'compra') html += shopView(plan);
-    if (state.tab === 'libre') html += cheatView(plan);
-    if (state.tab === 'poster') html += posterView(plan, true);
-    if (state.tab === 'cliente') html += clientTabView();
-    if (state.tab === 'seguimiento') html += segView();
+    // Panel del coach con la misma estructura que la app del cliente: saludo, secciones en la barra flotante de abajo.
+    var tab = state.tab === 'objetivo' ? 'resumen' : state.tab;
+    if (['resumen','menu','compra','libre','poster','ficha','seguimiento','cliente'].indexOf(tab) < 0) tab = 'resumen';
+    state.tab = tab;
+    var html = coachHead(d, plan);
+    if (tab === 'resumen') {
+      html += '<section class="panel summary"><div class="summary-head"><h2 class="client-name">' + esc(d.nombre) + '</h2>' +
+        '<span class="meta">' + (d.sexo === 'h' ? 'Hombre' : 'Mujer') + ' · ' + d.edad + ' años · ' + d.altura + ' cm · ' + String(d.peso).replace('.', ',') + ' kg · ' + MN.LEVEL_NAME[d.nivel] + '</span></div>' +
+        '<div class="kpis"><div><div class="kcal">' + n0(t.kcal) + '<small>kcal al día</small></div></div>' +
+        macro('Proteína', t.p, t.p*4/t.kcal) + macro('Carbohidratos', t.c, t.c*4/t.kcal) + macro('Grasas', t.f, t.f*9/t.kcal) + '</div>' +
+        '<div class="calc-line"><span>Metabolismo basal <b>' + n0(t.tmb) + ' kcal</b></span><span>Mantenimiento <b>' + n0(t.tdee) + ' kcal</b></span>' +
+        '<span>Ajuste por objetivo <b>×' + String(t.factor.toFixed(2)).replace('.', ',') + '</b></span>' +
+        '<span>Precisión del menú <b class="' + (avgDev <= 0.05 ? 'ok' : 'off') + '">±' + (avgDev*100).toFixed(1).replace('.', ',') + ' %</b></span>' +
+        '<span>Opciones que cumplen sus macros <b>' + n0(totalOpts) + '</b></span></div>' +
+        '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' +
+        t.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
+      html += '<div class="cards">' + goalCard(plan, null) + balanceCard(plan) + trainingCard(true) + '</div>';
+    }
+    if (tab === 'menu' || tab === 'compra' || tab === 'libre' || tab === 'poster') {
+      html += '<div class="seg" role="group">' + [['menu','Semana'],['compra','Compra'],['libre','Comida libre'],['poster','Póster']].map(function (x) {
+        return '<button class="seg-b" data-tab="' + x[0] + '" aria-pressed="' + (tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      if (tab === 'menu') html += menuView(plan);
+      if (tab === 'compra') html += shopView(plan);
+      if (tab === 'libre') html += cheatView(plan);
+      if (tab === 'poster') html += posterView(plan, true);
+    }
+    if (tab === 'ficha') html += '<p class="meta coach-hint">Cambia los datos de ' + esc(d.nombre.split(' ')[0]) + ' y pulsa «Generar plan». También puedes pegar el código MN1 de su diagnóstico.</p>';
+    if (tab === 'cliente') html += clientTabView();
+    if (tab === 'seguimiento') html += segView();
+    html += coachNav(tab);
+    document.body.classList.toggle('ficha', tab === 'ficha');
     res.innerHTML = html;
     $('printArea').innerHTML = posterView(plan, false);
+  }
+  function coachHead(d, plan) {
+    return '<header class="app-head"><div><div class="hello">Panel del coach</div>' +
+      '<div class="meta">' + esc(d.nombre) + ' · ' + MN.GOAL_NAME[d.objetivo] + (plan ? ' · ' + n0(plan.t.kcal) + ' kcal' : '') + '</div></div></header>';
+  }
+  function coachNav(tab) {
+    var menuOn = ['menu','compra','libre','poster'].indexOf(tab) >= 0;
+    return '<nav class="bnav" aria-label="Secciones del coach">' + [['resumen','Resumen','M4 19V5M4 19h16M8 15l4-4 3 3 5-6'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],
+      ['ficha','Ficha','M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4'],['seguimiento','Check-ins','M5 12l4 4 10-10'],['cliente','Cliente','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6']].map(function (x) {
+      var on = x[0] === tab || (x[0] === 'menu' && menuOn);
+      return '<button class="bnav-b" data-tab="' + x[0] + '" aria-current="' + (on ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
+    }).join('') + '</nav>';
   }
   function macro(label, g, share) {
     return '<div class="macro"><div class="lab"><span>' + label + '</span><span>' + Math.round(share*100) + ' %</span></div>' +
@@ -2118,21 +2359,52 @@ if (typeof module !== 'undefined') module.exports = MN;
       }).join('') + '</div>' +
       (CONFIG.garantiaDias ? '<p class="meta" style="margin:0">Garantía de ' + CONFIG.garantiaDias + ' días: si no te convence, te devuelvo el dinero.</p>' : '') + '</section>';
   }
+  /* ---------- Embudo en tres fases ----------
+     TOFU (pasos 0 a 5): portada, cuatro preguntas y su resultado.
+     MOFU (paso 6): el vídeo (VSL) y cómo lo va a conseguir, antes de ver precios.
+     BOFU (paso 7): compromiso, oferta, garantía, preguntas y pago. */
+  var DX_RES = DX_STEPS + 1, DX_MOFU = DX_STEPS + 2, DX_BOFU = DX_STEPS + 3;
+  function phaseBar(st) {
+    var ph = st <= DX_RES ? 0 : st === DX_MOFU ? 1 : 2;
+    var fill = [Math.min(1, st / DX_RES), st > DX_MOFU ? 1 : st === DX_MOFU ? 0.5 : 0, st === DX_BOFU ? (state.dx.d.compromiso ? 0.65 : 0.25) : 0];
+    return '<nav class="phases" aria-label="Fases del diagnóstico">' + ['Diagnóstico', 'Tu método', 'Tu plan'].map(function (n, i) {
+      return '<div class="phase' + (i === ph ? ' on' : i < ph ? ' done' : '') + '"' + (i === ph ? ' aria-current="step"' : '') + '><i style="--p:' + fill[i].toFixed(2) + '"></i>' + n + '</div>';
+    }).join('') + '</nav>';
+  }
+  // Barra flotante con la acción principal, siempre al alcance del pulgar.
+  function dock(inner, err) {
+    return '<div class="dock">' + (err ? '<p class="err dock-err" role="alert">' + esc(err) + '</p>' : '') + '<div class="dock-in">' + inner + '</div></div>';
+  }
+  // Pila de tarjetas de la portada: lo que verá en su app. Datos de ejemplo, y así se dice.
+  function heroStack() {
+    return '<div class="stack" aria-hidden="true">' +
+      '<div class="fcard fc-meal"><span class="chip-t">20 min</span><b>Pollo al limón con arroz y verduras</b><p class="meta">Comida del martes</p></div>' +
+      '<div class="fcard fc-kcal"><p class="meta">Tu energía del día</p><div class="big">1850<small>kcal</small></div><div class="mbars">' +
+        '<div>Proteína<span><i style="width:72%"></i></span></div><div>Carbohidratos<span><i style="width:58%"></i></span></div><div>Grasas<span><i style="width:44%"></i></span></div></div></div>' +
+      '<div class="fcard fc-check"><span class="tick">' + ICON.check + '</span><div><b>Check-in del domingo</b><p class="meta">Semana 3: 5 de 7 días cumplidos</p></div></div></div>';
+  }
+  function coachKeyBox() {
+    return state.mode === 'locked' && /^#coach/.test(location.hash) ? '<details class="coachkey" open><summary>Soy el coach</summary><div style="display:grid;gap:8px;margin-top:8px"><textarea id="keyIn" placeholder="Pega aquí la copia de seguridad de tu clave"></textarea>' +
+      '<div class="data-row"><button class="btn small" id="importKey">Importar clave</button><span class="err" id="keyErr"></span></div></div></details>' : '';
+  }
   function dxView() {
-    if (!state.dx) state.dx = {step: 0, d: JSON.parse(JSON.stringify(DX_DEF)), err: '', plan: CONFIG.planInicial};
-    var x = state.dx, d = x.d, st = x.step, h = '<div class="dx' + (st === DX_STEPS + 1 ? ' dx-result' : '') + '">';
-    if (st >= 1 && st <= DX_STEPS) h += '<div class="dx-prog" role="progressbar" aria-label="Diagnóstico" aria-valuemin="1" aria-valuemax="' + DX_STEPS + '" aria-valuenow="' + st + '"><i style="width:' + (st / DX_STEPS * 100).toFixed(0) + '%"></i></div>' +
-      '<p class="dx-count">Paso ' + st + ' de ' + DX_STEPS + '</p>';
+    if (!state.dx) state.dx = {step: 0, d: JSON.parse(JSON.stringify(DX_DEF)), err: '', plan: CONFIG.planInicial, anim: 'fwd'};
+    var x = state.dx, d = x.d, st = x.step, anim = x.anim || '';
+    x.anim = ''; state.dxCount = anim === 'fwd' && st === DX_RES;
+    var h = '<div class="dx' + (anim ? ' ' + anim : '') + (st >= DX_RES ? ' dx-result' : '') + '">';
+    if (st >= 1) h += phaseBar(st);
     if (st === 0) {
-      h += '<div class="dx-hero"><h1 class="dx-title">Come mejor sin dietas raras. <em>Doce semanas</em> con alguien a tu lado.</h1>' +
-        '<p class="lead">Responde unas preguntas, dos minutos, y verás tus calorías, tu ritmo saludable y cómo entrenar. Gratis y sin registrarte.</p>' +
-        '<button class="btn primary big" data-dx="next">Empezar mi diagnóstico</button>' +
-        '<p class="meta">Para adultos sanos. No es una dieta: es un programa de hábitos acompañado en línea.</p></div>' +
+      h += '<div class="dx-hero"><h1 class="dx-title">Come mejor sin dietas raras. <em>12 semanas</em> con alguien a tu lado.</h1>' +
+        '<p class="lead">Responde unas preguntas y verás tus calorías, tu ritmo saludable y cómo entrenar con el tiempo que tienes.</p>' +
+        '<ul class="hero-meta"><li>' + ICON.clock + '2 minutos</li><li>' + ICON.check + 'Gratis</li><li>' + ICON.lock + 'Sin registrarte</li></ul></div>' +
+        heroStack() + '<p class="meta" style="margin:-8px 0 0">Así se ve tu app. Datos de ejemplo.</p>' +
         '<ul class="ticks"><li>' + ICON.check + '<span>Tu energía y tus macros del día</span></li><li>' + ICON.check + '<span>Cuánto puedes avanzar a un ritmo saludable</span></li><li>' + ICON.check + '<span>Tu entreno según los días que tienes</span></li></ul>' +
-        coachCard() + accessBox(installed());
-      if (state.mode === 'locked' && /^#coach/.test(location.hash)) h += '<details open><summary>Soy el coach</summary><div style="display:grid;gap:8px;margin-top:8px"><textarea id="keyIn" placeholder="Pega aquí la copia de seguridad de tu clave"></textarea>' +
-        '<div class="data-row"><button class="btn small" id="importKey">Importar clave</button><span class="err" id="keyErr"></span></div></div></details>';
+        coachCard() +
+        (sbOn() ? '<a class="btn ghost" href="#entrar">Ya tengo plan: entrar en mi área privada</a>' : '') + accessBox(installed() && !sbOn()) + coachKeyBox() +
+        '<p class="meta">Para adultos sanos. No es una dieta: es un programa de hábitos acompañado en línea.</p>' +
+        dock('<button class="btn primary big" data-dx="next">Empezar mi diagnóstico' + ICON.arrow + '</button>');
     }
+    if (st >= 1 && st <= DX_STEPS) h += '<p class="meta" style="margin:-6px 0 0">Pregunta ' + st + ' de ' + DX_STEPS + '</p>';
     if (st === 1) {
       h += '<h2>¿Qué quieres conseguir?</h2><div class="dx-goals">' + [['def','Perder grasa','Bajar peso y cintura sin perder músculo'],['man','Mantenerme y mejorar','Mismo peso, más fuerza y mejor composición'],['vol','Ganar músculo','Subir peso de forma limpia y ganar fuerza']].map(function (g) {
         return '<button class="dx-goal" data-dxgoal="' + g[0] + '" aria-pressed="' + (d.objetivo === g[0]) + '"><b>' + g[1] + '</b><span class="meta">' + g[2] + '</span></button>'; }).join('') + '</div>' +
@@ -2162,9 +2434,51 @@ if (typeof module !== 'undefined') module.exports = MN;
         '<div class="f-group"><div class="f-lab">Salud: marca lo que se aplique</div>' + dxChips('dx_salud', SALUD_OPTS, d.salud, true) + '</div>' +
         '<label class="consent"><input type="checkbox" id="dx_consent"' + (d.consent ? ' checked' : '') + '><span>Doy mi consentimiento explícito para que se usen estos datos, incluidos los de salud, para calcular mi diagnóstico. Se quedan en este dispositivo y solo los recibe mi coach si los envío por WhatsApp. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></span></label>';
     }
-    if (st === DX_STEPS + 1) h += dxResult(d);
-    if (st >= 1 && st <= DX_STEPS) h += '<div class="err" role="alert">' + esc(x.err || '') + '</div><div class="dx-nav"><button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" data-dx="next">' + (st === DX_STEPS ? 'Ver mi resultado' : 'Siguiente') + '</button></div>';
+    if (st >= 1 && st <= DX_STEPS) h += dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" data-dx="next">' + (st === DX_STEPS ? (state.pendingToken ? 'Abrir mi plan' : 'Ver mi resultado') : 'Siguiente') + '</button>', x.err);
+    if (st === DX_RES) h += dxResult(d);
+    if (st === DX_MOFU) h += dxMethod(d);
+    if (st === DX_BOFU) h += dxOffer(d);
     return h + '</div>';
+  }
+  // Las cifras grandes del resultado cuentan hasta su valor la primera vez que se ven.
+  function dxAfter() {
+    if (!state.dxCount) return; state.dxCount = false;
+    var el = document.querySelector('[data-count]'); if (!el) return;
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    var to = +el.dataset.count, t0 = performance.now(), dur = 1200;
+    (function f(now) { var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = n0(to * e); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  // Vídeo del paso «Tu método» (CONFIG.vsl). Se carga solo al pulsar: hasta entonces, nadie más recibe datos de la visita.
+  function vslSrc() {
+    var v = CONFIG.vsl || {}, t = v.titulo || 'Cómo funciona el programa';
+    var yt = String(v.youtube || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+    if (yt) return {type: 'yt', src: 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0&playsinline=1', title: t, from: 'YouTube'};
+    var vm = String(v.vimeo || '').match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vm) return {type: 'vm', src: 'https://player.vimeo.com/video/' + vm[1] + '?autoplay=1&dnt=1', title: t, from: 'Vimeo'};
+    if (/^[\w\-\/]+\.mp4$/.test(v.mp4 || '')) return {type: 'mp4', src: v.mp4, title: t};
+    return null;
+  }
+  function vslPoster() { var p = (CONFIG.vsl || {}).poster || ''; return /^[\w\-\/]+\.(jpe?g|png|webp)$/.test(p) ? p : ''; }
+  function vslBlock() {
+    var v = vslSrc(), c = CONFIG.vsl || {}, poster = vslPoster();
+    if (!v && !CONFIG.demo) return '';
+    var cap = '<span class="vsl-cap"><b>' + esc(c.titulo || 'Cómo funciona el programa') + '</b>' + (c.duracion ? '<span>' + esc(c.duracion) + '</span>' : '') + '</span>';
+    if (!v) return '<section class="vsl"><div class="vsl-frame vsl-ph" role="img" aria-label="Hueco para el vídeo"><span class="vsl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>' + cap + '</div>' +
+      '<p class="meta">Demo: aquí irá tu vídeo. Se configura en CONFIG.vsl (YouTube, Vimeo o un archivo .mp4 del repositorio).</p></section>';
+    return '<section class="vsl"><button class="vsl-frame" data-vsl="1" aria-label="Reproducir el vídeo: ' + esc(c.titulo || '') + '">' + (poster ? '<img src="' + esc(poster) + '" alt="">' : '') +
+      '<span class="vsl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>' + cap + '</button>' +
+      (v.from ? '<p class="meta" style="margin:0">El vídeo se carga desde ' + v.from + ' solo cuando lo pulsas.</p>' : '') + '</section>';
+  }
+  function playVsl(b) {
+    var v = vslSrc(); if (!v) return;
+    var el, wrap = document.createElement('div');
+    if (v.type === 'mp4') { el = document.createElement('video'); el.src = v.src; el.controls = true; el.autoplay = true; el.playsInline = true; if (vslPoster()) el.poster = vslPoster(); }
+    else {
+      el = document.createElement('iframe'); el.src = v.src; el.title = v.title; el.allowFullscreen = true;
+      el.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media');
+      el.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube necesita saber desde qué web se inserta el vídeo.
+    }
+    wrap.className = 'vsl-frame'; wrap.appendChild(el); b.replaceWith(wrap);
   }
   // Referencias públicas para el bloque «Lo que ganas». Actualízalas cuando salgan datos nuevos.
   var REF = {menuDia: 14.7, menuFuente: 'Hostelería de España y Edenred, octubre de 2026', fueraSemana: 3};
@@ -2269,52 +2583,288 @@ if (typeof module !== 'undefined') module.exports = MN;
       [3, 4, 5, 6, 7].map(function (n) { return '<button class="commit-b" data-commit="' + n + '" role="radio" aria-checked="' + (v === n) + '"><b>' + n + '</b><span>días</span></button>'; }).join('') + '</div>' +
       (msg ? '<p class="commit-msg">' + msg + '</p>' : '') + '</section>';
   }
+  function dxPlanMsg(d, plan) {
+    return 'Hola, he hecho el diagnóstico de MetaNutrición. Soy ' + d.nombre + ', ' + d.edad + ' años. Quiero ' + {def: 'perder grasa', man: 'mantenerme y mejorar', vol: 'ganar músculo'}[d.objetivo] +
+      (d.motivo ? ' («' + d.motivo + '»)' : '') + (d.compromiso ? '. Me comprometo a ' + d.compromiso + ' días de cada 7' : '') + '. Me interesa el plan ' + (plan ? plan.nombre + ' (' + eur2(plan.precio) + ' €)' : 'de 12 semanas') + '.' + (dxSource() ? ' Vengo de ' + dxSource() + '.' : '') + '\n\nCódigo para mi coach: ' + dxCode(d);
+  }
+  function waLink(msg) { return 'https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(msg); }
+  // Fase 1 (final del TOFU): su resultado.
   function dxResult(d) {
     var first = esc(d.nombre.split(' ')[0]);
-    if (MN.healthBlock(d)) return '<h2>' + first + ', tu caso necesita un profesional sanitario</h2><p class="meta">Por la información de salud que has marcado, este programa orientativo no es para ti. Te recomendamos acudir a un dietista-nutricionista colegiado o a tu médico.</p>' +
-      '<button class="btn small" data-dx="restart">Volver a empezar</button>';
+    if (MN.healthBlock(d)) return '<div class="dx-sec"><h2>' + first + ', tu caso necesita un profesional sanitario</h2><p class="meta" style="margin:0">Por la información de salud que has marcado, este programa orientativo no es para ti. Te recomendamos acudir a un dietista-nutricionista colegiado o a tu médico.</p>' +
+      '<button class="btn small" data-dx="restart">Volver a empezar</button></div>';
     var t = MN.calc(d), g = MN.goalPlan(d), tr = MN.training(d), plan = planById(state.dx.plan);
-    var h = '<header class="res-head"><h2>' + first + ', este es tu punto de partida</h2>' +
-      '<div class="res-kcal"><span class="num">' + n0(t.kcal) + '</span><span class="unit">kcal al día para ' + {def: 'perder grasa', man: 'mantenerte y mejorar', vol: 'ganar músculo'}[d.objetivo] + '</span></div>' +
+    // El código se guarda solo en este dispositivo: con él se abre el área privada después de pagar.
+    lsSet(DXSTORE, JSON.stringify({code: dxCode(d), nombre: d.nombre, plan: plan ? plan.id : '', src: srcTag(), at: todayISO()}));
+    return '<header class="res-head"><h2>' + first + ', este es tu punto de partida</h2>' +
+      '<div class="res-kcal"><span class="num" data-count="' + Math.round(t.kcal) + '">' + n0(t.kcal) + '</span><span class="unit">kcal al día para ' + {def: 'perder grasa', man: 'mantenerte y mejorar', vol: 'ganar músculo'}[d.objetivo] + '</span></div>' +
       '<div class="kpis">' + macro('Proteína', t.p, t.p * 4 / t.kcal) + macro('Carbohidratos', t.c, t.c * 4 / t.kcal) + macro('Grasas', t.f, t.f * 9 / t.kcal) + '</div></header>' +
-      dxEnergy(t, d) + dxObstacles(d) + dxFuture(d) + dxProjection(d, g) +
+      dxEnergy(t, d) + dxProjection(d, g) +
       '<section class="dx-sec"><h3>Tu entreno</h3><p style="margin:0">' + (tr.start ? 'Empezar con 2 días' : tr.sessions.length + ' días') + ' de fuerza ' + (tr.lugar === 'casa' ? 'en casa' : 'en el gimnasio') + ': ' +
       tr.sessions.map(function (x) { return x.name.toLowerCase() + ' ' + x.focus.toLowerCase(); }).join(', ') + '. Y ' + tr.steps + ' pasos al día.</p></section>' +
-      dxCoachNote(d, t, tr) + dxGains(d, plan) + dxCommit(d);
-    var code = dxCode(d);
-    // El código se guarda solo en este dispositivo para el paso final después de pagar (#gracias).
-    lsSet(DXSTORE, JSON.stringify({code: code, nombre: d.nombre, plan: plan ? plan.id : '', src: srcTag(), at: todayISO()}));
-    var msg = 'Hola, he hecho el diagnóstico de MetaNutrición. Soy ' + d.nombre + ', ' + d.edad + ' años. Quiero ' + {def: 'perder grasa', man: 'mantenerme y mejorar', vol: 'ganar músculo'}[d.objetivo] +
-      (d.motivo ? ' («' + d.motivo + '»)' : '') + (d.compromiso ? '. Me comprometo a ' + d.compromiso + ' días de cada 7' : '') + '. Me interesa el plan ' + (plan ? plan.nombre + ' (' + eur2(plan.precio) + ' €)' : 'de 12 semanas') + '.' + (dxSource() ? ' Vengo de ' + dxSource() + '.' : '') + '\n\nCódigo para mi coach: ' + code;
-    var wa = 'https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(msg), pay = plan ? payUrl(plan) : '';
-    if (d.compromiso) {
-      h += offerBlock(plan);
-      h += pay ? '<a class="btn primary big" href="' + esc(pay) + '" rel="noopener">' + (CONFIG.demo ? 'Pagar 0 € (prueba) y empezar' : 'Pagar ' + eur2(plan.precio) + ' € y empezar') + '</a>' +
-          '<p class="meta pay-note">' + ICON.lock + 'Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay. Precio final con IVA. Nunca vemos los datos de tu tarjeta.</p>' +
-          '<a class="btn ghost" target="_blank" rel="noopener" href="' + wa + '">Tengo dudas: hablar antes con mi coach</a>'
-        : '<a class="btn primary big" target="_blank" rel="noopener" href="' + wa + '">Quiero el plan ' + esc(plan ? plan.nombre : '') + ': hablar con mi coach</a>';
-    } else h += '<p class="meta">Elige tus días y te enseño cómo empezar. ¿Prefieres hablarlo antes? <a class="linkish" target="_blank" rel="noopener" href="' + wa + '">Escríbeme por WhatsApp</a>.</p>';
-    h += '<p class="meta fine">Estimación orientativa para adultos sanos. No sustituye el consejo de un profesional sanitario.</p>' +
-      '<button class="btn ghost small" data-dx="restart">Volver a empezar</button>';
+      '<p class="meta fine">Estimación orientativa para adultos sanos. No sustituye el consejo de un profesional sanitario.</p>' +
+      dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" data-dx="next">Cómo lo vas a conseguir' + ICON.arrow + '</button>');
+  }
+  // Fase 2 (MOFU): el vídeo y el método, antes del precio.
+  function dxMethod(d) {
+    var t = MN.calc(d), tr = MN.training(d), plan = planById(state.dx.plan);
+    return '<h2>' + esc(d.nombre.split(' ')[0]) + ', así lo vamos a conseguir</h2><p class="lead">Mira el vídeo: en pocos minutos ves cómo funciona el programa por dentro y por qué esta vez es distinto.</p>' +
+      vslBlock() + dxObstacles(d) + dxFuture(d) + dxCoachNote(d, t, tr) + dxGains(d, plan) +
+      dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" data-dx="next">Ver mi plan y precio' + ICON.arrow + '</button>');
+  }
+  function guaranteeBlock() {
+    return CONFIG.garantiaDias ? '<section class="dx-sec guarantee"><span class="seal">' + ICON.shield + '</span><p><b>Garantía de ' + CONFIG.garantiaDias + ' días.</b> <span class="meta">Si no te convence, me escribes y te devuelvo el dinero. Sin preguntas.</span></p></section>' : '';
+  }
+  function faqBlock() {
+    var q = [
+      ['¿Cómo entro después de pagar?', sbOn() ? 'Al momento. Al terminar el pago entras directamente en tu área privada, sin contraseñas ni esperas. En otro móvil entras con tu email y un código de 6 cifras.' : 'Tu coach te envía tu enlace personal por WhatsApp en menos de ' + (+CONFIG.entregaHoras || 24) + ' horas.'],
+      ['¿Se renueva solo?', 'No. Es un pago único por 12 semanas. Al final lo revisamos juntos y decides si sigues.'],
+      ['¿Y si no tengo tiempo para cocinar?', 'Platos de 20 minutos entre semana y una sesión de cocina el domingo que te deja tres días hechos.'],
+      ['¿Es una dieta?', 'No. Es un programa de hábitos para adultos sanos, sin alimentos prohibidos. No sustituye a un dietista-nutricionista ni a tu médico.']];
+    if (CONFIG.garantiaDias) q.push(['¿Y si no me convence?', 'Tienes ' + CONFIG.garantiaDias + ' días de garantía: me escribes y te devuelvo el dinero.']);
+    return '<section class="dx-sec faq"><h3>Preguntas antes de empezar</h3>' + q.map(function (x) { return '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</section>';
+  }
+  // Fase 3 (BOFU): compromiso, oferta, garantía y pago.
+  function dxOffer(d) {
+    var plan = planById(state.dx.plan), pay = plan ? payUrl(plan) : '', wa = waLink(dxPlanMsg(d, plan));
+    var h = '<h2>Tu plan para las próximas 12 semanas</h2>' + dxCommit(d);
+    if (!d.compromiso) return h + '<p class="meta">Elige tus días y verás tu plan y su precio.</p>' +
+      dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" id="toCommit">Elige tus días para seguir</button>');
+    h += offerBlock(plan) +
+      (pay ? '<p class="meta pay-note">' + ICON.lock + 'Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay. Precio final con IVA. Nunca vemos los datos de tu tarjeta.' + (sbOn() ? ' Acceso inmediato a tu área privada.' : '') + '</p>' : '') +
+      guaranteeBlock() + faqBlock() +
+      '<p class="meta fine">Estimación orientativa para adultos sanos. No sustituye el consejo de un profesional sanitario.</p>';
+    var sum = plan ? '<div class="dock-sum"><b>' + eur2(plan.precio) + ' €</b><span>' + esc(plan.nombre) + ' · 12 semanas</span></div>' : '';
+    h += dock(sum + (pay ? '<a class="btn primary" href="' + esc(pay) + '" rel="noopener">' + (CONFIG.demo ? 'Pagar 0 € (prueba)' : 'Pagar y empezar') + ICON.arrow + '</a>'
+      : '<a class="btn primary" target="_blank" rel="noopener" href="' + wa + '">Quiero el plan ' + esc(plan ? plan.nombre : '') + '</a>'));
     return h;
   }
   // Solo en la demo (CONFIG.demo): pago simulado de 0 €. No se abre Stripe ni se cobra nada.
   function demoPayView() {
     var m = location.hash.match(/^#pago-demo-([a-z]+)/), plan = planById(m ? m[1] : '');
-    return '<div class="dx"><h2>Pago de prueba</h2><p class="lead">Esto es la demo: no se cobra nada. En la app publicada, este botón abre la página de pago de Stripe con tu marca.</p>' +
-      '<dl class="obst"><div><dt>Plan</dt><dd>' + esc(plan.nombre) + ' · 12 semanas</dd></div><div><dt>Total de la prueba</dt><dd><b>0,00 €</b> (precio real: ' + eur2(plan.precio) + ' €)</dd></div></dl>' +
-      '<button class="btn primary big" id="demoPayOk">Confirmar pago de prueba de 0 €</button><a class="btn ghost" href="#diagnostico-ig">Volver al diagnóstico</a></div>';
+    return '<div class="dx act"><h2>Pago de prueba</h2><p class="lead">Esto es la demo: no se cobra nada. En la app publicada, este botón abre la página de pago de Stripe con tu marca.</p>' +
+      '<div class="act-card"><dl class="obst"><div><dt>Plan</dt><dd>' + esc(plan.nombre) + ' · 12 semanas</dd></div><div><dt>Total de la prueba</dt><dd><b>0,00 €</b> (precio real: ' + eur2(plan.precio) + ' €)</dd></div></dl>' +
+      '<button class="btn primary big" id="demoPayOk">Confirmar pago de prueba de 0 €</button></div><a class="btn ghost" href="#diagnostico-ig">Volver al diagnóstico</a></div>';
   }
-  // Página de confirmación tras pagar en Stripe. No da acceso: el acceso lo envía el coach al ver el pago en Stripe.
+  function dxSaved() { try { return JSON.parse(lsGet(DXSTORE) || 'null'); } catch (e) { return null; } }
+  function coachDxBox(paid) {
+    var s0 = dxSaved(), plan = s0 ? planById(s0.plan) : null;
+    var msg = 'Hola, ' + (paid ? 'acabo de pagar ' + (plan ? 'el plan ' + plan.nombre : 'el programa de MetaNutrición') + '. ' : '') + (s0 && s0.nombre ? 'Soy ' + s0.nombre + '. ' : 'Mi nombre es: ') +
+      (s0 && s0.code ? '\n\nCódigo para mi coach: ' + s0.code : '\n\n(Si hiciste el diagnóstico en otro móvil, cuéntame tus datos y lo preparo.)');
+    return '<a class="btn ghost" target="_blank" rel="noopener" href="' + waLink(msg) + '">Enviar mi diagnóstico a mi coach por WhatsApp</a>';
+  }
+  // Página de confirmación tras pagar en Stripe cuando el acceso automático no está configurado: el acceso lo envía el coach.
   function thanksView() {
-    var s0 = null; try { s0 = JSON.parse(lsGet(DXSTORE) || 'null'); } catch (e) {}
-    var plan = s0 ? planById(s0.plan) : null, hrs = +CONFIG.entregaHoras || 24;
-    var msg = 'Hola, acabo de pagar ' + (plan ? 'el plan ' + plan.nombre : 'el programa de MetaNutrición') + '. ' +
-      (s0 && s0.nombre ? 'Soy ' + s0.nombre + '. ' : 'Mi nombre es: ') + (s0 && s0.code ? '\n\nCódigo para mi coach: ' + s0.code : '\n\n(Si hiciste el diagnóstico en otro móvil, cuéntame tus datos y lo preparo.)');
-    return '<div class="panel landing"><div class="card-k">Pago completado</div><h2>¡Gracias! Ya tienes tu plaza</h2>' +
-      '<p class="meta">Último paso: envía tu diagnóstico a tu coach por WhatsApp. Con él prepara tu plan y te manda tu enlace personal en menos de ' + hrs + ' horas.</p>' +
-      '<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(msg) + '">Enviar mi diagnóstico a mi coach</a>' +
-      '<p class="meta pay-note">Recibirás el recibo de Stripe en tu email. Garantía de ' + (CONFIG.garantiaDias || 7) + ' días: si no te convence, te devuelvo el dinero.</p>' + coachCard() + '</div>';
+    var hrs = +CONFIG.entregaHoras || 24;
+    return '<div class="dx act"><div class="act-card"><div class="act-ok">' + ICON.check + '</div><h2>¡Gracias! Ya tienes tu plaza</h2>' +
+      '<p class="lead">Último paso: envía tu diagnóstico a tu coach por WhatsApp. Con él prepara tu plan y te manda tu enlace personal en menos de ' + hrs + ' horas.</p>' +
+      coachDxBox(true).replace('btn ghost', 'btn primary big') +
+      '<p class="meta pay-note">Recibirás el recibo de Stripe en tu email. Garantía de ' + (CONFIG.garantiaDias || 7) + ' días: si no te convence, te devuelvo el dinero.</p></div>' + coachCard() + '</div>';
+  }
+
+  /* ---------- Acceso automático después de pagar (Supabase) ----------
+     1. Stripe avisa a la función «stripe-webhook», que guarda el pago en la tabla «accesos» (email, plan, fechas). Ningún dato de salud.
+     2. La persona escribe aquí su email y recibe un código (o un enlace) de Supabase Auth.
+     3. La función «acceso» comprueba que ese email tiene un pago activo y devuelve un acceso firmado con la clave del servidor.
+     4. La app verifica la firma con CONFIG.accessPublicKey y abre el área privada con el diagnóstico guardado en este móvil. */
+  var SESSTORE = 'metanutricion-sesion';
+  function sbOn() { var s = CONFIG.supabase || {}; return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(s.url || '') && !!s.key && !!CONFIG.accessPublicKey && !!window.fetch; }
+  function sbFetch(path, body, tok, method) {
+    var hd = {'apikey': CONFIG.supabase.key, 'Content-Type': 'application/json'}; if (tok) hd.Authorization = 'Bearer ' + tok;
+    return fetch(CONFIG.supabase.url.replace(/\/$/, '') + path, {method: method || 'POST', headers: hd, body: JSON.stringify(body || {}), credentials: 'omit', cache: 'no-store'})
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j && typeof j === 'object' ? j : {}; j._status = r.status; return j; }); });
+  }
+  function sbSendCode(email) { return sbFetch('/auth/v1/otp?redirect_to=' + encodeURIComponent(baseUrl()), {email: email, create_user: true}); }
+  function sbVerify(email, code) { return sbFetch('/auth/v1/verify', {type: 'email', email: email, token: code}); }
+  function sbRefresh(rt) { return sbFetch('/auth/v1/token?grant_type=refresh_token', {refresh_token: rt}); }
+  function sbAccess(at) { return sbFetch('/functions/v1/acceso', {}, at); }
+  function sbLogin(email, pw) { return sbFetch('/auth/v1/token?grant_type=password', {email: email, password: pw}); }
+  function sbSetPass(at, pw) { return sbFetch('/auth/v1/user', {password: pw}, at, 'PUT'); }
+  // Recién pagado: crea su usuario (email del pago + contraseña) con la referencia del pago de Stripe.
+  function sbCreatePass(cs, pw) { return sbFetch('/functions/v1/acceso', {session: cs, password: pw}); }
+  // Demo sin Supabase: simula el servidor para ver las pantallas reales sin cobrar ni crear usuarios.
+  function demoAct() { return CONFIG.demo && !sbOn(); }
+  function demoEnter() {
+    var d = localDx() || EXAMPLE; state.d = d;
+    return makeToken(12).then(function (tok) { state.act = null; lsSet(CLIENTSTORE, tok); return enterClient(tok, false); }).then(function () { window.scrollTo(0, 0); });
+  }
+  // Vuelta de Stripe con el id del pago (?s=cs_...): basta para entrar sin escribir nada. Se guarda aparte para comprobar el acceso más adelante.
+  var PAYSTORE = 'metanutricion-pago';
+  function sbClaim(cs) { return sbFetch('/functions/v1/acceso', {session: cs}); }
+  function stripeSession() { var m = (location.search || '').match(/[?&](?:s|session_id)=(cs_(?:live|test)_[A-Za-z0-9]{10,200})/); return m ? m[1] : ''; }
+  function cleanUrl() { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  function sbSaveSession(s) { if (s && s.refresh_token) lsSet(SESSTORE, JSON.stringify({rt: s.refresh_token})); }
+  // Vuelta desde el enlace del email: Supabase deja la sesión en el #. Se lee y se borra de la barra de direcciones.
+  function sbHashSession() {
+    var h = location.hash || ''; if (!/(^|&|#)(access_token|error_description)=/.test(h)) return null;
+    var q = {}; h.replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { try { q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} } });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    return q;
+  }
+  var ACT_ERR = {
+    sin_pago: 'No encontramos ningún pago con este email. Si pagaste con otro, prueba con ese. Si no, escríbeme por WhatsApp y lo miro.',
+    reembolsado: 'Este pago se devolvió, así que el acceso está cerrado. Escríbeme si crees que es un error.',
+    disputa: 'Hay una reclamación abierta sobre este pago y el acceso está en pausa. Escríbeme por WhatsApp.',
+    anulado: 'Este acceso está desactivado. Escríbeme por WhatsApp.',
+    caducado: 'Tus 12 semanas han terminado. Escríbeme para renovar.'
+  };
+  function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function pwField(id, label, auto) {
+    return '<label class="f">' + label + '<span class="pw"><input type="password" id="' + id + '" autocomplete="' + auto + '" minlength="8" maxlength="72" placeholder="Mínimo 8 caracteres">' +
+      '<button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar contraseña">Ver</button></span></label>';
+  }
+  function activateView() {
+    var a = state.act || (state.act = {stage: 'login', email: '', err: '', from: 'entrar'}), paid = a.from === 'gracias';
+    var h = '<div class="dx act fwd">', err = '<p class="err" role="alert">' + esc(a.err || '') + '</p>';
+    var busy = function (id, txt) { return '<button class="btn primary big' + (a.busy ? ' is-busy' : '') + '" id="' + id + '"' + (a.busy ? ' disabled' : '') + '>' + (a.busy ? esc(a.msg || 'Un momento') : txt) + '</button>'; };
+    if (a.claim) return h + '<div class="act-card act-claim"><div class="act-ok">' + ICON.check + '</div><h2>Pago completado</h2>' +
+      '<p class="lead">' + esc(a.msg || 'Preparando tu área privada') + '…</p><ol class="act-steps"><li class="done">Pago con Stripe</li><li class="on">Activando tu acceso</li><li>Tu contraseña</li></ol>' +
+      '<div class="act-bar" aria-hidden="true"><i></i></div></div></div>';
+    // 1. Recién pagado: su acceso ya está activo; crea la contraseña para entrar desde cualquier dispositivo.
+    if (a.stage === 'pass') return h + '<div class="act-card"><div class="act-ok">' + ICON.check + '</div><h2>Tu acceso está activo</h2>' +
+      '<p class="lead">Crea tu contraseña para entrar desde cualquier móvil u ordenador.</p>' +
+      '<ol class="act-steps"><li class="done">Pago con Stripe</li><li class="done">Acceso activado</li><li class="on">Tu contraseña</li></ol>' +
+      '<label class="f">Email<input type="email" id="actEmail" value="' + esc(a.email) + '" readonly autocomplete="username"></label>' +
+      pwField('actPass', 'Crea tu contraseña', 'new-password') + busy('actCreate', 'Crear contraseña y entrar') + err +
+      '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actSkip">Ahora no, entrar ya</button></p></div></div>';
+    // 2. Nueva contraseña tras entrar con un código (la olvidó o no la creó).
+    if (a.stage === 'newpass') return h + '<div class="act-card"><h2>Elige tu nueva contraseña</h2><p class="lead">La usarás para entrar con <b>' + esc(a.email) + '</b>.</p>' +
+      pwField('actPass', 'Nueva contraseña', 'new-password') + busy('actNewPass', 'Guardar y entrar') + err + '</div></div>';
+    // 3. Entrar: email y contraseña.
+    if (a.stage === 'login') return h + '<h2>Entra en tu área privada</h2><p class="lead">Con el email con el que pagaste y tu contraseña.</p><div class="act-card">' +
+      '<label class="f">Email<input type="email" id="actEmail" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(a.email) + '" placeholder="tu@email.com"></label>' +
+      pwField('actPass', 'Contraseña', 'current-password') + busy('actLogin', 'Entrar') + err +
+      '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actForgot">¿Olvidaste tu contraseña o aún no la tienes?</button></p></div></div>';
+    // 4. Código por email (recuperar contraseña, o si el acceso automático no pudo abrirse).
+    h += paid ? '<div class="act-ok">' + ICON.check + '</div><h2>Pago completado. Activa tu área privada</h2><p class="lead">Escribe el email que pusiste al pagar: te llega un código y entras al momento.</p>'
+      : '<h2>' + (a.reset ? 'Recupera tu acceso' : 'Entra con un código') + '</h2><p class="lead">Escribe el email con el que pagaste. Te enviamos un código de 6 cifras' + (a.reset ? ' y después eliges tu contraseña.' : '.') + '</p>';
+    h += '<div class="act-card">';
+    if (a.stage === 'email') h += '<label class="f">Email<input type="email" id="actEmail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(a.email) + '" placeholder="tu@email.com"></label>' +
+      '<button class="btn primary big' + (a.sending ? ' is-busy' : '') + '" id="actSend">' + ICON.mail + 'Enviarme el código</button>';
+    else h += (a.email ? '<p style="margin:0">Te hemos enviado un código a <b>' + esc(a.email) + '</b>. Si no lo ves, mira en spam o en promociones.</p>' +
+        '<label class="f">Código del email<input type="text" id="actCode" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="······"></label>' : '') +
+      '<button class="btn primary big' + (a.stage === 'busy' ? ' is-busy' : '') + '" id="actVerify">' + (a.stage === 'busy' ? esc(a.msg || 'Comprobando') : 'Continuar') + '</button>' +
+      (a.email ? '<p class="meta" style="margin:0"><button class="opt-btn" id="actRestart">Cambiar email o pedir otro código</button></p>' : '');
+    h += err + (paid ? '' : '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actToLogin">Volver a entrar con contraseña</button></p>') + '</div>';
+    return h + '</div>';
+  }
+  function pwVal() { return (($('actPass') || {}).value || ''); }
+  function pwBad(pw) { return pw.length < 8 ? 'La contraseña necesita al menos 8 caracteres.' : pw.length > 72 ? 'La contraseña es demasiado larga.' : ''; }
+  function actLogin() {
+    var a = state.act, em = (($('actEmail') || {}).value || '').trim().toLowerCase(), pw = pwVal();
+    a.email = em;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { a.err = 'Revisa el email: parece incompleto.'; render(); return; }
+    if (!pw) { a.err = 'Escribe tu contraseña.'; render(); if ($('actPass')) $('actPass').focus(); return; }
+    a.busy = true; a.msg = 'Entrando'; a.err = ''; render();
+    if (demoAct()) { wait(900).then(demoEnter); return; }
+    sbLogin(em, pw).then(function (s) {
+      if (!s.access_token) { a.busy = false; a.err = s._status === 429 ? 'Demasiados intentos. Espera un minuto.' : 'Email o contraseña incorrectos. Si no recuerdas la contraseña, pide un código.'; render(); return; }
+      sbSaveSession(s); a.busy = false; return activate(s.access_token, 0);
+    }).catch(function () { a.busy = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actCreate() {
+    var a = state.act, pw = pwVal(), bad = pwBad(pw);
+    if (bad) { a.err = bad; render(); if ($('actPass')) $('actPass').focus(); return; }
+    a.busy = true; a.msg = 'Creando tu acceso'; a.err = ''; render();
+    if (demoAct()) { wait(900).then(demoEnter); return; }
+    sbCreatePass(a.cs, pw).then(function (r) {
+      if (!r.ok) { a.busy = false; a.err = 'No hemos podido guardar la contraseña. Puedes entrar ya y crearla después con «¿Olvidaste tu contraseña?».'; render(); return; }
+      return sbLogin(a.email, pw).then(function (s) { if (s.access_token) sbSaveSession(s); }).catch(function () {}).then(function () { return useAccess(a.pending); });
+    }).catch(function () { a.busy = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actNewPass() {
+    var a = state.act, pw = pwVal(), bad = pwBad(pw);
+    if (bad) { a.err = bad; render(); return; }
+    a.busy = true; a.msg = 'Guardando'; a.err = ''; render();
+    sbSetPass(a.at, pw).then(function (r) {
+      a.busy = false;
+      if (r._status >= 300) { a.err = r._status === 422 ? 'Elige una contraseña distinta y más segura.' : 'No hemos podido guardarla. Inténtalo en un minuto.'; render(); return; }
+      return activate(a.at, 0);
+    }).catch(function () { a.busy = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actSend() {
+    var a = state.act, em = (($('actEmail') || {}).value || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { a.email = em; a.err = 'Revisa el email: parece incompleto.'; render(); return; }
+    a.email = em; a.err = ''; a.sending = true; render();
+    if (demoAct()) { wait(700).then(function () { a.sending = false; a.stage = 'code'; render(); }); return; }
+    sbSendCode(em).then(function (r) {
+      a.sending = false;
+      if (r._status >= 200 && r._status < 300) { a.stage = 'code'; render(); if ($('actCode')) $('actCode').focus(); return; }
+      a.err = r._status === 429 ? 'Has pedido varios códigos seguidos. Espera un minuto y vuelve a intentarlo.' : 'No hemos podido enviar el código. Revisa el email o inténtalo en un minuto.'; render();
+    }).catch(function () { a.sending = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actVerify() {
+    var a = state.act, code = (($('actCode') || {}).value || '').replace(/\D/g, '');
+    if (code.length < 6) { a.err = 'Escribe el código que te ha llegado por email (6 cifras o más).'; render(); return; }
+    a.stage = 'busy'; a.msg = 'Comprobando el código'; a.err = ''; render();
+    if (demoAct()) { wait(700).then(function () { if (a.reset) { a.stage = 'newpass'; render(); } else demoEnter(); }); return; }
+    sbVerify(a.email, code).then(function (s) {
+      if (!s.access_token) { a.stage = 'code'; a.err = 'Ese código no es válido o ha caducado. Pide uno nuevo.'; render(); return; }
+      sbSaveSession(s);
+      if (a.reset) { a.stage = 'newpass'; a.at = s.access_token; a.err = ''; render(); if ($('actPass')) $('actPass').focus(); return; }
+      return activate(s.access_token, 0);
+    }).catch(function () { a.stage = 'code'; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function useAccess(r) {
+    return verifyToken(r.token).then(function (p) {
+      if (!p) throw new Error('firma');
+      state.act = null; lsSet(CLIENTSTORE, r.token); cleanUrl();
+      return enterClient(r.token, false).then(function () { window.scrollTo(0, 0); });
+    });
+  }
+  // Recién pagado: entra con el id del pago de Stripe, sin email ni código. Si el aviso de Stripe aún no ha llegado, espera unos segundos.
+  function claim(cs, tries) {
+    var a = state.act; a.claim = true; a.msg = tries > 1 ? 'Confirmando tu pago con Stripe' : 'Preparando tu área privada'; render();
+    return sbClaim(cs).then(function (r) {
+      if (r.token) {
+        lsSet(PAYSTORE, cs);
+        return verifyToken(r.token).then(function (p) {
+          if (!p) throw new Error('firma');
+          lsSet(CLIENTSTORE, r.token); a.claim = false; a.stage = 'pass'; a.email = r.email || ''; a.cs = cs; a.pending = r; a.err = ''; render();
+        });
+      }
+      if (r.estado === 'sin_pago' && tries < 10) return wait(2500).then(function () { return claim(cs, tries + 1); });
+      a.claim = false; a.stage = 'email'; a.email = r.email || '';
+      a.err = r.estado === 'sin_pago' ? 'Tu pago se está confirmando. Escribe el email con el que pagaste y te mandamos un código para entrar.' : (ACT_ERR[r.estado] || 'No hemos podido abrir tu acceso automáticamente. Escribe tu email y te mandamos un código.');
+      render();
+    }).catch(function () { a.claim = false; a.stage = 'email'; a.err = 'Sin conexión. Revisa tu internet: cuando vuelva, escribe tu email y te mandamos un código.'; render(); });
+  }
+  // Pide el acceso firmado. Si el aviso de Stripe aún no ha llegado (segundos), lo reintenta unas veces.
+  function activate(at, tries) {
+    var a = state.act || (state.act = {stage: 'busy', email: '', from: 'entrar'});
+    a.stage = 'busy'; a.msg = tries ? 'Esperando la confirmación del pago' : 'Abriendo tu área privada'; a.err = ''; render();
+    return sbAccess(at).then(function (r) {
+      if (r.token) return useAccess(r);
+      if (r.estado === 'sin_pago' && tries < 5) return wait(3000).then(function () { return activate(at, tries + 1); });
+      a.stage = 'login'; a.err = ACT_ERR[r.estado] || 'No hemos podido abrir tu acceso. Inténtalo en un minuto o escríbeme por WhatsApp.'; render();
+    }).catch(function () { a.stage = 'login'; a.err = 'No hemos podido comprobar tu acceso. Revisa tu conexión e inténtalo de nuevo.'; render(); });
+  }
+  // Al abrir la app con un acceso automático, se comprueba en segundo plano si sigue activo (devolución, anulación o renovación).
+  function revalidate() {
+    if (!sbOn() || navigator.onLine === false) return;
+    var s = null; try { s = JSON.parse(lsGet(SESSTORE) || 'null'); } catch (e) {}
+    var cs = lsGet(PAYSTORE);
+    var check = function (r) {
+      if (r.token) { verifyToken(r.token).then(function (p) { if (p) lsSet(CLIENTSTORE, r.token); }); return; }
+      if (/^(reembolsado|disputa|anulado)$/.test(r.estado || '') && state.mode === 'client' && !state.preview) { lsSet(CLIENTSTORE, ''); state.mode = 'revoked'; render(); }
+    };
+    if (s && s.rt) sbRefresh(s.rt).then(function (n) { if (!n.access_token) return; sbSaveSession(n); return sbAccess(n.access_token).then(check); }).catch(function () {});
+    else if (cs) sbClaim(cs).then(check).catch(function () {});
+  }
+  // Diagnóstico guardado en este móvil (código MN1): con él se prepara el plan del acceso automático.
+  function mn1Decode(txt) {
+    var m = String(txt || '').slice(0, 6000).match(/MN1\.([\w\-]+)/), o;
+    if (!m) return null;
+    try { o = JSON.parse(new TextDecoder().decode(unb64u(m[1]))); } catch (e) { return null; }
+    var d = cleanD(o); return d && !validate(d) ? d : null;
+  }
+  function localDx() { var s0 = dxSaved(); return s0 && s0.code ? mn1Decode(s0.code) : null; }
+  function needDxView() {
+    return '<div class="dx act fwd"><div class="act-ok">' + ICON.check + '</div><h2>Tu acceso está activo. Falta tu diagnóstico en este móvil</h2>' +
+      '<p class="lead">Para preparar tu menú necesito tus datos. Se quedan en este dispositivo. Son 2 minutos.</p>' +
+      '<button class="btn primary big" id="needDxGo">Hacer mi diagnóstico</button>' +
+      '<details class="access"><summary>Tengo mi código MN1 de otro móvil</summary><div style="display:grid;gap:8px;margin-top:8px"><textarea id="mn1In" placeholder="Pega aquí el mensaje con tu código MN1"></textarea>' +
+      '<div class="data-row"><button class="btn small" id="mn1Btn">Usar este código</button><span class="err" id="mn1Err"></span></div></div></details></div>';
   }
   // Limpia unos datos de cliente que llegan de fuera (código MN1 o ficha pegada): solo valores conocidos, números y textos cortos.
   // Así un mensaje manipulado no puede inyectar código en la app del coach ni en los enlaces firmados.
@@ -2389,30 +2939,41 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (/^\d{4}-\d{2}-\d{2}$/.test(last) && last > t) return last;
     lsSet(SEENSTORE, t); return t;
   }
+  // Vale un enlace firmado por el coach (v1, con datos y menú) o un acceso automático firmado por el servidor (v2, solo plan y fechas).
   function verifyToken(token) {
-    var pub = CONFIG.coachPublicKey || (coachKey && coachKey.pub);
-    var parts = String(token).split('.');
-    if (!pub || parts.length !== 2 || !subtle) return Promise.resolve(null);
-    return subtle.importKey('jwk', pubJwk(pub), ALG, false, ['verify']).then(function (key) {
-      return subtle.verify(SIG, key, unb64u(parts[1]), new TextEncoder().encode(parts[0]));
-    }).then(function (ok) {
-      if (!ok) return null;
-      return JSON.parse(new TextDecoder().decode(unb64u(parts[0])));
-    }).catch(function () { return null; });
+    var parts = String(token).split('.'), pubs = [CONFIG.coachPublicKey || (coachKey && coachKey.pub), CONFIG.accessPublicKey].filter(Boolean);
+    if (!pubs.length || parts.length !== 2 || !subtle) return Promise.resolve(null);
+    var tryKey = function (i) {
+      if (i >= pubs.length) return null;
+      return subtle.importKey('jwk', pubJwk(pubs[i]), ALG, false, ['verify']).then(function (key) {
+        return subtle.verify(SIG, key, unb64u(parts[1]), new TextEncoder().encode(parts[0]));
+      }).then(function (ok) {
+        if (!ok) return tryKey(i + 1);
+        var p = JSON.parse(new TextDecoder().decode(unb64u(parts[0])));
+        // Un acceso v2 solo vale con la clave del servidor; un enlace v1, con la del coach.
+        return (p.v === 2) === (pubs[i] === CONFIG.accessPublicKey) ? p : tryKey(i + 1);
+      });
+    };
+    return Promise.resolve().then(function () { return tryKey(0); }).catch(function () { return null; });
   }
   function enterClient(token, preview) {
     return verifyToken(token).then(function (p) {
       state.mode = 'client'; state.preview = !!preview; state.tab = 'menu'; state.day = 0; state.open = -1;
       if (!p) { state.mode = 'invalid'; render(); return; }
-      state.client = {id: p.id, exp: p.exp, n: p.n, st: p.st || todayISO()};
+      state.client = {id: p.id, exp: p.exp, n: p.n, st: p.st || todayISO(), auto: p.v === 2};
       prog = null; state.ctab = 'hoy'; state.msub = 'semana'; state.lesson = 0; state.quiz = {}; if (!preview) state.sim = null;
       if ((CONFIG.revoked || []).indexOf(p.id) >= 0) { state.mode = 'revoked'; if (!preview && lsGet(CLIENTSTORE) === token) lsSet(CLIENTSTORE, ''); render(); return; }
       if ((preview ? todayISO() : seenToday()) > p.exp) { state.mode = 'expired'; render(); return; }
-      var d = p.d; d.salud = []; d.consent = true;
-      state.d = d;
+      // Acceso automático (v2): el servidor no conoce los datos de salud. El plan sale del diagnóstico guardado en este móvil.
+      var d = p.d || localDx();
+      if (!d) { state.mode = 'needdx'; state.pendingToken = token; if (!preview) lsSet(CLIENTSTORE, token); render(); return; }
+      d.salud = []; d.consent = true;
+      state.d = d; if (!state.client.n) state.client.n = d.nombre;
       var own = null; if (!preview) { try { own = JSON.parse(lsGet(CLIENTSTORE + '-' + p.id) || 'null'); } catch (e) {} lsSet(CLIENTSTORE, token); }
+      if (!own && !p.w) { own = MN.pickWeek(d); if (!preview) lsSet(CLIENTSTORE + '-' + p.id, JSON.stringify(own)); }
       state.week = own || p.w; state.day = (new Date().getDay() + 6) % 7;
       render();
+      if (p.v === 2 && !preview) revalidate();
     });
   }
   function baseUrl() { return CONFIG.appUrl || location.href.split('#')[0].split('?')[0]; }
@@ -2929,6 +3490,12 @@ if (typeof module !== 'undefined') module.exports = MN;
     generate(d, false); state.tab = 'objetivo'; render();
     $('result').scrollIntoView({behavior: 'smooth', block: 'start'});
   });
+  $('result').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'actPass' || (e.target.id === 'actEmail' && state.act && /^(login|pass)$/.test(state.act.stage))) { e.preventDefault(); var st0 = state.act.stage; if (st0 === 'login') actLogin(); else if (st0 === 'pass') actCreate(); else if (st0 === 'newpass') actNewPass(); return; }
+    if (e.target.id === 'actEmail') { e.preventDefault(); actSend(); }
+    if (e.target.id === 'actCode') { e.preventDefault(); actVerify(); }
+  });
   $('result').addEventListener('input', function (e) { if (e.target.id === 'keyIn' && $('keyErr')) $('keyErr').textContent = ''; if (e.target.id === 'accessIn' && $('accessErr')) $('accessErr').textContent = ''; });
   $('result').addEventListener('click', function (e) {
     var a = e.target.closest('a[data-cisent]');
@@ -2943,7 +3510,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (b.dataset.seg) { state.segId = b.dataset.seg; render(); return; }
     if (b.id === 'segBack') { state.segId = null; render(); return; }
     if (b.id === 'demoPayOk') { location.hash = '#gracias'; return; }
-    if (b.dataset.tab) { if (state.mode === 'client' && b.dataset.tab === 'libre') { state.ctab = 'menu'; state.msub = 'libre'; } else state.tab = b.dataset.tab; state.open = -1; render(); return; }
+    if (b.dataset.tab) { if (state.mode === 'client' && b.dataset.tab === 'libre') { state.ctab = 'menu'; state.msub = 'libre'; } else state.tab = b.dataset.tab; state.open = -1; render(); if (b.classList.contains('bnav-b')) window.scrollTo(0, 0); return; }
     if (b.dataset.ctab) { state.ctab = b.dataset.ctab; state.lesson = 0; state.open = -1; render(); window.scrollTo(0, 0); return; }
     if (b.dataset.msub) { state.msub = b.dataset.msub; render(); return; }
     if (b.dataset.goto) { state.ctab = 'menu'; state.msub = b.dataset.goto; render(); window.scrollTo(0, 0); return; }
@@ -2955,15 +3522,42 @@ if (typeof module !== 'undefined') module.exports = MN;
       prog.lessons[state.lesson] = {read: 1, score: sc}; saveProg(); state.lesson = 0; render(); return;
     }
     if (b.dataset.water) { var td = todayISO(); prog.water[td] = Math.max(0, (prog.water[td] || 0) + +b.dataset.water); saveProg(); render(); return; }
-    if (b.dataset.plan) { state.dx.plan = b.dataset.plan; render(); var cta = $('dxOffer'); if (cta) cta.scrollIntoView({block: 'start'}); return; }
-    if (b.dataset.commit) { var first = !state.dx.d.compromiso; state.dx.d.compromiso = +b.dataset.commit; render(); var cm = $('dxCommit'); if (cm) cm.scrollIntoView({block: 'start', behavior: first ? 'smooth' : 'auto'}); return; }
+    if (b.dataset.plan) { var y0 = window.scrollY; state.dx.plan = b.dataset.plan; render(); window.scrollTo(0, y0); return; }
+    if (b.dataset.commit) { var first = !state.dx.d.compromiso, y1 = window.scrollY; state.dx.d.compromiso = +b.dataset.commit; render(); window.scrollTo(0, y1); var cm = $('dxOffer'); if (first && cm) cm.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
+    if (b.id === 'toCommit') { var cb = $('dxCommit'); if (cb) cb.scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
+    if (b.dataset.vsl) { playVsl(b); return; }
+    if (b.id === 'actSend') { actSend(); return; }
+    if (b.id === 'actLogin') { actLogin(); return; }
+    if (b.id === 'actCreate') { actCreate(); return; }
+    if (b.id === 'actNewPass') { actNewPass(); return; }
+    if (b.id === 'actSkip') { var pa = state.act.pending; if (demoAct()) demoEnter(); else useAccess(pa); return; }
+    if (b.id === 'actForgot') { state.act.stage = 'email'; state.act.reset = true; state.act.err = ''; render(); return; }
+    if (b.id === 'actToLogin') { state.act.stage = 'login'; state.act.reset = false; state.act.err = ''; render(); return; }
+    if (b.dataset.eye) { var pi = $(b.dataset.eye); if (pi) { var sh = pi.type === 'password'; pi.type = sh ? 'text' : 'password'; b.textContent = sh ? 'Ocultar' : 'Ver'; b.setAttribute('aria-label', sh ? 'Ocultar contraseña' : 'Mostrar contraseña'); } return; }
+    if (b.id === 'actVerify') { actVerify(); return; }
+    if (b.id === 'actRestart') { state.act.stage = 'email'; state.act.err = ''; render(); return; }
+    if (b.id === 'needDxGo') { state.mode = 'dx'; state.dx = {step: 1, d: JSON.parse(JSON.stringify(DX_DEF)), err: '', plan: CONFIG.planInicial, anim: 'fwd'}; render(); window.scrollTo(0, 0); return; }
+    if (b.id === 'mn1Btn') {
+      var md = mn1Decode($('mn1In').value);
+      if (!md) { $('mn1Err').textContent = 'No encuentro un código MN1 válido en el texto.'; return; }
+      lsSet(DXSTORE, JSON.stringify({code: dxCode(md), nombre: md.nombre, plan: '', src: 'directo', at: todayISO()}));
+      var tk0 = state.pendingToken; state.pendingToken = null; enterClient(tk0, false).then(function () { window.scrollTo(0, 0); }); return;
+    }
     if (b.dataset.dxgoal) { dxRead(); state.dx.d.objetivo = b.dataset.dxgoal; state.dx.err = ''; render(); return; }
     if (b.dataset.dx) {
       var dx = state.dx;
       if (b.dataset.dx === 'restart') { state.dx = null; render(); window.scrollTo(0, 0); return; }
       dxRead();
-      if (b.dataset.dx === 'back') { dx.step = Math.max(0, dx.step - 1); dx.err = ''; }
-      else { dx.err = dxCheck(dx.step); if (!dx.err) dx.step++; }
+      if (b.dataset.dx === 'back') { dx.step = Math.max(state.pendingToken ? 1 : 0, dx.step - 1); dx.err = ''; dx.anim = 'back'; }
+      else {
+        dx.err = dx.step <= DX_STEPS ? dxCheck(dx.step) : '';
+        if (!dx.err) { dx.step = Math.min(DX_BOFU, dx.step + 1); dx.anim = 'fwd'; }
+        // Acceso automático sin diagnóstico en este móvil: al terminar las preguntas se abre el plan directamente.
+        if (!dx.err && dx.step === DX_RES && state.pendingToken && !MN.healthBlock(dx.d)) {
+          lsSet(DXSTORE, JSON.stringify({code: dxCode(dx.d), nombre: dx.d.nombre, plan: '', src: 'directo', at: todayISO()}));
+          var tk1 = state.pendingToken; state.pendingToken = null; enterClient(tk1, false).then(function () { window.scrollTo(0, 0); }); return;
+        }
+      }
       render(); window.scrollTo(0, 0); return;
     }
     if (b.id === 'toggleTrain') { var t3 = todayISO(); prog.train = prog.train || {}; if (prog.train[t3]) delete prog.train[t3]; else prog.train[t3] = 1; saveProg(); render(); return; }
@@ -3043,8 +3637,16 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (CONFIG.demo && !location.hash) { state.mode = 'dx'; state.dx = null; render(); return; }
     if (CONFIG.demo && /^#coach/.test(location.hash)) { startCoach(); return; }
     if (CONFIG.demo && /^#pago-demo-/.test(location.hash)) { state.mode = 'demopay'; render(); return; }
+    if (sbOn()) {
+      var hs = sbHashSession();
+      if (hs) {
+        state.mode = 'activar'; state.act = {stage: 'email', email: '', from: 'entrar', err: hs.access_token ? '' : 'El enlace del email ha caducado o ya se usó. Pide un código nuevo.'};
+        if (hs.access_token) { sbSaveSession(hs); activate(hs.access_token, 0); } else render();
+        return;
+      }
+    }
     if (/^#diagnostico/.test(location.hash)) { state.mode = 'dx'; state.dx = null; render(); return; }
-    if (/^#gracias/.test(location.hash)) { state.mode = 'thanks'; render(); return; }
+    if (/^#(gracias|entrar)/.test(location.hash)) { openActivation(); return; }
     var tok = tokenFromUrl();
     // El enlace personal se guarda en la app y se quita de la barra de direcciones (capturas, historial compartido).
     if (tok) { try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]c=[^&]*/, '')); } catch (e) {} enterClient(tok, false); return; }
@@ -3061,8 +3663,24 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (document.querySelector('.demo-bar')) return;
     var bar = document.createElement('div'); bar.className = 'demo-bar';
     var t = document.createElement('b'); t.textContent = 'Demo · pagos de 0 €'; bar.appendChild(t);
-    [['#diagnostico-ig', 'Diagnóstico'], ['#coach', 'Panel del coach']].forEach(function (x) { var a = document.createElement('a'); a.href = x[0]; a.textContent = x[1]; bar.appendChild(a); });
+    [['#diagnostico-ig', 'Diagnóstico'], ['#entrar', 'Entrar'], ['#coach', 'Panel del coach']].forEach(function (x) { var a = document.createElement('a'); a.href = x[0]; a.textContent = x[1]; bar.appendChild(a); });
     document.body.insertBefore(bar, document.body.firstChild);
+  }
+  // #gracias (vuelta de Stripe) y #entrar: acceso automático si está configurado; si no, la página de gracias de siempre.
+  function openActivation() {
+    var paid = /^#gracias/.test(location.hash), stored = lsGet(CLIENTSTORE), cs = sbOn() ? stripeSession() : '';
+    // Quien ya tiene su acceso en este móvil entra directo (si acaba de renovar, el acceso nuevo llega al comprobarlo en segundo plano).
+    if (stored && !coachKey && !cs && !demoAct()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} enterClient(stored, false); return; }
+    if (demoAct()) {
+      state.mode = 'activar'; state.act = {stage: paid ? 'pass' : 'login', email: paid ? 'tu@email.com' : '', err: '', from: paid ? 'gracias' : 'entrar'};
+      if (paid) { state.act.claim = true; render(); wait(2200).then(function () { state.act.claim = false; render(); }); return; }
+      render(); return;
+    }
+    if (!sbOn()) { state.mode = paid ? 'thanks' : 'locked'; render(); return; }
+    if (cs) cleanUrl();
+    state.mode = 'activar'; state.act = {stage: paid ? 'email' : 'login', email: '', err: '', from: paid ? 'gracias' : 'entrar'};
+    if (cs) { claim(cs, 1); return; }
+    render();
   }
   function startCoach() {
     state.mode = 'coach';
@@ -3072,7 +3690,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   }
   window.addEventListener('hashchange', function () {
     if (/^#diagnostico/.test(location.hash)) { state.mode = 'dx'; state.dx = null; render(); window.scrollTo(0, 0); }
-    else if (/^#gracias/.test(location.hash)) { state.mode = 'thanks'; render(); window.scrollTo(0, 0); }
+    else if (/^#(gracias|entrar)/.test(location.hash)) { openActivation(); window.scrollTo(0, 0); }
     else if (CONFIG.demo && /^#pago-demo-/.test(location.hash)) { state.mode = 'demopay'; render(); window.scrollTo(0, 0); }
     else if (CONFIG.demo && /^#coach/.test(location.hash)) { prog = null; state.preview = false; state.client = null; startCoach(); window.scrollTo(0, 0); }
     else if (tokenFromUrl()) { var tk = tokenFromUrl(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} enterClient(tk, false).then(function () { window.scrollTo(0, 0); }); }
