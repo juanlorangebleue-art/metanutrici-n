@@ -98,7 +98,7 @@ Las pongo en `CONFIG` (`supabase.url`, `supabase.key` y `accessPublicKey`) y des
 
 ### 8. Que Supabase no se duerma (1 min)
 
-Supabase pausa los proyectos gratuitos que pasan 7 días sin actividad, y entonces dejaría de recibir los pagos. Este repositorio trae una tarea diaria gratuita que lo evita: en GitHub, **Settings › Secrets and variables › Actions › Variables**, crea `SUPABASE_URL` con tu Project URL. Si alguna vez recibes el aviso de pausa, entra en el panel de Supabase y se reactiva.
+Supabase pausa los proyectos gratuitos que pasan 7 días sin actividad, y entonces dejaría de recibir los pagos. Este repositorio trae una tarea diaria gratuita que lo evita (`.github/workflows/mantener-supabase.yml`, ya apunta a tu proyecto; empieza a funcionar cuando la PR está publicada). Solo si cambias de proyecto, crea en GitHub **Settings › Secrets and variables › Actions › Variables** la variable `SUPABASE_URL` con la nueva Project URL. Si alguna vez recibes el aviso de pausa, entra en el panel de Supabase y se reactiva.
 
 ### 9. Prueba real
 
