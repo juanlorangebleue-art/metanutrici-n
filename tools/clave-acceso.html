@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Clave del acceso automático</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; background: #0A0F0D; color: #ECF5F1; font: 16px/1.55 Inter, system-ui, sans-serif; padding: 24px 16px 48px; }
+main { max-width: 640px; margin: 0 auto; display: grid; gap: 16px; }
+h1 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0; font-size: 32px; }
+p { margin: 0; color: #B9C9C2; }
+section { background: #121A17; border: 1px solid rgba(236,245,241,.08); border-radius: 18px; padding: 18px; display: grid; gap: 10px; box-shadow: 0 18px 36px -12px rgba(0,0,0,.6); }
+textarea { width: 100%; min-height: 96px; background: #0C1310; color: #ECF5F1; border: 1px solid rgba(236,245,241,.12); border-radius: 12px; padding: 12px; font: 13px/1.4 ui-monospace, Menlo, monospace; box-sizing: border-box; }
+button { font: 600 16px Inter, system-ui, sans-serif; border: 0; border-radius: 14px; min-height: 50px; padding: 0 18px; background: linear-gradient(180deg, #19C793, #00A878); color: #03120C; cursor: pointer; }
+.small { min-height: 38px; font-size: 14px; background: #1A2520; color: #ECF5F1; border: 1px solid rgba(236,245,241,.12); }
+b { color: #2EE6A6; }
+.warn { color: #F5B841; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clave del acceso automático</h1>
+  <p>Esta página crea una pareja de claves en tu navegador. No envía nada a ningún sitio. Hazlo <b>una sola vez</b>: si la repites, los accesos ya entregados dejan de valer.</p>
+  <button id="gen">Crear la pareja de claves</button>
+  <section id="out" hidden>
+    <p><b>1. Clave privada</b>: pégala en Supabase › Edge Functions › Secrets con el nombre <b>ACCESS_PRIVATE_JWK</b>. <span class="warn">No la guardes en el repositorio ni la envíes por chat.</span></p>
+    <textarea id="priv" readonly></textarea>
+    <button class="small" data-copy="priv">Copiar clave privada</button>
+    <p><b>2. Clave pública</b>: va en <b>accessPublicKey</b> dentro de CONFIG (index.html). Esta sí es pública: puedes enviarla a quien edite la app.</p>
+    <textarea id="pub" readonly></textarea>
+    <button class="small" data-copy="pub">Copiar clave pública</button>
+    <p>Al terminar, cierra esta pestaña.</p>
+  </section>
+</main>
+<script src="clave-acceso.js"></script>
+</body>
+</html>

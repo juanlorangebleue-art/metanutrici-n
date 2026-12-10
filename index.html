@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nAymWRTiqFbiep5BXvIf/W1hOZfQrdDjNBLdtAyw0e8=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-MQvGCVHHQglQTz6+8RaBfNd0WEagTzP95Wsw/7vX3so=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -41,7 +43,7 @@
   --paper-muted: #5B6B65;
   --brand-print: #007A56;
   --goal: var(--brand);
-  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r: 12px;
 }
@@ -92,7 +94,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
 legend { font: 600 12px var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin-bottom: 4px; }
 .row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
 label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
-input[type=number], input[type=text], select, textarea {
+input[type=number], input[type=text], input[type=password], select, textarea {
   width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
   padding: 9px 10px; color: var(--ink); font-size: 16px;
 }
@@ -329,7 +331,7 @@ body.client .disclaimer { max-width: 720px; }
 .delta { font: 600 22px var(--font-display); color: var(--muted); }
 .delta.ok { color: var(--mint); }
 .delta.off { color: var(--vol); }
-.goal-why { margin: 0; font-style: italic; color: var(--muted); }
+.goal-why { margin: 0; color: var(--muted); }
 .en-rows { display: grid; gap: 10px; }
 .en-top { display: flex; justify-content: space-between; gap: 8px; }
 .en-val { font: 600 16px var(--font-display); font-variant-numeric: tabular-nums; }
@@ -416,7 +418,7 @@ details.tm .items { margin: 6px 0 0; }
 .offer-price b { font: 700 34px/1 var(--font-display); color: var(--mint); }
 .plans { display: grid; gap: 10px; }
 .plan { position: relative; text-align: left; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); color: var(--ink); font: inherit; cursor: pointer; display: grid; gap: 6px; }
-.plan[aria-pressed="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); background: color-mix(in srgb, var(--brand) 8%, var(--surface)); }
+.plan[aria-checked="true"].old { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); background: color-mix(in srgb, var(--brand) 8%, var(--surface)); }
 .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .plan-head b { font: 600 17px var(--font-display); }
 .plan-price { font: 700 24px/1 var(--font-display); color: var(--mint); white-space: nowrap; }
@@ -439,6 +441,380 @@ body.client .disclaimer .short { display: block; }
 body.client .topbar .tag, body.client #goalPill { display: none; }
 body.client .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 body.client .day { padding-left: 0; padding-right: 0; min-width: 0; text-align: center; }
+
+/* ===== Diseño v3 (2026-12): capas flotantes =====
+   Una sola familia: Inter variable. Los titulares grandes usan su corte Display (tamaño óptico) con peso 700-800 y tracking cerrado;
+   el texto, Inter 400. Misma paleta aprobada. Profundidad en tres niveles de sombra (--e1 a --e3): lo que flota está más cerca y más claro.
+   Movimiento con propósito: entrada de cada paso según la dirección, cifras que cuentan hasta su valor y respuesta al pulsar. Todo se apaga con «reducir movimiento». */
+:root {
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --soft: #B9C9C2;
+  --raise: #1A2520;
+  --hair: rgba(236, 245, 241, 0.07);
+  --hair-2: rgba(236, 245, 241, 0.12);
+  --r: 18px; --r-lg: 24px; --r-sm: 12px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --spring: cubic-bezier(.34, 1.4, .64, 1);
+  --e1: inset 0 1px 0 rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.35), 0 6px 16px -6px rgba(0,0,0,.45);
+  --e2: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 6px rgba(0,0,0,.3), 0 18px 36px -12px rgba(0,0,0,.6);
+  --e3: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.35), 0 36px 72px -18px rgba(0,0,0,.75);
+  --glow: 0 10px 30px -8px rgba(0, 168, 120, .55);
+}
+::selection { background: color-mix(in srgb, var(--brand) 45%, transparent); color: var(--ink); }
+html { scrollbar-color: #2A3833 var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  font-size: 16px; line-height: 1.55; caret-color: var(--mint); -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "cv11", "ss03"; /* a de un piso y cifras más abiertas: más legibles en móvil */
+  background: radial-gradient(120% 60% at 50% -10%, rgba(0,168,120,.10), transparent 60%) no-repeat, var(--bg);
+  min-height: 100dvh;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.028em; line-height: 1.08; }
+a { text-underline-offset: 3px; }
+.num, .kcal, .plan-price, .res-kcal .num, .stats b, .adh-big, .streak b { font-variant-numeric: tabular-nums; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+
+/* Barra superior: flota sobre el contenido con desenfoque, así el contenido pasa por debajo sin cortarse */
+.topbar { background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--hair); padding-block: 12px; }
+.logo { font: 750 20px/1 var(--font-display); letter-spacing: -0.03em; }
+.logo b { font-weight: 750; color: var(--mint); }
+.tag { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.pill { text-transform: none; letter-spacing: 0; font: 600 13px var(--font-body); }
+.card-k, legend, .meal-slot, .shop h3, .data-tools h3 { font: 600 13px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+legend { font-size: 15px; color: var(--ink); }
+.data-tools h3.seg-title { font: 700 26px/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
+
+/* Superficies: tarjetas que flotan */
+.panel { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: var(--e1); }
+.kcal { font: 750 60px/0.95 var(--font-display); color: var(--ink); text-shadow: none; letter-spacing: -0.04em; }
+.kcal small { font-size: 14px; letter-spacing: 0; font-weight: 400; }
+.macro .val { font: 650 18px var(--font-body); }
+.bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.06); }
+.bar i, .dx-prog i { background: linear-gradient(90deg, var(--brand), var(--mint)); border-radius: inherit; }
+
+/* Botones: el principal flota con brillo esmeralda; al pulsar se hunde un poco */
+.btn { border-radius: 14px; min-height: 46px; font-weight: 600; border-color: var(--hair-2); background: var(--raise); box-shadow: var(--e1);
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), box-shadow .25s var(--ease), transform .25s var(--spring); }
+.btn:hover { border-color: color-mix(in srgb, var(--brand) 60%, transparent); }
+.btn:active { transform: scale(.97); transition-duration: .08s; }
+.btn.primary { color: #03120C; background: linear-gradient(180deg, #19C793, var(--brand)); border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), var(--glow); }
+.btn.primary:hover { background: linear-gradient(180deg, #3BE0AD, #0BBF8A); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; box-shadow: none; }
+.btn.small { min-height: 38px; border-radius: 11px; }
+.btn.big { min-height: 56px; font-size: 17px; width: 100%; border-radius: 16px; letter-spacing: -0.01em; }
+.btn.ghost { background: transparent; box-shadow: none; border-color: var(--hair-2); }
+.btn .ic { width: 18px; height: 18px; }
+.btn.is-busy { pointer-events: none; }
+.btn.is-busy::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.linkish { color: var(--mint); }
+input[type=number], input[type=text], input[type=email], input[type=password], select, textarea { border-radius: 12px; padding: 12px 14px; background: #0C1310; border: 1px solid var(--hair-2); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); transition: border-color .2s var(--ease), box-shadow .2s var(--ease); width: 100%; color: var(--ink); font-size: 16px; }
+input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); outline: none; }
+label.f { font-size: 14px; color: var(--soft); gap: 6px; }
+.err:empty { display: none; }
+.err { font-size: 14px; }
+
+/* ---------- Embudo: tres fases ---------- */
+.dx { padding: 8px 0 calc(120px + env(safe-area-inset-bottom, 0px)); gap: 18px; max-width: 600px; }
+.dx h2 { font: 750 34px/1.04 var(--font-display); letter-spacing: -0.035em; }
+.lead { margin: 0; font-size: 17px; line-height: 1.5; color: var(--soft); max-width: 60ch; }
+
+/* Raíl de fases: Diagnóstico · Tu método · Tu plan */
+.phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.phase { display: grid; gap: 7px; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.phase i { display: block; height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; position: relative; }
+.phase i::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--brand), var(--mint)); border-radius: inherit; transition: transform .6s var(--ease); }
+.phase.on { color: var(--ink); }
+.phase.done { color: var(--soft); }
+
+/* Portada */
+.dx-hero { display: grid; gap: 20px; padding-top: 8px; }
+.dx-title { font: 800 clamp(40px, 11vw, 66px)/0.98 var(--font-display); letter-spacing: -0.04em; margin: 0; text-wrap: balance; }
+.dx-title em { font-style: normal; color: var(--mint); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--soft); font-size: 14px; margin: 0; padding: 0; list-style: none; }
+.hero-meta li { display: inline-flex; gap: 6px; align-items: center; }
+.hero-meta .ic { color: var(--mint); width: 16px; height: 16px; }
+/* Pila de tarjetas de ejemplo: lo que verá en su app, en capas */
+.stack { position: relative; height: 372px; margin: 6px 0 4px; perspective: 900px; }
+.fcard { position: absolute; background: var(--raise); border: 1px solid var(--hair-2); border-radius: 20px; padding: 16px 18px; box-shadow: var(--e3); display: grid; gap: 8px; }
+.fcard .meta { margin: 0; font-size: 12.5px; }
+.fcard b { font-weight: 650; }
+.fc-kcal { left: 0; top: 116px; width: min(64%, 270px); transform: rotate(-3deg); z-index: 2; }
+.fc-kcal .big { font: 800 46px/0.9 var(--font-display); letter-spacing: -0.045em; }
+.fc-kcal .big small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--soft); margin-left: 4px; }
+.fc-meal { right: 0; top: 0; width: min(58%, 250px); transform: rotate(4deg); z-index: 1; background: #16211C; }
+.fc-meal .chip-t { justify-self: start; font-size: 12px; font-weight: 600; color: var(--mint); background: color-mix(in srgb, var(--brand) 16%, transparent); border-radius: 999px; padding: 3px 9px; }
+.fc-check { right: 6%; bottom: 0; width: min(62%, 260px); transform: rotate(-1.5deg); z-index: 3; display: flex; gap: 12px; align-items: center; }
+.fc-check .tick { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #03120C; box-shadow: var(--glow); }
+.fc-check .tick .ic { width: 20px; height: 20px; stroke-width: 2.4; }
+.stack-note { position: absolute; left: 0; bottom: 6px; font-size: 12px; color: var(--muted); }
+.mbars { display: grid; gap: 6px; }
+.mbars div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: center; font-size: 12px; color: var(--soft); }
+.mbars span { height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
+.mbars span i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand), var(--mint)); border-radius: inherit; }
+
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ticks li { display: flex; gap: 12px; align-items: flex-start; }
+.ticks .ic { color: var(--mint); margin-top: 3px; }
+.coach-card { display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); padding: 16px; box-shadow: var(--e1); }
+.coach-card .card-k { margin-bottom: 2px; }
+.coach-card b { font: 700 19px/1.15 var(--font-display); letter-spacing: -0.02em; }
+.coach-pic { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: linear-gradient(160deg, #1E3A30, #0F1C17); color: var(--mint); border: 1px solid var(--hair-2); font: 750 20px var(--font-display); box-shadow: var(--e1); }
+details.access, details.coachkey { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); padding: 14px 16px; }
+details summary { cursor: pointer; color: var(--soft); font-size: 14px; font-weight: 500; }
+
+/* Preguntas */
+.f-group { display: grid; gap: 10px; }
+.f-lab { font-size: 15px; font-weight: 600; color: var(--ink); }
+.chips { gap: 8px; }
+.chip span { font-size: 15px; padding: 10px 15px; color: var(--soft); background: var(--surface); border: 1px solid var(--hair-2); border-radius: 999px; box-shadow: var(--e1);
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .25s var(--spring); }
+.chip:active span { transform: scale(.96); }
+.chip input:checked + span { background: color-mix(in srgb, var(--brand) 20%, var(--surface)); border-color: var(--mint); color: var(--ink); }
+.dx-goals { gap: 12px; }
+.dx-goal { padding: 18px 20px; gap: 4px; border-radius: var(--r); border: 1px solid var(--hair-2); background: var(--surface); box-shadow: var(--e1);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), box-shadow .3s var(--ease), transform .3s var(--spring); }
+.dx-goal b { font: 700 21px/1.15 var(--font-display); letter-spacing: -0.02em; }
+.dx-goal:active { transform: scale(.98); }
+.dx-goal[aria-pressed="true"] { background: color-mix(in srgb, var(--brand) 12%, var(--raise)); border-color: var(--mint); box-shadow: var(--e2), 0 0 0 1px var(--mint); transform: translateY(-2px); }
+.consent { font-size: 14px; color: var(--soft); background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-sm); padding: 14px; }
+.consent input { width: 20px; height: 20px; flex: none; }
+
+/* Dock: la acción principal flota abajo, al alcance del pulgar */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--bg) 35%, color-mix(in srgb, var(--bg) 0%, transparent)); }
+.dock-in { max-width: 600px; margin: 0 auto; display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 22px;
+  background: color-mix(in srgb, var(--raise) 82%, transparent); backdrop-filter: saturate(1.5) blur(18px); -webkit-backdrop-filter: saturate(1.5) blur(18px);
+  border: 1px solid var(--hair-2); box-shadow: var(--e3); }
+.dock .btn { min-height: 50px; white-space: nowrap; }
+.dock .btn.primary { flex: 1; }
+.dock .btn.ghost, .dx .dock .btn.ghost:not(.small) { flex: none; width: auto; padding-inline: 16px; background: transparent; border-color: transparent; color: var(--soft); }
+.dock-err { max-width: 600px; margin: 0 auto 8px; background: var(--raise); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); border-radius: 14px; padding: 10px 14px; box-shadow: var(--e2); }
+.dock-sum { display: grid; line-height: 1.15; padding-left: 8px; min-width: 0; }
+.dock-sum b { font: 750 20px/1 var(--font-display); letter-spacing: -0.03em; }
+.dock-sum span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Secciones del resultado: tarjetas que flotan sobre el fondo */
+.dx-sec { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-lg); padding: 22px 20px; box-shadow: var(--e1); }
+.dx-sec h3 { font: 700 24px/1.12 var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+.res-head { display: grid; gap: 16px; padding: 24px 20px; border-radius: var(--r-lg); background: linear-gradient(165deg, #183A2E 0%, #12201B 55%, var(--surface) 100%); border: 1px solid var(--hair-2); box-shadow: var(--e3); position: relative; overflow: hidden; }
+.res-head::before { content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(46,230,166,.22), transparent 65%); pointer-events: none; }
+.res-head h2 { font-size: 26px; letter-spacing: -0.025em; position: relative; }
+.res-kcal { display: grid; gap: 4px; position: relative; }
+.res-kcal .num { font: 800 clamp(72px, 22vw, 104px)/0.86 var(--font-display); letter-spacing: -0.05em; }
+.res-kcal .unit { color: var(--soft); font-size: 15px; }
+.res-head .kpis { gap: 14px; position: relative; }
+.goal-range { font: 750 30px/1.08 var(--font-display); letter-spacing: -0.03em; }
+.en-val { font: 650 15px var(--font-body); }
+.en-bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.06); }
+.en-bar i { border-radius: inherit; transform-origin: left; }
+.obst { margin: 0; display: grid; gap: 10px; }
+.obst > div { display: grid; gap: 4px; background: var(--raise); border: 1px solid var(--hair); border-radius: var(--r-sm); padding: 14px 16px; }
+.obst dt { font: 650 17px/1.25 var(--font-body); color: var(--ink); }
+.obst dd { margin: 0; color: var(--soft); font-size: 15px; }
+.feel { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.feel li { font: 650 16px/1.2 var(--font-body); padding: 10px 14px; border-radius: 999px; background: color-mix(in srgb, var(--brand) 14%, var(--raise)); border: 1px solid color-mix(in srgb, var(--mint) 35%, transparent); }
+blockquote.why { margin: 4px 0 0; border: 0; padding: 0; font: 700 22px/1.25 var(--font-display); letter-spacing: -0.02em; color: var(--ink); display: grid; gap: 6px; }
+blockquote.why .meta { font: 400 13px var(--font-body); letter-spacing: 0; }
+.letter { background: linear-gradient(170deg, var(--raise), var(--surface)); box-shadow: var(--e2); }
+.letter p, .letter ol { margin: 0; }
+.letter ol { padding-left: 20px; display: grid; gap: 8px; }
+.letter .sign { font: 700 18px/1 var(--font-display); color: var(--mint); letter-spacing: -0.02em; }
+dl.gains { margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+.gain { background: var(--raise); border: 1px solid var(--hair); border-radius: var(--r-sm); padding: 14px 16px; display: grid; grid-template-columns: 1fr; gap: 2px; }
+.gain dt { color: var(--muted); font-size: 13px; padding: 0; }
+.gain dd { margin: 0; display: grid; gap: 4px; }
+.gain b { font: 750 22px/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
+.vs-h { font-size: 14px; font-weight: 650; }
+.vs > div { border-radius: var(--r-sm); padding: 14px; border: 1px solid var(--hair); }
+.vs-yes { background: color-mix(in srgb, var(--brand) 10%, var(--raise)); border-color: color-mix(in srgb, var(--mint) 45%, transparent) !important; box-shadow: var(--e2); }
+
+/* VSL: hueco del vídeo, se carga solo al pulsar */
+.vsl { display: grid; gap: 10px; }
+.vsl-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--hair-2); padding: 0; cursor: pointer; color: var(--ink);
+  background: radial-gradient(80% 90% at 30% 20%, #1F4B3B, #0E1A15 70%); box-shadow: var(--e3); transition: transform .35s var(--spring), box-shadow .3s var(--ease); }
+.vsl-frame:active { transform: scale(.985); }
+.vsl-frame img, .vsl-frame video, .vsl-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.vsl-play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #03120C; box-shadow: 0 12px 32px rgba(0,0,0,.5); transition: transform .3s var(--spring); }
+.vsl-frame:hover .vsl-play { transform: scale(1.06); }
+.vsl-play svg { width: 28px; height: 28px; margin-left: 4px; fill: currentColor; }
+.vsl-cap { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; text-align: left; }
+.vsl-cap b { font: 700 17px/1.2 var(--font-display); letter-spacing: -0.02em; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.vsl-cap span { font-size: 12.5px; font-weight: 600; background: rgba(0,0,0,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.vsl-ph { border-style: dashed; }
+
+/* Compromiso */
+.commit-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.commit-b { display: grid; justify-items: center; gap: 0; padding: 14px 0 10px; border: 1px solid var(--hair-2); border-radius: 16px; background: var(--raise); color: var(--ink); cursor: pointer; font: inherit; box-shadow: var(--e1);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .3s var(--spring), box-shadow .3s var(--ease); }
+.commit-b:active { transform: scale(.95); }
+.commit-b b { font: 800 30px/1 var(--font-display); letter-spacing: -0.04em; }
+.commit-b span { font-size: 12px; color: var(--muted); }
+.commit-b[aria-checked="true"] { border-color: var(--mint); background: color-mix(in srgb, var(--brand) 22%, var(--raise)); box-shadow: var(--e2), 0 0 0 1px var(--mint); transform: translateY(-3px); }
+.commit-b[aria-checked="true"] b { color: var(--mint); }
+.commit-msg { margin: 0; font: 650 17px/1.35 var(--font-body); color: var(--mint); }
+
+/* Oferta */
+.offer { background: var(--surface); }
+.plans { display: grid; gap: 12px; }
+.plan { border-radius: 20px; padding: 20px; gap: 8px; border: 1px solid var(--hair-2); background: var(--raise); box-shadow: var(--e1);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), box-shadow .3s var(--ease), transform .35s var(--spring); }
+.plan:active { transform: scale(.985); }
+.plan[aria-checked="true"] { border-color: var(--mint); box-shadow: var(--e3), 0 0 0 1px var(--mint); background: linear-gradient(170deg, color-mix(in srgb, var(--brand) 16%, var(--raise)), var(--raise)); transform: translateY(-2px); }
+.plan-head b { font: 750 22px/1 var(--font-display); letter-spacing: -0.025em; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.plan-price { font: 800 32px/1 var(--font-display); letter-spacing: -0.04em; color: var(--ink); }
+.plan-tag { font: 650 12px/1 var(--font-body); color: #03120C; background: var(--mint); border: 0; padding: 5px 9px; border-radius: 999px; letter-spacing: 0; }
+.plan-sum { font-size: 15px; color: var(--ink); }
+.plan ul { color: var(--soft); }
+.plan .radio { position: absolute; right: 18px; bottom: 18px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--hair-2); transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+.plan[aria-checked="true"] .radio { border-color: var(--mint); background: radial-gradient(circle, var(--mint) 45%, transparent 50%); }
+.pay-note { display: flex; gap: 8px; align-items: flex-start; }
+.pay-note .ic { width: 15px; height: 15px; margin-top: 2px; color: var(--mint); }
+.guarantee { display: flex; gap: 14px; align-items: center; }
+.guarantee .seal { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: var(--mint); background: color-mix(in srgb, var(--brand) 14%, var(--raise)); border: 1px solid color-mix(in srgb, var(--mint) 40%, transparent); }
+.guarantee .seal .ic { width: 24px; height: 24px; }
+.guarantee p { margin: 0; }
+.faq details { border-top: 1px solid var(--hair); padding: 12px 0; }
+.faq details:first-of-type { border-top: 0; padding-top: 0; }
+.faq summary { font-size: 16px; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 32px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--muted); transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: 8px 0 0; color: var(--soft); }
+.fine { font-size: 12.5px; margin: 0; }
+
+/* Activación del área privada */
+.act { display: grid; gap: 16px; }
+.act-card { background: var(--surface); border: 1px solid var(--hair-2); border-radius: var(--r-lg); padding: 24px 20px; box-shadow: var(--e3); display: grid; gap: 14px; }
+.act-ok { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #03120C; box-shadow: var(--glow); }
+.act-ok .ic { width: 28px; height: 28px; stroke-width: 2.4; }
+.code-in { font: 700 28px/1 var(--font-display) !important; letter-spacing: .35em !important; text-align: center; padding: 16px 12px !important; font-variant-numeric: tabular-nums; }
+.act-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+.act-steps li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; color: var(--soft); counter-increment: s; }
+.act-steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--raise); border: 1px solid var(--hair-2); font-weight: 700; font-size: 13px; color: var(--ink); }
+.act-steps li.done::before { content: "✓"; background: var(--brand); color: #03120C; border-color: transparent; }
+.act-steps li.on { color: var(--ink); }
+.act-claim .act-steps { justify-self: stretch; }
+.act-bar { width: 100%; height: 4px; border-radius: 2px; background: var(--hair); overflow: hidden; }
+.act-bar i { display: block; height: 100%; width: 40%; border-radius: 2px; background: var(--mint); animation: act-slide 1.2s var(--ease) infinite; }
+@keyframes act-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .act-bar i { animation: none; width: 100%; opacity: .5; } }
+
+/* Movimiento con propósito */
+@media (prefers-reduced-motion: no-preference) {
+  .meal, .summary { animation: none; }
+  .dx.fwd > * { animation: in-fwd .55s var(--ease) both; }
+  .dx.back > * { animation: in-back .45s var(--ease) both; }
+  .dx > *:nth-child(2) { animation-delay: .04s; } .dx > *:nth-child(3) { animation-delay: .08s; } .dx > *:nth-child(4) { animation-delay: .12s; }
+  .dx > *:nth-child(5) { animation-delay: .16s; } .dx > *:nth-child(n+6) { animation-delay: .2s; }
+  .dx > .dock { animation: dock-in .6s var(--ease) .15s both; }
+  .fc-kcal { animation: float-a 7s ease-in-out infinite alternate; }
+  .fc-meal { animation: float-b 8s ease-in-out infinite alternate; }
+  .fc-check { animation: float-c 6.5s ease-in-out infinite alternate; }
+  .en-bar i, .mbars span i { animation: grow 1.1s var(--ease) .25s both; }
+  .pj-band { animation: reveal 1.4s var(--ease) .3s both; }
+  .bnav { animation: dock-in .6s var(--ease) both; }
+  .card { animation: in-fwd .5s var(--ease) both; }
+  .cards > .card:nth-child(2) { animation-delay: .05s; } .cards > .card:nth-child(3) { animation-delay: .1s; } .cards > .card:nth-child(n+4) { animation-delay: .15s; }
+}
+@keyframes in-fwd { from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes in-back { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes dock-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes float-a { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(-2deg) translateY(-8px); } }
+@keyframes float-b { from { transform: rotate(4deg) translateY(0); } to { transform: rotate(3deg) translateY(6px); } }
+@keyframes float-c { from { transform: rotate(-1.5deg) translateY(0); } to { transform: rotate(-.5deg) translateY(-6px); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- App del cliente ---------- */
+.hello { font: 800 32px/1.02 var(--font-display); letter-spacing: -0.035em; }
+.streak { gap: 2px; background: var(--raise); border: 1px solid var(--hair-2); border-radius: 18px; box-shadow: var(--e2); }
+.streak .ic { color: var(--vol); width: 20px; height: 20px; }
+.streak b { font: 800 24px/1 var(--font-display); letter-spacing: -0.04em; }
+.card { padding: 20px; border-radius: var(--r-lg); }
+.card-t { font: 700 22px/1.15 var(--font-display); letter-spacing: -0.025em; }
+.card .meta { margin: 0; }
+.wk-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.06); }
+.wk-bar i { background: linear-gradient(90deg, var(--brand), var(--mint)); border-radius: inherit; }
+.lesson-card { background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 22%, var(--raise)), var(--surface) 70%); border-color: color-mix(in srgb, var(--mint) 30%, transparent); box-shadow: var(--e2); }
+.menu-log { display: grid; gap: 8px; border-top: 1px solid var(--hair); padding-top: 12px; }
+.seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.seg3-b, .scale-b { border: 1px solid var(--hair-2); border-radius: 12px; background: #0C1310; color: var(--soft); padding: 10px 6px; cursor: pointer; font: inherit; font-size: 14px; min-height: 44px;
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .25s var(--spring); }
+.seg3-b:active, .scale-b:active { transform: scale(.96); }
+.seg3-b[aria-pressed="true"], .scale-b[aria-checked="true"] { border-color: var(--mint); color: var(--ink); background: color-mix(in srgb, var(--brand) 20%, transparent); font-weight: 600; }
+.ci-due { border-color: color-mix(in srgb, var(--mint) 45%, transparent); background: color-mix(in srgb, var(--brand) 10%, var(--surface)); box-shadow: var(--e2); }
+.ci { padding: 22px 20px; display: grid; gap: 18px; }
+.ci h2 { font-size: 30px; }
+.ci .opt-btn { justify-self: start; }
+.ci-auto { margin: 0; background: var(--raise); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: var(--soft); }
+.ci-auto b { color: var(--ink); }
+.scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; }
+.scale.wrap { display: flex; flex-wrap: wrap; }
+.scale.wrap .scale-b { padding-inline: 12px; }
+.seg { border-radius: 14px; background: var(--surface); border-color: var(--hair); box-shadow: var(--e1); }
+.seg-b { border-radius: 10px; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.seg-b[aria-pressed=true] { background: var(--raise); color: var(--ink); box-shadow: var(--e1), inset 0 0 0 1px var(--hair-2); }
+.day { border-radius: 12px; border-color: var(--hair-2); font: 600 13px var(--font-body); transition: background-color .2s var(--ease), transform .25s var(--spring); }
+.day[aria-pressed=true] { background: var(--brand); border-color: transparent; color: #03120C; box-shadow: var(--glow); }
+.lesson-row { border-radius: var(--r); }
+.lesson-row .ln { border-color: color-mix(in srgb, var(--mint) 50%, transparent); background: var(--raise); font: 700 15px var(--font-body); }
+.lesson-row .ln .ic { width: 16px; height: 16px; }
+.lesson-row > .ic { color: var(--muted); }
+.emo-s, .cheat .emo { display: none; }
+.bemo .ic { width: 26px; height: 26px; color: var(--vol); }
+.badge { border-radius: 16px; }
+.badge:not(.on) .bemo .ic { color: var(--muted); }
+.stats b { font: 800 28px/1 var(--font-display); letter-spacing: -0.04em; }
+.adh-big { font: 800 42px/1 var(--font-display); letter-spacing: -0.04em; }
+.delta { font: 750 22px var(--font-display); letter-spacing: -0.03em; }
+.lesson h2 { font-size: 28px; }
+.why p { font: 650 17px/1.35 var(--font-body); }
+.obst dt, .why p { font-style: normal; }
+.qopt { border-radius: 12px; border-color: var(--hair-2); }
+dialog.sheet { border-radius: 24px; border-color: var(--hair-2); box-shadow: var(--e3); }
+dialog.sheet::backdrop { background: rgba(3, 6, 5, .6); backdrop-filter: blur(4px); }
+/* Barra de pestañas: flota separada de los bordes, como en las apps nativas */
+.bnav { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); border-radius: 24px; padding: 6px; border: 1px solid var(--hair-2);
+  background: color-mix(in srgb, var(--raise) 80%, transparent); backdrop-filter: saturate(1.5) blur(18px); -webkit-backdrop-filter: saturate(1.5) blur(18px); box-shadow: var(--e3); }
+.bnav-b { border-radius: 18px; transition: color .2s var(--ease), background-color .2s var(--ease), transform .25s var(--spring); }
+.bnav-b:active { transform: scale(.94); }
+.bnav-b[aria-current=page] { color: var(--mint); background: color-mix(in srgb, var(--brand) 14%, transparent); }
+body.client { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 760px) { .bnav { left: 50%; right: auto; width: 560px; transform: translateX(-50%); bottom: 18px; } @keyframes dock-in { from { opacity: 0; } to { opacity: 1; } } }
+
+/* Panel de seguimiento del coach */
+.table-wrap { overflow-x: auto; margin: 0 -4px; }
+.seg-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.seg-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 13px; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.seg-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.seg-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.seg-table .note-row td { color: var(--soft); border-bottom-style: dashed; }
+.flag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; margin: 2px 4px 2px 0; }
+.flag.bad { color: var(--bad); background: rgba(255, 122, 122, 0.12); }
+.flag.warn { color: var(--vol); background: rgba(245, 184, 65, 0.12); }
+.flag.ok { color: var(--mint); background: rgba(46, 230, 166, 0.10); }
+
+.btn.ghost { font-weight: 500; font-size: 15px; }
+.dx .btn.ghost:not(.small) { width: 100%; }
+.btn.ghost.small { width: auto; }
+/* Barra de la demo */
+.demo-bar { max-width: 1200px; margin: 0 auto; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: #04130D; background: var(--vol); border-radius: 0 0 12px 12px; }
+.demo-bar a { color: #04130D; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Panel del coach: misma estructura que la app del cliente; la ficha (formulario) solo se ve en su sección. */
+body.coach.ficha .form { display: grid; }
+body.coach .shell { display: flex; flex-direction: column; gap: 16px; }
+body.coach .form { order: 2; position: static; max-height: none; overflow: visible; }
+body.coach .result { order: 1; }
+body.coach .seg { overflow-x: auto; max-width: 100%; }
+body.coach .seg-b { white-space: nowrap; }
+.coach-hint { margin: 0; }
+
+.pw { position: relative; display: block; }
+.pw input { width: 100%; padding-right: 76px; }
+.pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--mint); font: 600 14px/1 var(--font, inherit); padding: 10px; cursor: pointer; }
+.act input[readonly] { color: var(--soft); }
 </style>
 </head>
 <body>
@@ -583,20 +959,29 @@ var CONFIG = {
   revoked: [],         // códigos de enlaces anulados, p. ej. ['k3x9pq']: ese enlace deja de abrir la app
   // Planes de 12 semanas que se ofrecen al final del diagnóstico. Precios finales con IVA.
   // pago: enlace de pago de Stripe (Payment Link) de cada plan, p. ej. 'https://buy.stripe.com/xxxx'.
-  //   Vacío = el botón abre WhatsApp como hasta ahora. En Stripe, pon como página de confirmación: https://app.metanutricion.es/#gracias
+  //   Vacío = el botón abre WhatsApp como hasta ahora. En Stripe, pon como página de confirmación: https://app.metanutricion.es/?s={CHECKOUT_SESSION_ID}#gracias (entra sin escribir nada)
   planes: [
     {id: 'esencial', nombre: 'Esencial', precio: 45, pago: 'https://buy.stripe.com/dRm8wP11yenY35R32vdAk00',
-     items: ['Tu menú semanal con recetas y lista de la compra', 'Una lección y un reto cada semana', 'Seguimiento de peso, agua y entreno', 'Revisión con tu coach al final de las 12 semanas']},
-    {id: 'coaching', nombre: 'Coaching', precio: 99, pago: 'https://buy.stripe.com/8x2bJ1bGc6VweOz1YrdAk01', destacado: 'El más elegido',
-     items: ['Todo lo de Esencial', 'Revisión semanal con tu coach por WhatsApp cada domingo', 'Ajuste del menú cada 4 semanas si lo necesitas']},
-    {id: 'hibrido', nombre: 'Híbrido gimnasio', precio: 149, pago: 'https://buy.stripe.com/14A5kD39G4No35R9qTdAk02',
-     items: ['Todo lo de Coaching', 'Una revisión presencial al mes en el gimnasio (Madrid)']}
+     resumen: 'La app y tu método, a tu ritmo.',
+     items: ['Tu menú semanal con recetas y lista de la compra', 'Una lección y un reto cada semana', 'Check-in de cada domingo en la app', 'Revisión por WhatsApp al final de las 12 semanas']},
+    {id: 'coaching', nombre: 'Coaching', precio: 99, pago: 'https://buy.stripe.com/8x2bJ1bGc6VweOz1YrdAk01', destacado: 'Recomendado',
+     resumen: 'Tu coach revisa contigo cada semana.',
+     items: ['Todo lo de Esencial', 'Tu coach lee tu check-in y te responde por WhatsApp cada semana', 'Videollamada de 20 minutos al empezar y cada 4 semanas', 'Ajuste del menú cuando lo necesites']}
   ],
+  // Acceso automático después de pagar (ver docs/acceso-automatico.md). Vacío = el acceso lo envía el coach a mano, como antes.
+  // url y key son públicas (dirección del proyecto y clave publicable «anon»): nunca pongas aquí la clave secreta ni la de servicio.
+  supabase: {url: 'https://ovigwkpnykqcakchatay.supabase.co', key: 'sb_publishable_MLEgVZqZico9n2hgmGOwnw_GXYncym8'},
+  accessPublicKey: 'Fij9ixww2vTLuFc5K04do02TqL3y4q1B5ZRIM70trek.2NbxROL7LizDdE1lNv2eXef622OuyGxdHefSfxg1i98',  // clave pública del acceso automático (la genera tools/clave-acceso.html; la privada va solo en Supabase)
+  // Vídeo de venta (VSL) del paso «Tu método», justo antes del precio. Rellena uno de los tres; vacío = no se muestra.
+  // youtube: enlace del vídeo (mejor «oculto», no privado) · vimeo: enlace del vídeo · mp4: archivo subido al repositorio, p. ej. 'video/vsl.mp4'
+  vsl: {youtube: '', vimeo: '', mp4: '', poster: '', titulo: 'Cómo funciona tu programa', duracion: ''},
+  // demo: true solo en la copia de pruebas. El botón de pago abre un pago simulado de 0 € y no cobra nada. Nunca en la app publicada.
+  demo: false,
   planInicial: 'coaching', // plan marcado por defecto
   plazasLibres: 15,    // plazas fundadoras que quedan (cámbialo a mano; 0 oculta el aviso)
   entregaHoras: 24,    // en cuánto tiempo prometes enviar el acceso después del pago
   garantiaDias: 7,     // días de garantía de devolución
-  coach: {nombre: 'Juan Morales', texto: 'Coach de hábitos. Dirijo un gimnasio en Madrid y te acompaño por WhatsApp durante las 12 semanas.', foto: ''}  // foto: p. ej. 'coach.jpg' subida al repositorio
+  coach: {nombre: 'Juan Morales', texto: 'Coach de hábitos y director de un gimnasio en Madrid. Te acompaño en línea, por WhatsApp y videollamada, durante las 12 semanas.', foto: ''}  // foto: p. ej. 'coach.jpg' subida al repositorio
 };
 </script>
 
@@ -1544,8 +1929,13 @@ if (typeof module !== 'undefined') module.exports = MN;
   var FORM_DEF = {meta:'', entreno:3, lugar:'gym', tiempo:'normal', motivo:''};
   var STORES = [['Mercadona','https://tienda.mercadona.es/search-results?query='],['Carrefour','https://www.carrefour.es/?q='],
                 ['Dia','https://www.dia.es/search?q='],['Lidl','https://www.lidl.es/q/search?q=']];
-  var state = {d: null, week: null, tab: 'menu', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
+  var state = {d: null, week: null, tab: 'resumen', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
   var coachKey = null, prices = {};
+  function svgI(d) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  // Iconos dibujados (un mismo trazo), en lugar de emojis.
+  var ICON = {check: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', lock: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>', flame: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-5.5.5-8z"/></svg>', step: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4v-4h4v-4h4V7h3"/></svg>', drop: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5z"/></svg>', book: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>', target: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg>', trend: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>', cap: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>'};
+  ICON.shield = svgI('M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5'); ICON.clock = svgI('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2');
+  ICON.mail = svgI('M3 6h18v12H3zM3 7l9 6 9-6'); ICON.arrow = svgI('M5 12h14M13 6l6 6-6 6');
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1586,7 +1976,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     return '';
   }
 
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmtG(g) { return g >= 1000 ? (g/1000).toLocaleString('es-ES', {maximumFractionDigits: 2}) + ' kg' : Math.round(g) + ' g'; }
   function n0(x) { return Math.round(x).toLocaleString('es-ES'); }
   function eur(x) { return x.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €'; }
@@ -1596,19 +1986,24 @@ if (typeof module !== 'undefined') module.exports = MN;
   /* ---------- Render principal ---------- */
   function render() {
     var res = $('result');
-    document.body.className = (state.d ? 'goal-' + state.d.objetivo : '') + (state.mode !== 'coach' ? ' client' : '');
+    document.body.className = (state.d ? 'goal-' + state.d.objetivo : '') + ' client' + (state.mode === 'coach' ? ' coach' + (state.tab === 'ficha' ? ' ficha' : '') : '');
     $('exampleBadge').hidden = !(state.mode === 'coach' && state.isExample);
 
-    if (state.mode === 'locked' || state.mode === 'dx') { $('goalPill').hidden = true; res.innerHTML = dxView(); return; }
+    if (state.mode === 'locked' || state.mode === 'dx') { $('goalPill').hidden = true; res.innerHTML = dxView(); dxAfter(); return; }
     if (state.mode === 'thanks') { $('goalPill').hidden = true; res.innerHTML = thanksView(); return; }
+    if (state.mode === 'activar') { $('goalPill').hidden = true; res.innerHTML = activateView(); return; }
+    if (state.mode === 'needdx') { $('goalPill').hidden = true; res.innerHTML = needDxView(); return; }
+    if (state.mode === 'demopay') { $('goalPill').hidden = true; res.innerHTML = demoPayView(); return; }
     if (state.mode === 'invalid' || state.mode === 'expired' || state.mode === 'revoked') { $('goalPill').hidden = true; res.innerHTML = gateView(); return; }
     $('goalPill').hidden = false;
     var d = state.d;
     $('goalPill').textContent = MN.GOAL_NAME[d.objetivo];
 
     if (MN.healthBlock(d)) {
-      res.innerHTML = '<div class="panel blocked"><h2>Este caso necesita un profesional sanitario</h2>' +
-        '<p>Por la información de salud indicada, MetaNutrición no puede generar un plan orientativo. Recomienda al cliente acudir a un dietista-nutricionista colegiado o a su médico.</p></div>';
+      res.innerHTML = (state.mode === 'coach' ? coachHead(d, null) : '') + '<div class="panel blocked"><h2>Este caso necesita un profesional sanitario</h2>' +
+        '<p>Por la información de salud indicada, MetaNutrición no puede generar un plan orientativo. Recomienda al cliente acudir a un dietista-nutricionista colegiado o a su médico.</p></div>' +
+        (state.mode === 'coach' ? coachNav('ficha') : '');
+      if (state.mode === 'coach') { state.tab = 'ficha'; document.body.classList.add('ficha'); }
       return;
     }
     var plan = MN.buildPlan(d, state.week), t = plan.t;
@@ -1619,37 +2014,52 @@ if (typeof module !== 'undefined') module.exports = MN;
       return;
     }
     var avgDev = plan.days.reduce(function (s, x) { return s + Math.abs(x.dev); }, 0) / 7;
-    var html = '';
-    if (false) {
-      html += '<div class="panel client-bar"><span class="meta">Plan personal de <b>' + esc(d.nombre) + '</b> · válido hasta el <b>' + fmtDate(state.client.exp) + '</b>. Tus datos están bloqueados: si algo cambia, pide a tu coach un enlace nuevo.</span>' +
-        (state.preview ? '<button class="btn small" id="exitPreview">Volver al modo coach</button>' : '') + '</div>';
-    }
     var oc = MN.optionCount(d), totalOpts = oc.reduce(function (s, x) { return s + x.recipes + x.combos; }, 0);
-    html += '<section class="panel summary"><div class="summary-head"><h2 class="client-name">' + esc(d.nombre) + '</h2>' +
-      '<span class="meta">' + (d.sexo === 'h' ? 'Hombre' : 'Mujer') + ' · ' + d.edad + ' años · ' + d.altura + ' cm · ' + String(d.peso).replace('.', ',') + ' kg · ' + MN.LEVEL_NAME[d.nivel] + '</span></div>' +
-      '<div class="kpis"><div><div class="kcal">' + n0(t.kcal) + '<small>kcal al día</small></div></div>' +
-      macro('Proteína', t.p, t.p*4/t.kcal) + macro('Carbohidratos', t.c, t.c*4/t.kcal) + macro('Grasas', t.f, t.f*9/t.kcal) + '</div>' +
-      '<div class="calc-line"><span>Metabolismo basal <b>' + n0(t.tmb) + ' kcal</b></span><span>Mantenimiento <b>' + n0(t.tdee) + ' kcal</b></span>' +
-      '<span>Ajuste por objetivo <b>×' + String(t.factor.toFixed(2)).replace('.', ',') + '</b></span>' +
-      '<span>Precisión del menú <b class="' + (avgDev <= 0.05 ? 'ok' : 'off') + '">±' + (avgDev*100).toFixed(1).replace('.', ',') + ' %</b></span>' +
-      '<span>Opciones que cumplen tus macros <b>' + n0(totalOpts) + '</b></span></div>' +
-      (state.mode === 'coach' ? '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' : '') +
-      t.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
-
-    var tabs = [['menu','Menú semanal'],['objetivo','Objetivo y entreno'],['compra','Compra y gastos'],['libre','Comida libre'],['poster','Póster para la nevera']];
-    if (state.mode === 'coach') tabs.push(['cliente','Cliente']);
-    if (!tabs.some(function (x) { return x[0] === state.tab; })) state.tab = 'menu';
-    html += '<div class="tabs" role="tablist">' + tabs.map(function (x) {
-      return '<button class="tab" role="tab" data-tab="' + x[0] + '" aria-selected="' + (state.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
-
-    if (state.tab === 'menu') html += menuView(plan);
-    if (state.tab === 'objetivo') html += '<div class="cards">' + goalCard(plan, null) + balanceCard(plan) + trainingCard(true) + '</div>';
-    if (state.tab === 'compra') html += shopView(plan);
-    if (state.tab === 'libre') html += cheatView(plan);
-    if (state.tab === 'poster') html += posterView(plan, true);
-    if (state.tab === 'cliente') html += clientTabView();
+    // Panel del coach con la misma estructura que la app del cliente: saludo, secciones en la barra flotante de abajo.
+    var tab = state.tab === 'objetivo' ? 'resumen' : state.tab;
+    if (['resumen','menu','compra','libre','poster','ficha','seguimiento','cliente'].indexOf(tab) < 0) tab = 'resumen';
+    state.tab = tab;
+    var html = coachHead(d, plan);
+    if (tab === 'resumen') {
+      html += '<section class="panel summary"><div class="summary-head"><h2 class="client-name">' + esc(d.nombre) + '</h2>' +
+        '<span class="meta">' + (d.sexo === 'h' ? 'Hombre' : 'Mujer') + ' · ' + d.edad + ' años · ' + d.altura + ' cm · ' + String(d.peso).replace('.', ',') + ' kg · ' + MN.LEVEL_NAME[d.nivel] + '</span></div>' +
+        '<div class="kpis"><div><div class="kcal">' + n0(t.kcal) + '<small>kcal al día</small></div></div>' +
+        macro('Proteína', t.p, t.p*4/t.kcal) + macro('Carbohidratos', t.c, t.c*4/t.kcal) + macro('Grasas', t.f, t.f*9/t.kcal) + '</div>' +
+        '<div class="calc-line"><span>Metabolismo basal <b>' + n0(t.tmb) + ' kcal</b></span><span>Mantenimiento <b>' + n0(t.tdee) + ' kcal</b></span>' +
+        '<span>Ajuste por objetivo <b>×' + String(t.factor.toFixed(2)).replace('.', ',') + '</b></span>' +
+        '<span>Precisión del menú <b class="' + (avgDev <= 0.05 ? 'ok' : 'off') + '">±' + (avgDev*100).toFixed(1).replace('.', ',') + ' %</b></span>' +
+        '<span>Opciones que cumplen sus macros <b>' + n0(totalOpts) + '</b></span></div>' +
+        '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' +
+        t.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
+      html += '<div class="cards">' + goalCard(plan, null) + balanceCard(plan) + trainingCard(true) + '</div>';
+    }
+    if (tab === 'menu' || tab === 'compra' || tab === 'libre' || tab === 'poster') {
+      html += '<div class="seg" role="group">' + [['menu','Semana'],['compra','Compra'],['libre','Comida libre'],['poster','Póster']].map(function (x) {
+        return '<button class="seg-b" data-tab="' + x[0] + '" aria-pressed="' + (tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      if (tab === 'menu') html += menuView(plan);
+      if (tab === 'compra') html += shopView(plan);
+      if (tab === 'libre') html += cheatView(plan);
+      if (tab === 'poster') html += posterView(plan, true);
+    }
+    if (tab === 'ficha') html += '<p class="meta coach-hint">Cambia los datos de ' + esc(d.nombre.split(' ')[0]) + ' y pulsa «Generar plan». También puedes pegar el código MN1 de su diagnóstico.</p>';
+    if (tab === 'cliente') html += clientTabView();
+    if (tab === 'seguimiento') html += segView();
+    html += coachNav(tab);
+    document.body.classList.toggle('ficha', tab === 'ficha');
     res.innerHTML = html;
     $('printArea').innerHTML = posterView(plan, false);
+  }
+  function coachHead(d, plan) {
+    return '<header class="app-head"><div><div class="hello">Panel del coach</div>' +
+      '<div class="meta">' + esc(d.nombre) + ' · ' + MN.GOAL_NAME[d.objetivo] + (plan ? ' · ' + n0(plan.t.kcal) + ' kcal' : '') + '</div></div></header>';
+  }
+  function coachNav(tab) {
+    var menuOn = ['menu','compra','libre','poster'].indexOf(tab) >= 0;
+    return '<nav class="bnav" aria-label="Secciones del coach">' + [['resumen','Resumen','M4 19V5M4 19h16M8 15l4-4 3 3 5-6'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],
+      ['ficha','Ficha','M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4'],['seguimiento','Check-ins','M5 12l4 4 10-10'],['cliente','Cliente','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6']].map(function (x) {
+      var on = x[0] === tab || (x[0] === 'menu' && menuOn);
+      return '<button class="bnav-b" data-tab="' + x[0] + '" aria-current="' + (on ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
+    }).join('') + '</nav>';
   }
   function macro(label, g, share) {
     return '<div class="macro"><div class="lab"><span>' + label + '</span><span>' + Math.round(share*100) + ' %</span></div>' +
@@ -1733,7 +2143,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   function openSheet(id) {
     state.sheetId = id;
     var P = MN.PROD[id], fd = MN.FOODS[id], q = encodeURIComponent(P[2]), price = prices[id] != null ? prices[id] : P[3], g = weeklyGrams(id);
-    var img = CONFIG.imgBase ? '<img src="' + esc(CONFIG.imgBase + id + '.jpg') + '" alt="' + esc(fd.n) + '" onerror="this.parentNode.textContent=\'' + P[0] + '\'">' : P[0];
+    var img = CONFIG.imgBase ? '<img src="' + esc(CONFIG.imgBase + id + '.jpg') + '" alt="' + esc(fd.n) + '" data-fallback="' + esc(P[0]) + '">' : P[0];
     var stores = fd.s === 'Suplementos'
       ? [['Amazon', 'https://www.amazon.es/s?k=' + q + (CONFIG.amazonTag ? '&tag=' + encodeURIComponent(CONFIG.amazonTag) : '')]].concat(STORES.slice(0, 1).map(function (x) { return [x[0], x[1] + q]; }))
       : STORES.map(function (x) { return [x[0], x[1] + q]; });
@@ -1857,7 +2267,20 @@ if (typeof module !== 'undefined') module.exports = MN;
 
   /* ---------- Diagnóstico gratis: primera pantalla para quien llega sin enlace ---------- */
   var DX_DEF = {nombre: '', sexo: 'm', edad: '', altura: '', peso: '', actividad: 1.375, objetivo: '', nivel: 'ini', comidas: 4, dieta: 'omni',
-                excl: [], noGusta: '', salud: [], consent: false, meta: '', entreno: 3, lugar: 'gym', motivo: ''};
+                excl: [], noGusta: '', salud: [], consent: false, meta: '', entreno: 3, lugar: 'gym', motivo: '', frena: [], siento: [], compromiso: ''};
+  // Lo que le ha frenado otras veces y cómo lo resuelve el programa. Respuestas honestas: sin prometer resultados.
+  var FRENA_OPTS = [
+    ['tiempo', 'No tengo tiempo para cocinar', 'Platos de 20 minutos entre semana y una sesión de cocina el domingo que te deja tres días hechos.'],
+    ['dietas', 'Las dietas no me duran', 'Aquí no hay alimentos prohibidos: raciones normales, comida libre casera cada semana y cambios que puedes mantener.'],
+    ['saber', 'No sé qué comer ni cuánto', 'Cada día sabes qué comer y cuánto, con medidas caseras y la lista de la compra por secciones.'],
+    ['picoteo', 'Picoteo o como por ansiedad', 'Comidas con proteína y fibra que sacian y una lección para distinguir hambre de antojo. Si sientes que la comida te controla, te diré con honestidad que lo hables con un profesional sanitario.'],
+    ['dejo', 'Empiezo y lo dejo', 'Un check-in cada domingo y un plan que sigue aunque falles un día. La constancia se entrena, semana a semana.'],
+    ['fuera', 'Como mucho fuera de casa', 'Tápers fáciles para los días de oficina y pautas para elegir bien en el menú del día.'],
+    ['solo', 'Lo hago por mi cuenta y me desmotivo', 'No vas por tu cuenta: tu coach lee tu semana y te responde.'],
+    ['primera', 'Es mi primera vez', 'Empiezas con un método claro desde el primer día, sin malos hábitos de dietas anteriores que deshacer.']
+  ];
+  var SIENTO_OPTS = [['energia', 'Con energía todo el día'], ['ropa', 'A gusto con mi ropa'], ['fuerte', 'Más fuerte'], ['paz', 'En paz con la comida'], ['orgullo', 'Orgullo de haberlo conseguido']];
+  var DX_STEPS = 4;
   var EXCL_OPTS = [['lacteo','Lácteos'],['gluten','Gluten'],['huevo','Huevo'],['pescado','Pescado'],['frutos_secos','Frutos secos'],['soja','Soja'],['cerdo','Cerdo']];
   var SALUD_OPTS = [['embarazo','Embarazo o lactancia'],['tca','Trastorno de la conducta alimentaria (actual o pasado)'],['diabetes','Diabetes'],['organo','Enfermedad renal, hepática o cardiovascular'],['medicacion','Medicación crónica']];
   function dxSel(id, label, opts, val) {
@@ -1878,22 +2301,26 @@ if (typeof module !== 'undefined') module.exports = MN;
     if ($('dx_excl')) d.excl = Array.prototype.map.call(document.querySelectorAll('#dx_excl input:checked'), function (i) { return i.value; });
     if ($('dx_salud')) d.salud = Array.prototype.map.call(document.querySelectorAll('#dx_salud input:checked'), function (i) { return i.value; });
     if ($('dx_consent')) d.consent = $('dx_consent').checked;
+    if ($('dx_frena')) d.frena = Array.prototype.map.call(document.querySelectorAll('#dx_frena input:checked'), function (i) { return i.value; });
+    if ($('dx_siento')) d.siento = Array.prototype.map.call(document.querySelectorAll('#dx_siento input:checked'), function (i) { return i.value; });
   }
   function dxCheck(step) {
     var d = state.dx.d;
     if (step === 1 && !d.objetivo) return 'Elige qué quieres conseguir.';
     if (step === 1 && d.meta !== '' && !(d.meta >= 35 && d.meta <= 250)) return 'Revisa el peso meta: en kilos, entre 35 y 250, o déjalo vacío.';
-    if (step === 2) {
+    if (step === 2 && !d.frena.length) return 'Marca al menos una cosa que te haya frenado (o «Es mi primera vez»).';
+    if (step === 2 && !d.siento.length) return 'Elige cómo te quieres sentir en 12 semanas.';
+    if (step === 3) {
       if (!d.nombre) return 'Escribe tu nombre.';
       if (!(d.edad >= 18 && d.edad <= 90)) return 'El programa es para mayores de edad (18 a 90 años).';
       if (!(d.altura >= 130 && d.altura <= 220)) return 'Revisa tu estatura: en centímetros, entre 130 y 220.';
       if (!(d.peso >= 35 && d.peso <= 250)) return 'Revisa tu peso: en kilos, entre 35 y 250.';
     }
-    if (step === 3 && !d.consent) return 'Marca la casilla de consentimiento para ver tu resultado.';
+    if (step === 4 && !d.consent) return 'Marca la casilla de consentimiento para ver tu resultado.';
     return '';
   }
   function dxCode(d) {
-    var keys = ['nombre','sexo','edad','altura','peso','actividad','objetivo','nivel','comidas','dieta','excl','noGusta','meta','entreno','lugar','tiempo','motivo'], o = {};
+    var keys = ['nombre','sexo','edad','altura','peso','actividad','objetivo','nivel','comidas','dieta','excl','noGusta','meta','entreno','lugar','tiempo','motivo','frena','siento','compromiso'], o = {};
     keys.forEach(function (k) { o[k] = d[k]; });
     return 'MN1.' + b64u(new TextEncoder().encode(JSON.stringify(o)));
   }
@@ -1914,42 +2341,82 @@ if (typeof module !== 'undefined') module.exports = MN;
   function srcTag() { var m = location.hash.match(/^#diagnostico-([a-z]+)/); return m && SRC[m[1]] ? m[1] : 'directo'; }
   // Enlace de pago de Stripe. Solo se añade el origen (ig, gym...) para saber qué canal vende; nunca datos de salud.
   function payUrl(p) {
+    if (CONFIG.demo) return '#pago-demo-' + p.id;
     if (!/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(p.pago || '')) return '';
     return p.pago + (p.pago.indexOf('?') >= 0 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(srcTag() + '-' + p.id);
   }
   function offerBlock(sel) {
     var ps = plans(), left = +CONFIG.plazasLibres || 0;
     if (!ps.length) return '';
-    return '<div class="dx-res offer"><div class="card-k">' + (left > 0 ? 'Plazas fundadoras · quedan ' + left + ' · mantienes el precio al renovar' : 'Programa de 12 semanas') + '</div>' +
-      '<h3 style="margin:0">Elige cómo quieres hacerlo</h3><div class="plans" role="radiogroup" aria-label="Planes">' + ps.map(function (p) {
-        return '<button class="plan" role="radio" data-plan="' + esc(p.id) + '" aria-pressed="' + (p.id === sel.id) + '" aria-checked="' + (p.id === sel.id) + '">' +
-          (p.destacado ? '<span class="plan-tag">' + esc(p.destacado) + '</span>' : '') +
-          '<span class="plan-head"><b>' + esc(p.nombre) + '</b><span class="plan-price">' + eur2(p.precio) + ' €</span></span>' +
+    return '<section class="dx-sec offer" id="dxOffer"><h3>Elige cómo quieres hacerlo</h3>' +
+      '<p class="meta">12 semanas, todo en línea: app, WhatsApp y videollamada.' + (left > 0 ? ' Plazas fundadoras: quedan ' + left + ' y mantienes el precio al renovar.' : '') + '</p>' +
+      '<div class="plans" role="radiogroup" aria-label="Planes">' + ps.map(function (p) {
+        return '<button class="plan" role="radio" data-plan="' + esc(p.id) + '" aria-checked="' + (p.id === sel.id) + '">' +
+          '<span class="plan-head"><b>' + esc(p.nombre) + (p.destacado ? ' <span class="plan-tag">' + esc(p.destacado) + '</span>' : '') + '</b><span class="plan-price">' + eur2(p.precio) + ' €</span></span>' +
+          (p.resumen ? '<span class="plan-sum">' + esc(p.resumen) + '</span>' : '') +
           '<span class="meta">12 semanas · ' + eur2(p.precio / 12) + ' € a la semana</span>' +
           '<ul>' + (p.items || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></button>';
       }).join('') + '</div>' +
-      (CONFIG.garantiaDias ? '<p class="meta" style="margin:0">Garantía de ' + CONFIG.garantiaDias + ' días: si no te convence, te devuelvo el dinero.</p>' : '') + '</div>';
+      (CONFIG.garantiaDias ? '<p class="meta" style="margin:0">Garantía de ' + CONFIG.garantiaDias + ' días: si no te convence, te devuelvo el dinero.</p>' : '') + '</section>';
+  }
+  /* ---------- Embudo en tres fases ----------
+     TOFU (pasos 0 a 5): portada, cuatro preguntas y su resultado.
+     MOFU (paso 6): el vídeo (VSL) y cómo lo va a conseguir, antes de ver precios.
+     BOFU (paso 7): compromiso, oferta, garantía, preguntas y pago. */
+  var DX_RES = DX_STEPS + 1, DX_MOFU = DX_STEPS + 2, DX_BOFU = DX_STEPS + 3;
+  function phaseBar(st) {
+    var ph = st <= DX_RES ? 0 : st === DX_MOFU ? 1 : 2;
+    var fill = [Math.min(1, st / DX_RES), st > DX_MOFU ? 1 : st === DX_MOFU ? 0.5 : 0, st === DX_BOFU ? (state.dx.d.compromiso ? 0.65 : 0.25) : 0];
+    return '<nav class="phases" aria-label="Fases del diagnóstico">' + ['Diagnóstico', 'Tu método', 'Tu plan'].map(function (n, i) {
+      return '<div class="phase' + (i === ph ? ' on' : i < ph ? ' done' : '') + '"' + (i === ph ? ' aria-current="step"' : '') + '><i style="--p:' + fill[i].toFixed(2) + '"></i>' + n + '</div>';
+    }).join('') + '</nav>';
+  }
+  // Barra flotante con la acción principal, siempre al alcance del pulgar.
+  function dock(inner, err) {
+    return '<div class="dock">' + (err ? '<p class="err dock-err" role="alert">' + esc(err) + '</p>' : '') + '<div class="dock-in">' + inner + '</div></div>';
+  }
+  // Pila de tarjetas de la portada: lo que verá en su app. Datos de ejemplo, y así se dice.
+  function heroStack() {
+    return '<div class="stack" aria-hidden="true">' +
+      '<div class="fcard fc-meal"><span class="chip-t">20 min</span><b>Pollo al limón con arroz y verduras</b><p class="meta">Comida del martes</p></div>' +
+      '<div class="fcard fc-kcal"><p class="meta">Tu energía del día</p><div class="big">1850<small>kcal</small></div><div class="mbars">' +
+        '<div>Proteína<span><i style="width:72%"></i></span></div><div>Carbohidratos<span><i style="width:58%"></i></span></div><div>Grasas<span><i style="width:44%"></i></span></div></div></div>' +
+      '<div class="fcard fc-check"><span class="tick">' + ICON.check + '</span><div><b>Check-in del domingo</b><p class="meta">Semana 3: 5 de 7 días cumplidos</p></div></div></div>';
+  }
+  function coachKeyBox() {
+    return state.mode === 'locked' && /^#coach/.test(location.hash) ? '<details class="coachkey" open><summary>Soy el coach</summary><div style="display:grid;gap:8px;margin-top:8px"><textarea id="keyIn" placeholder="Pega aquí la copia de seguridad de tu clave"></textarea>' +
+      '<div class="data-row"><button class="btn small" id="importKey">Importar clave</button><span class="err" id="keyErr"></span></div></div></details>' : '';
   }
   function dxView() {
-    if (!state.dx) state.dx = {step: 0, d: JSON.parse(JSON.stringify(DX_DEF)), err: '', plan: CONFIG.planInicial};
-    var x = state.dx, d = x.d, st = x.step, h = '<div class="panel dx">';
-    if (st >= 1 && st <= 3) h += '<div class="card-k">Diagnóstico gratis · paso ' + st + ' de 3</div><div class="dx-prog"><i style="width:' + (st / 3 * 100).toFixed(0) + '%"></i></div>';
+    if (!state.dx) state.dx = {step: 0, d: JSON.parse(JSON.stringify(DX_DEF)), err: '', plan: CONFIG.planInicial, anim: 'fwd'};
+    var x = state.dx, d = x.d, st = x.step, anim = x.anim || '';
+    x.anim = ''; state.dxCount = anim === 'fwd' && st === DX_RES;
+    var h = '<div class="dx' + (anim ? ' ' + anim : '') + (st >= DX_RES ? ' dx-result' : '') + '">';
+    if (st >= 1) h += phaseBar(st);
     if (st === 0) {
-      h += '<div class="dx-hero"><div class="card-k">Diagnóstico gratis · 2 minutos</div><h2>Descubre tu punto de partida</h2></div>' +
-        '<p class="meta" style="margin:0">Para adultos que quieren comer mejor y ganar constancia sin dietas raras. Responde unas preguntas y te mostramos tus calorías, tu ritmo saludable para 12 semanas y cómo entrenar. Gratis y sin registrarte.</p>' +
-        '<ul class="dx-list"><li>Tu energía y tus macros del día</li><li>Cuánto puedes avanzar a un ritmo saludable</li><li>Tu plan de entreno según tus días libres</li></ul>' +
-        '<button class="btn primary" data-dx="next">Empezar mi diagnóstico</button>' + coachCard() +
-        accessBox(installed());
-      if (state.mode === 'locked' && /^#coach/.test(location.hash)) h += '<details open><summary>Soy el coach</summary><div style="display:grid;gap:8px;margin-top:8px"><textarea id="keyIn" placeholder="Pega aquí la copia de seguridad de tu clave"></textarea>' +
-        '<div class="data-row"><button class="btn small" id="importKey">Importar clave</button><span class="err" id="keyErr"></span></div></div></details>';
+      h += '<div class="dx-hero"><h1 class="dx-title">Come mejor sin dietas raras. <em>12 semanas</em> con alguien a tu lado.</h1>' +
+        '<p class="lead">Responde unas preguntas y verás tus calorías, tu ritmo saludable y cómo entrenar con el tiempo que tienes.</p>' +
+        '<ul class="hero-meta"><li>' + ICON.clock + '2 minutos</li><li>' + ICON.check + 'Gratis</li><li>' + ICON.lock + 'Sin registrarte</li></ul></div>' +
+        heroStack() + '<p class="meta" style="margin:-8px 0 0">Así se ve tu app. Datos de ejemplo.</p>' +
+        '<ul class="ticks"><li>' + ICON.check + '<span>Tu energía y tus macros del día</span></li><li>' + ICON.check + '<span>Cuánto puedes avanzar a un ritmo saludable</span></li><li>' + ICON.check + '<span>Tu entreno según los días que tienes</span></li></ul>' +
+        coachCard() +
+        (sbOn() ? '<a class="btn ghost" href="#entrar">Ya tengo plan: entrar en mi área privada</a>' : '') + accessBox(installed() && !sbOn()) + coachKeyBox() +
+        '<p class="meta">Para adultos sanos. No es una dieta: es un programa de hábitos acompañado en línea.</p>' +
+        dock('<button class="btn primary big" data-dx="next">Empezar mi diagnóstico' + ICON.arrow + '</button>');
     }
+    if (st >= 1 && st <= DX_STEPS) h += '<p class="meta" style="margin:-6px 0 0">Pregunta ' + st + ' de ' + DX_STEPS + '</p>';
     if (st === 1) {
       h += '<h2>¿Qué quieres conseguir?</h2><div class="dx-goals">' + [['def','Perder grasa','Bajar peso y cintura sin perder músculo'],['man','Mantenerme y mejorar','Mismo peso, más fuerza y mejor composición'],['vol','Ganar músculo','Subir peso de forma limpia y ganar fuerza']].map(function (g) {
         return '<button class="dx-goal" data-dxgoal="' + g[0] + '" aria-pressed="' + (d.objetivo === g[0]) + '"><b>' + g[1] + '</b><span class="meta">' + g[2] + '</span></button>'; }).join('') + '</div>' +
-        '<label class="f">¿Por qué lo quieres conseguir? (opcional)<input type="text" id="dx_motivo" maxlength="140" value="' + esc(d.motivo) + '" placeholder="p. ej. sentirme con energía y volver a ponerme mis vaqueros" autocomplete="off"></label>' +
-        dxNum('dx_meta', 'Peso objetivo: el que te gustaría alcanzar en kg (opcional)', d.meta, 35, 250, 0.1);
+        dxNum('dx_meta', 'Peso que te gustaría alcanzar, en kg (opcional)', d.meta, 35, 250, 0.1);
     }
     if (st === 2) {
+      h += '<h2>Cuéntame un poco de ti</h2><p class="lead">Esto pesa más en el resultado que las calorías.</p>' +
+        '<div class="f-group"><div class="f-lab">¿Qué te ha frenado otras veces?</div>' + dxChips('dx_frena', FRENA_OPTS, d.frena) + '</div>' +
+        '<div class="f-group"><div class="f-lab">Dentro de 12 semanas, ¿cómo te quieres sentir?</div>' + dxChips('dx_siento', SIENTO_OPTS, d.siento) + '</div>' +
+        '<label class="f">En una frase: ¿por qué ahora? (opcional)<input type="text" id="dx_motivo" maxlength="140" value="' + esc(d.motivo) + '" placeholder="p. ej. quiero llegar al verano con energía y sin pelearme con la comida" autocomplete="off"></label>';
+    }
+    if (st === 3) {
       h += '<h2>Tus datos</h2><label class="f">Nombre<input type="text" id="dx_nombre" maxlength="60" value="' + esc(d.nombre) + '" autocomplete="given-name"></label>' +
         '<div class="row">' + dxSel('dx_sexo', 'Sexo', [['m','Mujer'],['h','Hombre']], d.sexo) + dxNum('dx_edad', 'Edad', d.edad, 18, 90) + '</div>' +
         '<div class="row">' + dxNum('dx_altura', 'Estatura (cm)', d.altura, 130, 220) + dxNum('dx_peso', 'Peso actual (kg)', d.peso, 35, 250, 0.1) + '</div>' +
@@ -1958,18 +2425,60 @@ if (typeof module !== 'undefined') module.exports = MN;
         dxSel('dx_lugar', 'Dónde', [['gym','Gimnasio'],['casa','En casa']], d.lugar) + '</div>' +
         dxSel('dx_nivel', 'Experiencia entrenando', [['ini','Menos de 6 meses'],['int','De 6 meses a 2 años'],['ava','Más de 2 años']], d.nivel);
     }
-    if (st === 3) {
+    if (st === 4) {
       h += '<h2>Tus comidas</h2><div class="row">' + dxSel('dx_comidas', 'Comidas al día', [[3,'3 comidas'],[4,'4 comidas'],[5,'5 comidas']], d.comidas) +
         dxSel('dx_dieta', 'Alimentación', [['omni','Omnívora'],['vegetariana','Vegetariana'],['vegana','Vegana']], d.dieta) + '</div>' +
         dxSel('dx_tiempo', 'Tiempo para cocinar entre semana', [['normal','Normal'],['poco','Poco: platos de 20 minutos o menos']], d.tiempo || 'normal') +
-        '<div class="f" style="font-size:13px;color:var(--muted)">Alergias o intolerancias</div>' + dxChips('dx_excl', EXCL_OPTS, d.excl) +
+        '<div class="f-group"><div class="f-lab">Alergias o intolerancias</div>' + dxChips('dx_excl', EXCL_OPTS, d.excl) + '</div>' +
         '<label class="f">Alimentos que no te gustan (opcional)<input type="text" id="dx_noGusta" maxlength="140" value="' + esc(d.noGusta) + '" autocomplete="off"></label>' +
-        '<div class="f" style="font-size:13px;color:var(--muted)">Salud: marca lo que se aplique</div>' + dxChips('dx_salud', SALUD_OPTS, d.salud, true) +
+        '<div class="f-group"><div class="f-lab">Salud: marca lo que se aplique</div>' + dxChips('dx_salud', SALUD_OPTS, d.salud, true) + '</div>' +
         '<label class="consent"><input type="checkbox" id="dx_consent"' + (d.consent ? ' checked' : '') + '><span>Doy mi consentimiento explícito para que se usen estos datos, incluidos los de salud, para calcular mi diagnóstico. Se quedan en este dispositivo y solo los recibe mi coach si los envío por WhatsApp. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></span></label>';
     }
-    if (st === 4) h += dxResult(d);
-    if (st >= 1 && st <= 3) h += '<div class="err" role="alert">' + esc(x.err || '') + '</div><div class="dx-nav"><button class="btn small" data-dx="back">Atrás</button><button class="btn primary" data-dx="next">' + (st === 3 ? 'Ver mi resultado' : 'Siguiente') + '</button></div>';
+    if (st >= 1 && st <= DX_STEPS) h += dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" data-dx="next">' + (st === DX_STEPS ? (state.pendingToken ? 'Abrir mi plan' : 'Ver mi resultado') : 'Siguiente') + '</button>', x.err);
+    if (st === DX_RES) h += dxResult(d);
+    if (st === DX_MOFU) h += dxMethod(d);
+    if (st === DX_BOFU) h += dxOffer(d);
     return h + '</div>';
+  }
+  // Las cifras grandes del resultado cuentan hasta su valor la primera vez que se ven.
+  function dxAfter() {
+    if (!state.dxCount) return; state.dxCount = false;
+    var el = document.querySelector('[data-count]'); if (!el) return;
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    var to = +el.dataset.count, t0 = performance.now(), dur = 1200;
+    (function f(now) { var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = n0(to * e); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  // Vídeo del paso «Tu método» (CONFIG.vsl). Se carga solo al pulsar: hasta entonces, nadie más recibe datos de la visita.
+  function vslSrc() {
+    var v = CONFIG.vsl || {}, t = v.titulo || 'Cómo funciona el programa';
+    var yt = String(v.youtube || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+    if (yt) return {type: 'yt', src: 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0&playsinline=1', title: t, from: 'YouTube'};
+    var vm = String(v.vimeo || '').match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vm) return {type: 'vm', src: 'https://player.vimeo.com/video/' + vm[1] + '?autoplay=1&dnt=1', title: t, from: 'Vimeo'};
+    if (/^[\w\-\/]+\.mp4$/.test(v.mp4 || '')) return {type: 'mp4', src: v.mp4, title: t};
+    return null;
+  }
+  function vslPoster() { var p = (CONFIG.vsl || {}).poster || ''; return /^[\w\-\/]+\.(jpe?g|png|webp)$/.test(p) ? p : ''; }
+  function vslBlock() {
+    var v = vslSrc(), c = CONFIG.vsl || {}, poster = vslPoster();
+    if (!v && !CONFIG.demo) return '';
+    var cap = '<span class="vsl-cap"><b>' + esc(c.titulo || 'Cómo funciona el programa') + '</b>' + (c.duracion ? '<span>' + esc(c.duracion) + '</span>' : '') + '</span>';
+    if (!v) return '<section class="vsl"><div class="vsl-frame vsl-ph" role="img" aria-label="Hueco para el vídeo"><span class="vsl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>' + cap + '</div>' +
+      '<p class="meta">Demo: aquí irá tu vídeo. Se configura en CONFIG.vsl (YouTube, Vimeo o un archivo .mp4 del repositorio).</p></section>';
+    return '<section class="vsl"><button class="vsl-frame" data-vsl="1" aria-label="Reproducir el vídeo: ' + esc(c.titulo || '') + '">' + (poster ? '<img src="' + esc(poster) + '" alt="">' : '') +
+      '<span class="vsl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>' + cap + '</button>' +
+      (v.from ? '<p class="meta" style="margin:0">El vídeo se carga desde ' + v.from + ' solo cuando lo pulsas.</p>' : '') + '</section>';
+  }
+  function playVsl(b) {
+    var v = vslSrc(); if (!v) return;
+    var el, wrap = document.createElement('div');
+    if (v.type === 'mp4') { el = document.createElement('video'); el.src = v.src; el.controls = true; el.autoplay = true; el.playsInline = true; if (vslPoster()) el.poster = vslPoster(); }
+    else {
+      el = document.createElement('iframe'); el.src = v.src; el.title = v.title; el.allowFullscreen = true;
+      el.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media');
+      el.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube necesita saber desde qué web se inserta el vídeo.
+    }
+    wrap.className = 'vsl-frame'; wrap.appendChild(el); b.replaceWith(wrap);
   }
   // Referencias públicas para el bloque «Lo que ganas». Actualízalas cuando salgan datos nuevos.
   var REF = {menuDia: 14.7, menuFuente: 'Hostelería de España y Edenred, octubre de 2026', fueraSemana: 3};
@@ -1988,16 +2497,16 @@ if (typeof module !== 'undefined') module.exports = MN;
     var diff = Math.round((t.kcal / t.tdee - 1) * 100), max = Math.max(t.tdee, t.kcal);
     var rows = [['Metabolismo basal', t.tmb, 'Lo que gasta tu cuerpo en reposo'], ['Mantenimiento', t.tdee, 'Lo que gastas al día con tu actividad'],
       ['Tu objetivo', t.kcal, diff === 0 ? 'Igual que tu mantenimiento' : (diff < 0 ? 'Un ' + (-diff) + ' % menos: déficit suave' : 'Un ' + diff + ' % más: superávit limpio')]];
-    return '<div class="dx-res"><div class="card-k">Tu energía del día</div><div class="en-rows">' + rows.map(function (r, i) {
+    return '<section class="dx-sec"><h3>De dónde sale tu cifra</h3><div class="en-rows">' + rows.map(function (r, i) {
       return '<div class="en-row' + (i === 2 ? ' is-goal' : '') + '"><div class="en-top"><b>' + r[0] + '</b><span class="en-val">' + n0(r[1]) + ' kcal</span></div>' +
         '<div class="en-bar"><i style="width:' + (r[1] / max * 100).toFixed(1) + '%"></i></div><span class="meta">' + r[2] + '</span></div>';
-    }).join('') + '</div></div>';
+    }).join('') + '</div></section>';
   }
   // Proyección a 12 semanas: banda entre el ritmo prudente y el ritmo esperado si cumples 5 de cada 7 días.
   function dxProjection(d, g) {
     var end = dxDate(84);
-    if (d.objetivo === 'man') return '<div class="dx-res"><div class="card-k">Tu proyección a 12 semanas</div><div class="goal-range">Peso estable (±1 kg), más fuerza y menos cintura</div>' +
-      '<p class="meta" style="margin:0">Si empiezas esta semana, el ' + end + ' revisas tu cambio con tu coach.</p></div>';
+    if (d.objetivo === 'man') return '<section class="dx-sec"><h3>Tu ritmo saludable</h3><div class="goal-range">Peso estable (±1 kg), más fuerza y menos cintura</div>' +
+      '<p class="meta" style="margin:0">El ' + end + ' revisas tu cambio con tu coach.</p></section>';
     var W = 320, H = 150, px = 34, py = 16, w0 = d.peso, ys = [w0, w0 + g.lo, w0 + g.hi], ymin = Math.min.apply(null, ys) - 0.6, ymax = Math.max.apply(null, ys) + 0.6;
     var X = function (wk) { return px + wk / 12 * (W - px - 26); }, Y = function (kg) { return py + (ymax - kg) / (ymax - ymin) * (H - py * 2); };
     var top = [], bot = [];
@@ -2015,11 +2524,11 @@ if (typeof module !== 'undefined') module.exports = MN;
       var a = w0 + g.lo * wk / 12, b = w0 + g.hi * wk / 12;
       return '<div><span class="meta">Semana ' + wk + '</span><b>' + fmtKg(Math.round(Math.min(a, b) * 10) / 10) + ' a ' + fmtKg(Math.round(Math.max(a, b) * 10) / 10) + '</b></div>';
     }).join('');
-    return '<div class="dx-res"><div class="card-k">Tu proyección a 12 semanas</div><div class="goal-range">' +
+    return '<section class="dx-sec"><h3>Tu ritmo saludable</h3><div class="goal-range">' +
       (d.objetivo === 'def' ? signedKg(g.hi) + ' a ' + signedKg(g.lo) : signedKg(g.lo) + ' a ' + signedKg(g.hi)) + '</div>' + svg + '<div class="pj-steps">' + steps + '</div>' +
       '<p class="meta" style="margin:0">Si cumples el plan 5 de cada 7 días. Cada cuerpo va a su ritmo y no es una promesa: es la referencia con la que tu coach ajusta. Si empiezas esta semana, tu semana 12 acaba el ' + end + '.</p>' +
       (g.weeksNeeded ? '<p class="meta" style="margin:0">Tu meta de ' + fmtKg(g.meta) + ' está a unas ' + g.weeksNeeded + ' semanas a un ritmo saludable' + (g.weeksNeeded > 12 ? ': estas 12 semanas son la primera etapa.' : '.') + '</p>' : '') +
-      g.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</div>';
+      g.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
   }
   // Lo que gana con el plan: dinero, tiempo, acompañamiento y su porqué. Cifras con fuente o calculadas con su menú.
   function dxGains(d, plan) {
@@ -2030,59 +2539,337 @@ if (typeof module !== 'undefined') module.exports = MN;
     }
     if (plan) cards.push(['Precio real', eur(plan.precio / 84) + ' al día', 'El plan ' + plan.nombre + ' son ' + eur2(plan.precio) + ' € por 12 semanas' + (plan.precio / 84 < 1.5 ? ', menos que un café al día' : '') + '.' + (c ? ' Tu compra de la semana con este menú: unos ' + eur(c.week) + '.' : '')]);
     cards.push(['Tiempo y cabeza', 'Cero decisiones', 'Menú de 7 días' + (d.tiempo === 'poco' ? ' con platos de 20 minutos' : '') + ' y lista de la compra por secciones hechos para ti. Una compra a la semana y sabes qué comer cada día.']);
-    cards.push(['Constancia', 'No vas por tu cuenta', 'Cada domingo te pesas y ves tu avance' + (plan && plan.id !== 'esencial' ? ', y tu coach revisa contigo la semana por WhatsApp' : '') + '. La constancia es lo que cambia el resultado, no la fuerza de voluntad.']);
-    var why = d.motivo ? '<div class="why"><span class="card-k">Tu porqué</span><p>«' + esc(d.motivo) + '»</p><span class="meta">Lo tendrás presente en tu app cada semana.</span></div>' : '';
-    return '<div class="dx-res"><div class="card-k">Lo que ganas con el plan</div>' + why + '<div class="gains">' + cards.map(function (x) {
-      return '<div class="gain"><span class="meta">' + x[0] + '</span><b>' + esc(x[1]) + '</b><p class="meta">' + esc(x[2]) + '</p></div>';
-    }).join('') + '</div>' +
-      '<div class="vs"><div><span class="card-k">Por tu cuenta</span><ul><li>Pensar cada día qué comer</li><li>Calorías a ojo</li><li>Nadie te pregunta cómo vas</li><li>Empezar de cero cada lunes</li></ul></div>' +
-      '<div class="vs-yes"><span class="card-k">Con MetaNutrición</span><ul><li>Menú y compra resueltos</li><li>Tus ' + n0(MN.calc(d).kcal) + ' kcal ya repartidas</li><li>Revisión cada domingo</li><li>Un plan de 12 semanas que sigue aunque falles un día</li></ul></div></div></div>';
+    cards.push(['Constancia', 'No vas por tu cuenta', 'Cada domingo haces tu check-in y ves tu avance' + (plan && plan.id !== 'esencial' ? ', y tu coach lo lee y te responde por WhatsApp' : '') + '. La constancia es lo que cambia el resultado, no la fuerza de voluntad.']);
+    return '<section class="dx-sec"><h3>Lo que ganas con el plan</h3><dl class="gains">' + cards.map(function (x) {
+      return '<div class="gain"><dt>' + x[0] + '</dt><dd><b>' + esc(x[1]) + '</b><span class="meta">' + esc(x[2]) + '</span></dd></div>';
+    }).join('') + '</dl>' +
+      '<div class="vs"><div><span class="vs-h">Por tu cuenta</span><ul><li>Pensar cada día qué comer</li><li>Calorías a ojo</li><li>Nadie te pregunta cómo vas</li><li>Empezar de cero cada lunes</li></ul></div>' +
+      '<div class="vs-yes"><span class="vs-h">Con MetaNutrición</span><ul><li>Menú y compra resueltos</li><li>Tus ' + n0(MN.calc(d).kcal) + ' kcal ya repartidas</li><li>Revisión cada domingo</li><li>Un plan de 12 semanas que sigue aunque falles un día</li></ul></div></div></section>';
   }
+  // Lo que le ha frenado: se nombra y se responde con lo que hace el programa, sin culpas.
+  function dxObstacles(d) {
+    var list = FRENA_OPTS.filter(function (o) { return d.frena.indexOf(o[0]) >= 0; });
+    if (!list.length) return '';
+    var first = list.length === 1 && list[0][0] === 'primera';
+    return '<section class="dx-sec"><h3>' + (first ? 'Empiezas con ventaja' : 'Lo que te ha frenado no es falta de voluntad') + '</h3>' +
+      (first ? '' : '<p class="lead">Es que nadie te dio un sistema pensado para tu vida real. Esto es lo que cambia:</p>') +
+      '<dl class="obst">' + list.map(function (o) { return '<div><dt>' + esc(o[1]) + '</dt><dd>' + esc(o[2]) + '</dd></div>'; }).join('') + '</dl></section>';
+  }
+  // Su yo de la semana 12: fecha real, cómo se quiere sentir y su porqué, con sus palabras.
+  function dxFuture(d) {
+    var feel = SIENTO_OPTS.filter(function (o) { return d.siento.indexOf(o[0]) >= 0; }).map(function (o) { return o[1]; });
+    return '<section class="dx-sec future"><h3>Tu semana 12 es el ' + dxDate(84) + '</h3>' +
+      '<p class="lead">Si empiezas esta semana, ese día quieres llegar así:</p>' +
+      (feel.length ? '<ul class="feel">' + feel.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') +
+      (d.motivo ? '<blockquote class="why">«' + esc(d.motivo) + '»<span class="meta">Tu porqué. Lo verás en tu app cada semana.</span></blockquote>' : '') + '</section>';
+  }
+  // Nota del coach: la primera semana concreta, con sus datos. Plantilla que Juan puede ajustar.
+  function dxCoachNote(d, t, tr) {
+    var c = CONFIG.coach || {}, first = esc(d.nombre.split(' ')[0]), coach = esc((c.nombre || 'Tu coach').split(' ')[0]);
+    var food = d.dieta !== 'omni' ? 'tu alimentación ' + d.dieta : d.excl.length ? 'tus alergias' : 'lo que te gusta';
+    return '<section class="dx-sec letter"><h3>Una nota de ' + coach + '</h3>' +
+      '<p>' + first + ', he visto tu diagnóstico. Si empezamos juntos, tu primera semana será así:</p><ol>' +
+      '<li>Comer tus ' + n0(t.kcal) + ' kcal en ' + d.comidas + ' comidas, con un menú que ya tiene en cuenta ' + food + (d.tiempo === 'poco' ? ' y tu poco tiempo para cocinar' : '') + '.</li>' +
+      '<li>' + (tr.start ? 'Empezar con 2 días de fuerza' : tr.sessions.length + ' días de fuerza') + ' ' + (tr.lugar === 'casa' ? 'en casa' : 'en el gimnasio') + ' y ' + tr.steps + ' pasos al día.</li>' +
+      '<li>El domingo, tu primer check-in en la app: peso, cintura y cómo te has sentido. Con eso vemos qué ajustar.</li></ol>' +
+      '<p>No hace falta hacerlo perfecto. Hace falta hacerlo la mayoría de los días.</p><p class="sign">' + esc(c.nombre || '') + '</p></section>';
+  }
+  // Microcompromiso antes de ver el precio: cuántos días de cada 7 va a cumplir.
+  function dxCommit(d) {
+    var v = +d.compromiso || 0, msg = {3: 'Bien: empezamos con 3 y lo vamos subiendo. Lo importante es que sea real.', 4: 'Cuatro días es un buen punto de partida. Lo subimos cuando lo tengas dominado.',
+      5: 'Cinco de siete es justo el ritmo de tu proyección.', 6: 'Seis días: ambicioso y posible. Si un día fallas, el plan sigue.', 7: 'Siete días. Recuerda: si un día fallas, no se empieza de cero.'}[v];
+    return '<section class="dx-sec commit" id="dxCommit"><h3>Antes de elegir: ¿cuántos días de cada 7 te comprometes a cumplir tu menú?</h3>' +
+      '<p class="meta">Sé realista. Tu coach ajusta el plan a lo que puedas mantener.</p><div class="commit-row" role="radiogroup" aria-label="Días de compromiso">' +
+      [3, 4, 5, 6, 7].map(function (n) { return '<button class="commit-b" data-commit="' + n + '" role="radio" aria-checked="' + (v === n) + '"><b>' + n + '</b><span>días</span></button>'; }).join('') + '</div>' +
+      (msg ? '<p class="commit-msg">' + msg + '</p>' : '') + '</section>';
+  }
+  function dxPlanMsg(d, plan) {
+    return 'Hola, he hecho el diagnóstico de MetaNutrición. Soy ' + d.nombre + ', ' + d.edad + ' años. Quiero ' + {def: 'perder grasa', man: 'mantenerme y mejorar', vol: 'ganar músculo'}[d.objetivo] +
+      (d.motivo ? ' («' + d.motivo + '»)' : '') + (d.compromiso ? '. Me comprometo a ' + d.compromiso + ' días de cada 7' : '') + '. Me interesa el plan ' + (plan ? plan.nombre + ' (' + eur2(plan.precio) + ' €)' : 'de 12 semanas') + '.' + (dxSource() ? ' Vengo de ' + dxSource() + '.' : '') + '\n\nCódigo para mi coach: ' + dxCode(d);
+  }
+  function waLink(msg) { return 'https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(msg); }
+  // Fase 1 (final del TOFU): su resultado.
   function dxResult(d) {
     var first = esc(d.nombre.split(' ')[0]);
-    if (MN.healthBlock(d)) return '<h2>' + first + ', tu caso necesita un profesional sanitario</h2><p class="meta">Por la información de salud que has marcado, este programa orientativo no es para ti. Te recomendamos acudir a un dietista-nutricionista colegiado o a tu médico.</p>' +
-      '<button class="btn small" data-dx="restart">Volver a empezar</button>';
-    var t = MN.calc(d), g = MN.goalPlan(d), tr = MN.training(d);
-    var plan0 = planById(state.dx.plan);
-    var h = '<div class="card-k">Tu punto de partida</div><h2>' + first + ', esto es lo que necesitas</h2>' +
-      '<div class="kpis"><div><div class="kcal">' + n0(t.kcal) + '<small>kcal al día</small></div></div>' +
-      macro('Proteína', t.p, t.p * 4 / t.kcal) + macro('Carbohidratos', t.c, t.c * 4 / t.kcal) + macro('Grasas', t.f, t.f * 9 / t.kcal) + '</div>' +
+    if (MN.healthBlock(d)) return '<div class="dx-sec"><h2>' + first + ', tu caso necesita un profesional sanitario</h2><p class="meta" style="margin:0">Por la información de salud que has marcado, este programa orientativo no es para ti. Te recomendamos acudir a un dietista-nutricionista colegiado o a tu médico.</p>' +
+      '<button class="btn small" data-dx="restart">Volver a empezar</button></div>';
+    var t = MN.calc(d), g = MN.goalPlan(d), tr = MN.training(d), plan = planById(state.dx.plan);
+    // El código se guarda solo en este dispositivo: con él se abre el área privada después de pagar.
+    lsSet(DXSTORE, JSON.stringify({code: dxCode(d), nombre: d.nombre, plan: plan ? plan.id : '', src: srcTag(), at: todayISO()}));
+    return '<header class="res-head"><h2>' + first + ', este es tu punto de partida</h2>' +
+      '<div class="res-kcal"><span class="num" data-count="' + Math.round(t.kcal) + '">' + n0(t.kcal) + '</span><span class="unit">kcal al día para ' + {def: 'perder grasa', man: 'mantenerte y mejorar', vol: 'ganar músculo'}[d.objetivo] + '</span></div>' +
+      '<div class="kpis">' + macro('Proteína', t.p, t.p * 4 / t.kcal) + macro('Carbohidratos', t.c, t.c * 4 / t.kcal) + macro('Grasas', t.f, t.f * 9 / t.kcal) + '</div></header>' +
       dxEnergy(t, d) + dxProjection(d, g) +
-      '<div class="dx-res"><div class="card-k">Tu entreno</div><p style="margin:0">' + (tr.start ? 'Empezar con 2 días' : tr.sessions.length + ' días') + ' de fuerza ' + (tr.lugar === 'casa' ? 'en casa' : 'en el gimnasio') + ': ' +
-      tr.sessions.map(function (x) { return x.name.toLowerCase() + ' ' + x.focus.toLowerCase(); }).join(', ') + '. Y ' + tr.steps + ' pasos al día.</p></div>' +
-      dxGains(d, plan0);
-    var plan = planById(state.dx.plan), code = dxCode(d);
-    // El código se guarda solo en este dispositivo para el paso final después de pagar (#gracias).
-    lsSet(DXSTORE, JSON.stringify({code: code, nombre: d.nombre, plan: plan ? plan.id : '', src: srcTag(), at: todayISO()}));
-    var msg = 'Hola, he hecho el diagnóstico de MetaNutrición. Soy ' + d.nombre + ', ' + d.edad + ' años. Quiero ' + {def: 'perder grasa', man: 'mantenerme y mejorar', vol: 'ganar músculo'}[d.objetivo] +
-      (d.motivo ? ' («' + d.motivo + '»)' : '') + '. Me interesa el plan ' + (plan ? plan.nombre + ' (' + eur2(plan.precio) + ' €)' : 'de 12 semanas') + '.' + (dxSource() ? ' Vengo de ' + dxSource() + '.' : '') + '\n\nCódigo para mi coach: ' + code;
-    var wa = 'https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(msg), pay = plan ? payUrl(plan) : '';
-    h += offerBlock(plan);
-    h += pay ? '<a class="btn primary" href="' + esc(pay) + '" rel="noopener">Pagar ' + eur2(plan.precio) + ' € y empezar</a>' +
-        '<p class="meta pay-note">Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay. Precio final con IVA. Nunca vemos los datos de tu tarjeta.</p>' +
-        '<a class="btn small" target="_blank" rel="noopener" href="' + wa + '">Tengo dudas: hablar antes con mi coach</a>'
-      : '<a class="btn primary" target="_blank" rel="noopener" href="' + wa + '">Quiero el plan ' + esc(plan ? plan.nombre : '') + ': hablar con mi coach</a>';
-    h +=
-      '<p class="meta" style="margin:0">Estimación orientativa para adultos sanos. No sustituye el consejo de un profesional sanitario.</p>' +
-      '<button class="btn small" data-dx="restart">Volver a empezar</button>';
+      '<section class="dx-sec"><h3>Tu entreno</h3><p style="margin:0">' + (tr.start ? 'Empezar con 2 días' : tr.sessions.length + ' días') + ' de fuerza ' + (tr.lugar === 'casa' ? 'en casa' : 'en el gimnasio') + ': ' +
+      tr.sessions.map(function (x) { return x.name.toLowerCase() + ' ' + x.focus.toLowerCase(); }).join(', ') + '. Y ' + tr.steps + ' pasos al día.</p></section>' +
+      '<p class="meta fine">Estimación orientativa para adultos sanos. No sustituye el consejo de un profesional sanitario.</p>' +
+      dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" data-dx="next">Cómo lo vas a conseguir' + ICON.arrow + '</button>');
+  }
+  // Fase 2 (MOFU): el vídeo y el método, antes del precio.
+  function dxMethod(d) {
+    var t = MN.calc(d), tr = MN.training(d), plan = planById(state.dx.plan);
+    return '<h2>' + esc(d.nombre.split(' ')[0]) + ', así lo vamos a conseguir</h2><p class="lead">Mira el vídeo: en pocos minutos ves cómo funciona el programa por dentro y por qué esta vez es distinto.</p>' +
+      vslBlock() + dxObstacles(d) + dxFuture(d) + dxCoachNote(d, t, tr) + dxGains(d, plan) +
+      dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" data-dx="next">Ver mi plan y precio' + ICON.arrow + '</button>');
+  }
+  function guaranteeBlock() {
+    return CONFIG.garantiaDias ? '<section class="dx-sec guarantee"><span class="seal">' + ICON.shield + '</span><p><b>Garantía de ' + CONFIG.garantiaDias + ' días.</b> <span class="meta">Si no te convence, me escribes y te devuelvo el dinero. Sin preguntas.</span></p></section>' : '';
+  }
+  function faqBlock() {
+    var q = [
+      ['¿Cómo entro después de pagar?', sbOn() ? 'Al momento. Al terminar el pago entras directamente en tu área privada, sin contraseñas ni esperas. En otro móvil entras con tu email y un código de 6 cifras.' : 'Tu coach te envía tu enlace personal por WhatsApp en menos de ' + (+CONFIG.entregaHoras || 24) + ' horas.'],
+      ['¿Se renueva solo?', 'No. Es un pago único por 12 semanas. Al final lo revisamos juntos y decides si sigues.'],
+      ['¿Y si no tengo tiempo para cocinar?', 'Platos de 20 minutos entre semana y una sesión de cocina el domingo que te deja tres días hechos.'],
+      ['¿Es una dieta?', 'No. Es un programa de hábitos para adultos sanos, sin alimentos prohibidos. No sustituye a un dietista-nutricionista ni a tu médico.']];
+    if (CONFIG.garantiaDias) q.push(['¿Y si no me convence?', 'Tienes ' + CONFIG.garantiaDias + ' días de garantía: me escribes y te devuelvo el dinero.']);
+    return '<section class="dx-sec faq"><h3>Preguntas antes de empezar</h3>' + q.map(function (x) { return '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</section>';
+  }
+  // Fase 3 (BOFU): compromiso, oferta, garantía y pago.
+  function dxOffer(d) {
+    var plan = planById(state.dx.plan), pay = plan ? payUrl(plan) : '', wa = waLink(dxPlanMsg(d, plan));
+    var h = '<h2>Tu plan para las próximas 12 semanas</h2>' + dxCommit(d);
+    if (!d.compromiso) return h + '<p class="meta">Elige tus días y verás tu plan y su precio.</p>' +
+      dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" id="toCommit">Elige tus días para seguir</button>');
+    h += offerBlock(plan) +
+      (pay ? '<p class="meta pay-note">' + ICON.lock + 'Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay. Precio final con IVA. Nunca vemos los datos de tu tarjeta.' + (sbOn() ? ' Acceso inmediato a tu área privada.' : '') + '</p>' : '') +
+      guaranteeBlock() + faqBlock() +
+      '<p class="meta fine">Estimación orientativa para adultos sanos. No sustituye el consejo de un profesional sanitario.</p>';
+    var sum = plan ? '<div class="dock-sum"><b>' + eur2(plan.precio) + ' €</b><span>' + esc(plan.nombre) + ' · 12 semanas</span></div>' : '';
+    h += dock(sum + (pay ? '<a class="btn primary" href="' + esc(pay) + '" rel="noopener">' + (CONFIG.demo ? 'Pagar 0 € (prueba)' : 'Pagar y empezar') + ICON.arrow + '</a>'
+      : '<a class="btn primary" target="_blank" rel="noopener" href="' + wa + '">Quiero el plan ' + esc(plan ? plan.nombre : '') + '</a>'));
     return h;
   }
-  // Página de confirmación tras pagar en Stripe. No da acceso: el acceso lo envía el coach al ver el pago en Stripe.
-  function thanksView() {
-    var s0 = null; try { s0 = JSON.parse(lsGet(DXSTORE) || 'null'); } catch (e) {}
-    var plan = s0 ? planById(s0.plan) : null, hrs = +CONFIG.entregaHoras || 24;
-    var msg = 'Hola, acabo de pagar ' + (plan ? 'el plan ' + plan.nombre : 'el programa de MetaNutrición') + '. ' +
-      (s0 && s0.nombre ? 'Soy ' + s0.nombre + '. ' : 'Mi nombre es: ') + (s0 && s0.code ? '\n\nCódigo para mi coach: ' + s0.code : '\n\n(Si hiciste el diagnóstico en otro móvil, cuéntame tus datos y lo preparo.)');
-    return '<div class="panel landing"><div class="card-k">Pago completado</div><h2>¡Gracias! Ya tienes tu plaza</h2>' +
-      '<p class="meta">Último paso: envía tu diagnóstico a tu coach por WhatsApp. Con él prepara tu plan y te manda tu enlace personal en menos de ' + hrs + ' horas.</p>' +
-      '<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(msg) + '">Enviar mi diagnóstico a mi coach</a>' +
-      '<p class="meta pay-note">Recibirás el recibo de Stripe en tu email. Garantía de ' + (CONFIG.garantiaDias || 7) + ' días: si no te convence, te devuelvo el dinero.</p>' + coachCard() + '</div>';
+  // Solo en la demo (CONFIG.demo): pago simulado de 0 €. No se abre Stripe ni se cobra nada.
+  function demoPayView() {
+    var m = location.hash.match(/^#pago-demo-([a-z]+)/), plan = planById(m ? m[1] : '');
+    return '<div class="dx act"><h2>Pago de prueba</h2><p class="lead">Esto es la demo: no se cobra nada. En la app publicada, este botón abre la página de pago de Stripe con tu marca.</p>' +
+      '<div class="act-card"><dl class="obst"><div><dt>Plan</dt><dd>' + esc(plan.nombre) + ' · 12 semanas</dd></div><div><dt>Total de la prueba</dt><dd><b>0,00 €</b> (precio real: ' + eur2(plan.precio) + ' €)</dd></div></dl>' +
+      '<button class="btn primary big" id="demoPayOk">Confirmar pago de prueba de 0 €</button></div><a class="btn ghost" href="#diagnostico-ig">Volver al diagnóstico</a></div>';
   }
-  // Coach: rellena el formulario con el código MN1 que envía el cliente.
-  function dxImport(txt) {
-    var m = String(txt || '').match(/MN1\.([\w\-]+)/), o;
-    try { o = JSON.parse(new TextDecoder().decode(unb64u(m[1]))); } catch (e) { return false; }
-    if (!o || typeof o !== 'object') return false;
+  function dxSaved() { try { return JSON.parse(lsGet(DXSTORE) || 'null'); } catch (e) { return null; } }
+  function coachDxBox(paid) {
+    var s0 = dxSaved(), plan = s0 ? planById(s0.plan) : null;
+    var msg = 'Hola, ' + (paid ? 'acabo de pagar ' + (plan ? 'el plan ' + plan.nombre : 'el programa de MetaNutrición') + '. ' : '') + (s0 && s0.nombre ? 'Soy ' + s0.nombre + '. ' : 'Mi nombre es: ') +
+      (s0 && s0.code ? '\n\nCódigo para mi coach: ' + s0.code : '\n\n(Si hiciste el diagnóstico en otro móvil, cuéntame tus datos y lo preparo.)');
+    return '<a class="btn ghost" target="_blank" rel="noopener" href="' + waLink(msg) + '">Enviar mi diagnóstico a mi coach por WhatsApp</a>';
+  }
+  // Página de confirmación tras pagar en Stripe cuando el acceso automático no está configurado: el acceso lo envía el coach.
+  function thanksView() {
+    var hrs = +CONFIG.entregaHoras || 24;
+    return '<div class="dx act"><div class="act-card"><div class="act-ok">' + ICON.check + '</div><h2>¡Gracias! Ya tienes tu plaza</h2>' +
+      '<p class="lead">Último paso: envía tu diagnóstico a tu coach por WhatsApp. Con él prepara tu plan y te manda tu enlace personal en menos de ' + hrs + ' horas.</p>' +
+      coachDxBox(true).replace('btn ghost', 'btn primary big') +
+      '<p class="meta pay-note">Recibirás el recibo de Stripe en tu email. Garantía de ' + (CONFIG.garantiaDias || 7) + ' días: si no te convence, te devuelvo el dinero.</p></div>' + coachCard() + '</div>';
+  }
+
+  /* ---------- Acceso automático después de pagar (Supabase) ----------
+     1. Stripe avisa a la función «stripe-webhook», que guarda el pago en la tabla «accesos» (email, plan, fechas). Ningún dato de salud.
+     2. La persona escribe aquí su email y recibe un código (o un enlace) de Supabase Auth.
+     3. La función «acceso» comprueba que ese email tiene un pago activo y devuelve un acceso firmado con la clave del servidor.
+     4. La app verifica la firma con CONFIG.accessPublicKey y abre el área privada con el diagnóstico guardado en este móvil. */
+  var SESSTORE = 'metanutricion-sesion';
+  function sbOn() { var s = CONFIG.supabase || {}; return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(s.url || '') && !!s.key && !!CONFIG.accessPublicKey && !!window.fetch; }
+  function sbFetch(path, body, tok, method) {
+    var hd = {'apikey': CONFIG.supabase.key, 'Content-Type': 'application/json'}; if (tok) hd.Authorization = 'Bearer ' + tok;
+    return fetch(CONFIG.supabase.url.replace(/\/$/, '') + path, {method: method || 'POST', headers: hd, body: JSON.stringify(body || {}), credentials: 'omit', cache: 'no-store'})
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j = j && typeof j === 'object' ? j : {}; j._status = r.status; return j; }); });
+  }
+  function sbSendCode(email) { return sbFetch('/auth/v1/otp?redirect_to=' + encodeURIComponent(baseUrl()), {email: email, create_user: true}); }
+  function sbVerify(email, code) { return sbFetch('/auth/v1/verify', {type: 'email', email: email, token: code}); }
+  function sbRefresh(rt) { return sbFetch('/auth/v1/token?grant_type=refresh_token', {refresh_token: rt}); }
+  function sbAccess(at) { return sbFetch('/functions/v1/acceso', {}, at); }
+  function sbLogin(email, pw) { return sbFetch('/auth/v1/token?grant_type=password', {email: email, password: pw}); }
+  function sbSetPass(at, pw) { return sbFetch('/auth/v1/user', {password: pw}, at, 'PUT'); }
+  // Recién pagado: crea su usuario (email del pago + contraseña) con la referencia del pago de Stripe.
+  function sbCreatePass(cs, pw) { return sbFetch('/functions/v1/acceso', {session: cs, password: pw}); }
+  // Demo sin Supabase: simula el servidor para ver las pantallas reales sin cobrar ni crear usuarios.
+  function demoAct() { return CONFIG.demo && !sbOn(); }
+  function demoEnter() {
+    var d = localDx() || EXAMPLE; state.d = d;
+    return makeToken(12).then(function (tok) { state.act = null; lsSet(CLIENTSTORE, tok); return enterClient(tok, false); }).then(function () { window.scrollTo(0, 0); });
+  }
+  // Vuelta de Stripe con el id del pago (?s=cs_...): basta para entrar sin escribir nada. Se guarda aparte para comprobar el acceso más adelante.
+  var PAYSTORE = 'metanutricion-pago';
+  function sbClaim(cs) { return sbFetch('/functions/v1/acceso', {session: cs}); }
+  function stripeSession() { var m = (location.search || '').match(/[?&](?:s|session_id)=(cs_(?:live|test)_[A-Za-z0-9]{10,200})/); return m ? m[1] : ''; }
+  function cleanUrl() { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  function sbSaveSession(s) { if (s && s.refresh_token) lsSet(SESSTORE, JSON.stringify({rt: s.refresh_token})); }
+  // Vuelta desde el enlace del email: Supabase deja la sesión en el #. Se lee y se borra de la barra de direcciones.
+  function sbHashSession() {
+    var h = location.hash || ''; if (!/(^|&|#)(access_token|error_description)=/.test(h)) return null;
+    var q = {}; h.replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { try { q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} } });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    return q;
+  }
+  var ACT_ERR = {
+    sin_pago: 'No encontramos ningún pago con este email. Si pagaste con otro, prueba con ese. Si no, escríbeme por WhatsApp y lo miro.',
+    reembolsado: 'Este pago se devolvió, así que el acceso está cerrado. Escríbeme si crees que es un error.',
+    disputa: 'Hay una reclamación abierta sobre este pago y el acceso está en pausa. Escríbeme por WhatsApp.',
+    anulado: 'Este acceso está desactivado. Escríbeme por WhatsApp.',
+    caducado: 'Tus 12 semanas han terminado. Escríbeme para renovar.'
+  };
+  function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function pwField(id, label, auto) {
+    return '<label class="f">' + label + '<span class="pw"><input type="password" id="' + id + '" autocomplete="' + auto + '" minlength="8" maxlength="72" placeholder="Mínimo 8 caracteres">' +
+      '<button type="button" class="pw-eye" data-eye="' + id + '" aria-label="Mostrar contraseña">Ver</button></span></label>';
+  }
+  function activateView() {
+    var a = state.act || (state.act = {stage: 'login', email: '', err: '', from: 'entrar'}), paid = a.from === 'gracias';
+    var h = '<div class="dx act fwd">', err = '<p class="err" role="alert">' + esc(a.err || '') + '</p>';
+    var busy = function (id, txt) { return '<button class="btn primary big' + (a.busy ? ' is-busy' : '') + '" id="' + id + '"' + (a.busy ? ' disabled' : '') + '>' + (a.busy ? esc(a.msg || 'Un momento') : txt) + '</button>'; };
+    if (a.claim) return h + '<div class="act-card act-claim"><div class="act-ok">' + ICON.check + '</div><h2>Pago completado</h2>' +
+      '<p class="lead">' + esc(a.msg || 'Preparando tu área privada') + '…</p><ol class="act-steps"><li class="done">Pago con Stripe</li><li class="on">Activando tu acceso</li><li>Tu contraseña</li></ol>' +
+      '<div class="act-bar" aria-hidden="true"><i></i></div></div></div>';
+    // 1. Recién pagado: su acceso ya está activo; crea la contraseña para entrar desde cualquier dispositivo.
+    if (a.stage === 'pass') return h + '<div class="act-card"><div class="act-ok">' + ICON.check + '</div><h2>Tu acceso está activo</h2>' +
+      '<p class="lead">Crea tu contraseña para entrar desde cualquier móvil u ordenador.</p>' +
+      '<ol class="act-steps"><li class="done">Pago con Stripe</li><li class="done">Acceso activado</li><li class="on">Tu contraseña</li></ol>' +
+      '<label class="f">Email<input type="email" id="actEmail" value="' + esc(a.email) + '" readonly autocomplete="username"></label>' +
+      pwField('actPass', 'Crea tu contraseña', 'new-password') + busy('actCreate', 'Crear contraseña y entrar') + err +
+      '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actSkip">Ahora no, entrar ya</button></p></div></div>';
+    // 2. Nueva contraseña tras entrar con un código (la olvidó o no la creó).
+    if (a.stage === 'newpass') return h + '<div class="act-card"><h2>Elige tu nueva contraseña</h2><p class="lead">La usarás para entrar con <b>' + esc(a.email) + '</b>.</p>' +
+      pwField('actPass', 'Nueva contraseña', 'new-password') + busy('actNewPass', 'Guardar y entrar') + err + '</div></div>';
+    // 3. Entrar: email y contraseña.
+    if (a.stage === 'login') return h + '<h2>Entra en tu área privada</h2><p class="lead">Con el email con el que pagaste y tu contraseña.</p><div class="act-card">' +
+      '<label class="f">Email<input type="email" id="actEmail" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(a.email) + '" placeholder="tu@email.com"></label>' +
+      pwField('actPass', 'Contraseña', 'current-password') + busy('actLogin', 'Entrar') + err +
+      '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actForgot">¿Olvidaste tu contraseña o aún no la tienes?</button></p></div></div>';
+    // 4. Código por email (recuperar contraseña, o si el acceso automático no pudo abrirse).
+    h += paid ? '<div class="act-ok">' + ICON.check + '</div><h2>Pago completado. Activa tu área privada</h2><p class="lead">Escribe el email que pusiste al pagar: te llega un código y entras al momento.</p>'
+      : '<h2>' + (a.reset ? 'Recupera tu acceso' : 'Entra con un código') + '</h2><p class="lead">Escribe el email con el que pagaste. Te enviamos un código de 6 cifras' + (a.reset ? ' y después eliges tu contraseña.' : '.') + '</p>';
+    h += '<div class="act-card">';
+    if (a.stage === 'email') h += '<label class="f">Email<input type="email" id="actEmail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(a.email) + '" placeholder="tu@email.com"></label>' +
+      '<button class="btn primary big' + (a.sending ? ' is-busy' : '') + '" id="actSend">' + ICON.mail + 'Enviarme el código</button>';
+    else h += (a.email ? '<p style="margin:0">Te hemos enviado un código a <b>' + esc(a.email) + '</b>. Si no lo ves, mira en spam o en promociones.</p>' +
+        '<label class="f">Código del email<input type="text" id="actCode" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="······"></label>' : '') +
+      '<button class="btn primary big' + (a.stage === 'busy' ? ' is-busy' : '') + '" id="actVerify">' + (a.stage === 'busy' ? esc(a.msg || 'Comprobando') : 'Continuar') + '</button>' +
+      (a.email ? '<p class="meta" style="margin:0"><button class="opt-btn" id="actRestart">Cambiar email o pedir otro código</button></p>' : '');
+    h += err + (paid ? '' : '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actToLogin">Volver a entrar con contraseña</button></p>') + '</div>';
+    return h + '</div>';
+  }
+  function pwVal() { return (($('actPass') || {}).value || ''); }
+  function pwBad(pw) { return pw.length < 8 ? 'La contraseña necesita al menos 8 caracteres.' : pw.length > 72 ? 'La contraseña es demasiado larga.' : ''; }
+  function actLogin() {
+    var a = state.act, em = (($('actEmail') || {}).value || '').trim().toLowerCase(), pw = pwVal();
+    a.email = em;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { a.err = 'Revisa el email: parece incompleto.'; render(); return; }
+    if (!pw) { a.err = 'Escribe tu contraseña.'; render(); if ($('actPass')) $('actPass').focus(); return; }
+    a.busy = true; a.msg = 'Entrando'; a.err = ''; render();
+    if (demoAct()) { wait(900).then(demoEnter); return; }
+    sbLogin(em, pw).then(function (s) {
+      if (!s.access_token) { a.busy = false; a.err = s._status === 429 ? 'Demasiados intentos. Espera un minuto.' : 'Email o contraseña incorrectos. Si no recuerdas la contraseña, pide un código.'; render(); return; }
+      sbSaveSession(s); a.busy = false; return activate(s.access_token, 0);
+    }).catch(function () { a.busy = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actCreate() {
+    var a = state.act, pw = pwVal(), bad = pwBad(pw);
+    if (bad) { a.err = bad; render(); if ($('actPass')) $('actPass').focus(); return; }
+    a.busy = true; a.msg = 'Creando tu acceso'; a.err = ''; render();
+    if (demoAct()) { wait(900).then(demoEnter); return; }
+    sbCreatePass(a.cs, pw).then(function (r) {
+      if (!r.ok) { a.busy = false; a.err = 'No hemos podido guardar la contraseña. Puedes entrar ya y crearla después con «¿Olvidaste tu contraseña?».'; render(); return; }
+      return sbLogin(a.email, pw).then(function (s) { if (s.access_token) sbSaveSession(s); }).catch(function () {}).then(function () { return useAccess(a.pending); });
+    }).catch(function () { a.busy = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actNewPass() {
+    var a = state.act, pw = pwVal(), bad = pwBad(pw);
+    if (bad) { a.err = bad; render(); return; }
+    a.busy = true; a.msg = 'Guardando'; a.err = ''; render();
+    sbSetPass(a.at, pw).then(function (r) {
+      a.busy = false;
+      if (r._status >= 300) { a.err = r._status === 422 ? 'Elige una contraseña distinta y más segura.' : 'No hemos podido guardarla. Inténtalo en un minuto.'; render(); return; }
+      return activate(a.at, 0);
+    }).catch(function () { a.busy = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actSend() {
+    var a = state.act, em = (($('actEmail') || {}).value || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { a.email = em; a.err = 'Revisa el email: parece incompleto.'; render(); return; }
+    a.email = em; a.err = ''; a.sending = true; render();
+    if (demoAct()) { wait(700).then(function () { a.sending = false; a.stage = 'code'; render(); }); return; }
+    sbSendCode(em).then(function (r) {
+      a.sending = false;
+      if (r._status >= 200 && r._status < 300) { a.stage = 'code'; render(); if ($('actCode')) $('actCode').focus(); return; }
+      a.err = r._status === 429 ? 'Has pedido varios códigos seguidos. Espera un minuto y vuelve a intentarlo.' : 'No hemos podido enviar el código. Revisa el email o inténtalo en un minuto.'; render();
+    }).catch(function () { a.sending = false; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function actVerify() {
+    var a = state.act, code = (($('actCode') || {}).value || '').replace(/\D/g, '');
+    if (code.length < 6) { a.err = 'Escribe el código que te ha llegado por email (6 cifras o más).'; render(); return; }
+    a.stage = 'busy'; a.msg = 'Comprobando el código'; a.err = ''; render();
+    if (demoAct()) { wait(700).then(function () { if (a.reset) { a.stage = 'newpass'; render(); } else demoEnter(); }); return; }
+    sbVerify(a.email, code).then(function (s) {
+      if (!s.access_token) { a.stage = 'code'; a.err = 'Ese código no es válido o ha caducado. Pide uno nuevo.'; render(); return; }
+      sbSaveSession(s);
+      if (a.reset) { a.stage = 'newpass'; a.at = s.access_token; a.err = ''; render(); if ($('actPass')) $('actPass').focus(); return; }
+      return activate(s.access_token, 0);
+    }).catch(function () { a.stage = 'code'; a.err = 'Sin conexión. Revisa tu internet y vuelve a intentarlo.'; render(); });
+  }
+  function useAccess(r) {
+    return verifyToken(r.token).then(function (p) {
+      if (!p) throw new Error('firma');
+      state.act = null; lsSet(CLIENTSTORE, r.token); cleanUrl();
+      return enterClient(r.token, false).then(function () { window.scrollTo(0, 0); });
+    });
+  }
+  // Recién pagado: entra con el id del pago de Stripe, sin email ni código. Si el aviso de Stripe aún no ha llegado, espera unos segundos.
+  function claim(cs, tries) {
+    var a = state.act; a.claim = true; a.msg = tries > 1 ? 'Confirmando tu pago con Stripe' : 'Preparando tu área privada'; render();
+    return sbClaim(cs).then(function (r) {
+      if (r.token) {
+        lsSet(PAYSTORE, cs);
+        return verifyToken(r.token).then(function (p) {
+          if (!p) throw new Error('firma');
+          lsSet(CLIENTSTORE, r.token); a.claim = false; a.stage = 'pass'; a.email = r.email || ''; a.cs = cs; a.pending = r; a.err = ''; render();
+        });
+      }
+      if (r.estado === 'sin_pago' && tries < 10) return wait(2500).then(function () { return claim(cs, tries + 1); });
+      a.claim = false; a.stage = 'email'; a.email = r.email || '';
+      a.err = r.estado === 'sin_pago' ? 'Tu pago se está confirmando. Escribe el email con el que pagaste y te mandamos un código para entrar.' : (ACT_ERR[r.estado] || 'No hemos podido abrir tu acceso automáticamente. Escribe tu email y te mandamos un código.');
+      render();
+    }).catch(function () { a.claim = false; a.stage = 'email'; a.err = 'Sin conexión. Revisa tu internet: cuando vuelva, escribe tu email y te mandamos un código.'; render(); });
+  }
+  // Pide el acceso firmado. Si el aviso de Stripe aún no ha llegado (segundos), lo reintenta unas veces.
+  function activate(at, tries) {
+    var a = state.act || (state.act = {stage: 'busy', email: '', from: 'entrar'});
+    a.stage = 'busy'; a.msg = tries ? 'Esperando la confirmación del pago' : 'Abriendo tu área privada'; a.err = ''; render();
+    return sbAccess(at).then(function (r) {
+      if (r.token) return useAccess(r);
+      if (r.estado === 'sin_pago' && tries < 5) return wait(3000).then(function () { return activate(at, tries + 1); });
+      a.stage = 'login'; a.err = ACT_ERR[r.estado] || 'No hemos podido abrir tu acceso. Inténtalo en un minuto o escríbeme por WhatsApp.'; render();
+    }).catch(function () { a.stage = 'login'; a.err = 'No hemos podido comprobar tu acceso. Revisa tu conexión e inténtalo de nuevo.'; render(); });
+  }
+  // Al abrir la app con un acceso automático, se comprueba en segundo plano si sigue activo (devolución, anulación o renovación).
+  function revalidate() {
+    if (!sbOn() || navigator.onLine === false) return;
+    var s = null; try { s = JSON.parse(lsGet(SESSTORE) || 'null'); } catch (e) {}
+    var cs = lsGet(PAYSTORE);
+    var check = function (r) {
+      if (r.token) { verifyToken(r.token).then(function (p) { if (p) lsSet(CLIENTSTORE, r.token); }); return; }
+      if (/^(reembolsado|disputa|anulado)$/.test(r.estado || '') && state.mode === 'client' && !state.preview) { lsSet(CLIENTSTORE, ''); state.mode = 'revoked'; render(); }
+    };
+    if (s && s.rt) sbRefresh(s.rt).then(function (n) { if (!n.access_token) return; sbSaveSession(n); return sbAccess(n.access_token).then(check); }).catch(function () {});
+    else if (cs) sbClaim(cs).then(check).catch(function () {});
+  }
+  // Diagnóstico guardado en este móvil (código MN1): con él se prepara el plan del acceso automático.
+  function mn1Decode(txt) {
+    var m = String(txt || '').slice(0, 6000).match(/MN1\.([\w\-]+)/), o;
+    if (!m) return null;
+    try { o = JSON.parse(new TextDecoder().decode(unb64u(m[1]))); } catch (e) { return null; }
+    var d = cleanD(o); return d && !validate(d) ? d : null;
+  }
+  function localDx() { var s0 = dxSaved(); return s0 && s0.code ? mn1Decode(s0.code) : null; }
+  function needDxView() {
+    return '<div class="dx act fwd"><div class="act-ok">' + ICON.check + '</div><h2>Tu acceso está activo. Falta tu diagnóstico en este móvil</h2>' +
+      '<p class="lead">Para preparar tu menú necesito tus datos. Se quedan en este dispositivo. Son 2 minutos.</p>' +
+      '<button class="btn primary big" id="needDxGo">Hacer mi diagnóstico</button>' +
+      '<details class="access"><summary>Tengo mi código MN1 de otro móvil</summary><div style="display:grid;gap:8px;margin-top:8px"><textarea id="mn1In" placeholder="Pega aquí el mensaje con tu código MN1"></textarea>' +
+      '<div class="data-row"><button class="btn small" id="mn1Btn">Usar este código</button><span class="err" id="mn1Err"></span></div></div></details></div>';
+  }
+  // Limpia unos datos de cliente que llegan de fuera (código MN1 o ficha pegada): solo valores conocidos, números y textos cortos.
+  // Así un mensaje manipulado no puede inyectar código en la app del coach ni en los enlaces firmados.
+  function cleanD(o) {
+    if (!o || typeof o !== 'object') return null;
     var str = function (x, n) { return typeof x === 'string' ? x.slice(0, n) : ''; }, nb = function (x) { var v = parseFloat(x); return isFinite(v) ? v : ''; };
     var pick = function (x, opts, def) { return opts.indexOf(String(x)) >= 0 ? String(x) : def; };
     var d = {nombre: str(o.nombre, 60), sexo: pick(o.sexo, ['m','h'], 'm'), edad: nb(o.edad), altura: nb(o.altura), peso: nb(o.peso),
@@ -2090,8 +2877,24 @@ if (typeof module !== 'undefined') module.exports = MN;
       comidas: pick(o.comidas, ['3','4','5'], '4'), dieta: pick(o.dieta, ['omni','vegetariana','vegana'], 'omni'),
       excl: (Array.isArray(o.excl) ? o.excl : []).filter(function (x) { return EXCL_OPTS.some(function (e) { return e[0] === x; }); }),
       noGusta: str(o.noGusta, 140), meta: nb(o.meta), entreno: pick(o.entreno, ['0','2','3','4','5','6'], '3'), lugar: pick(o.lugar, ['gym','casa'], 'gym'), tiempo: pick(o.tiempo, ['normal','poco'], 'normal'),
-      motivo: str(o.motivo, 140), salud: [], consent: true};
-    fillForm(d);
+      motivo: str(o.motivo, 140), salud: [], consent: true,
+      frena: (Array.isArray(o.frena) ? o.frena : []).filter(function (x) { return FRENA_OPTS.some(function (e) { return e[0] === x; }); }).slice(0, 7),
+      siento: (Array.isArray(o.siento) ? o.siento : []).filter(function (x) { return SIENTO_OPTS.some(function (e) { return e[0] === x; }); }).slice(0, 5),
+      compromiso: [3, 4, 5, 6, 7].indexOf(+o.compromiso) >= 0 ? +o.compromiso : ''};
+    d.actividad = parseFloat(d.actividad); d.comidas = parseInt(d.comidas, 10); d.entreno = parseInt(d.entreno, 10);
+    return d;
+  }
+  function weekOk(w) {
+    return Array.isArray(w) && w.length === 7 && w.every(function (day) {
+      return Array.isArray(day) && day.length <= 6 && day.every(function (id) { return !id || (typeof id === 'string' && !!MN.byId(id)); });
+    });
+  }
+  // Coach: rellena el formulario con el código MN1 que envía el cliente.
+  function dxImport(txt) {
+    var m = String(txt || '').slice(0, 6000).match(/MN1\.([\w\-]+)/), o;
+    try { o = JSON.parse(new TextDecoder().decode(unb64u(m[1]))); } catch (e) { return false; }
+    var d = cleanD(o); if (!d) return false;
+    fillForm(d); state.dxExtra = {frena: d.frena, siento: d.siento, compromiso: d.compromiso};
     return true;
   }
 
@@ -2136,30 +2939,41 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (/^\d{4}-\d{2}-\d{2}$/.test(last) && last > t) return last;
     lsSet(SEENSTORE, t); return t;
   }
+  // Vale un enlace firmado por el coach (v1, con datos y menú) o un acceso automático firmado por el servidor (v2, solo plan y fechas).
   function verifyToken(token) {
-    var pub = CONFIG.coachPublicKey || (coachKey && coachKey.pub);
-    var parts = String(token).split('.');
-    if (!pub || parts.length !== 2 || !subtle) return Promise.resolve(null);
-    return subtle.importKey('jwk', pubJwk(pub), ALG, false, ['verify']).then(function (key) {
-      return subtle.verify(SIG, key, unb64u(parts[1]), new TextEncoder().encode(parts[0]));
-    }).then(function (ok) {
-      if (!ok) return null;
-      return JSON.parse(new TextDecoder().decode(unb64u(parts[0])));
-    }).catch(function () { return null; });
+    var parts = String(token).split('.'), pubs = [CONFIG.coachPublicKey || (coachKey && coachKey.pub), CONFIG.accessPublicKey].filter(Boolean);
+    if (!pubs.length || parts.length !== 2 || !subtle) return Promise.resolve(null);
+    var tryKey = function (i) {
+      if (i >= pubs.length) return null;
+      return subtle.importKey('jwk', pubJwk(pubs[i]), ALG, false, ['verify']).then(function (key) {
+        return subtle.verify(SIG, key, unb64u(parts[1]), new TextEncoder().encode(parts[0]));
+      }).then(function (ok) {
+        if (!ok) return tryKey(i + 1);
+        var p = JSON.parse(new TextDecoder().decode(unb64u(parts[0])));
+        // Un acceso v2 solo vale con la clave del servidor; un enlace v1, con la del coach.
+        return (p.v === 2) === (pubs[i] === CONFIG.accessPublicKey) ? p : tryKey(i + 1);
+      });
+    };
+    return Promise.resolve().then(function () { return tryKey(0); }).catch(function () { return null; });
   }
   function enterClient(token, preview) {
     return verifyToken(token).then(function (p) {
       state.mode = 'client'; state.preview = !!preview; state.tab = 'menu'; state.day = 0; state.open = -1;
       if (!p) { state.mode = 'invalid'; render(); return; }
-      state.client = {id: p.id, exp: p.exp, n: p.n, st: p.st || todayISO()};
+      state.client = {id: p.id, exp: p.exp, n: p.n, st: p.st || todayISO(), auto: p.v === 2};
       prog = null; state.ctab = 'hoy'; state.msub = 'semana'; state.lesson = 0; state.quiz = {}; if (!preview) state.sim = null;
       if ((CONFIG.revoked || []).indexOf(p.id) >= 0) { state.mode = 'revoked'; if (!preview && lsGet(CLIENTSTORE) === token) lsSet(CLIENTSTORE, ''); render(); return; }
       if ((preview ? todayISO() : seenToday()) > p.exp) { state.mode = 'expired'; render(); return; }
-      var d = p.d; d.salud = []; d.consent = true;
-      state.d = d;
+      // Acceso automático (v2): el servidor no conoce los datos de salud. El plan sale del diagnóstico guardado en este móvil.
+      var d = p.d || localDx();
+      if (!d) { state.mode = 'needdx'; state.pendingToken = token; if (!preview) lsSet(CLIENTSTORE, token); render(); return; }
+      d.salud = []; d.consent = true;
+      state.d = d; if (!state.client.n) state.client.n = d.nombre;
       var own = null; if (!preview) { try { own = JSON.parse(lsGet(CLIENTSTORE + '-' + p.id) || 'null'); } catch (e) {} lsSet(CLIENTSTORE, token); }
+      if (!own && !p.w) { own = MN.pickWeek(d); if (!preview) lsSet(CLIENTSTORE + '-' + p.id, JSON.stringify(own)); }
       state.week = own || p.w; state.day = (new Date().getDay() + 6) % 7;
       render();
+      if (p.v === 2 && !preview) revalidate();
     });
   }
   function baseUrl() { return CONFIG.appUrl || location.href.split('#')[0].split('?')[0]; }
@@ -2171,7 +2985,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   function parseISO(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(s, n) { var d = parseISO(s); d.setDate(d.getDate() + n); return todayISO(d); }
   function loadProg() {
-    var empty = {w: {}, waist: {}, water: {}, done: {}, lessons: {}, reto: {}, train: {}};
+    var empty = {w: {}, waist: {}, water: {}, done: {}, lessons: {}, reto: {}, train: {}, ci: {}};
     if (state.preview) { prog = prog && prog._preview ? prog : Object.assign(empty, {_preview: true}); return; }
     try { prog = Object.assign(empty, JSON.parse(lsGet(PROGSTORE + state.client.id) || '{}')); } catch (e) { prog = empty; }
   }
@@ -2200,13 +3014,13 @@ if (typeof module !== 'undefined') module.exports = MN;
     var waterDays = Object.keys(prog.water).filter(function (k) { return prog.water[k] >= waterGoal(); }).length;
     var goalOk = state.d.objetivo === 'def' ? diff <= -2 : state.d.objetivo === 'vol' ? diff >= 1 : Math.abs(diff) <= 1 && ws.length >= 4;
     return [
-      ['🚀', 'Primer paso', 'Tu primer día cumplido', Object.keys(prog.done).length > 0],
-      ['🔥', 'Racha de 7', '7 días seguidos cumpliendo', streak() >= 7],
-      ['💧', 'Bien hidratado', 'Objetivo de agua 5 días', waterDays >= 5],
-      ['📚', 'Aprendiz', '4 lecciones completadas', lessonsRead >= 4],
-      ['🏆', 'Retador', '4 retos semanales', retos >= 4],
-      ['📉', state.d.objetivo === 'vol' ? '+1 kg' : state.d.objetivo === 'def' ? '−2 kg' : 'Estable', 'Tu objetivo de peso en marcha', goalOk],
-      ['🎓', 'Graduado', 'Las 12 lecciones', lessonsRead >= PROGRAM.weeks]
+      ['step', 'Primer paso', 'Tu primer día cumplido', Object.keys(prog.done).some(function (k) { return prog.done[k] > 0; })],
+      ['flame', 'Racha de 7', '7 días seguidos cumpliendo', streak() >= 7],
+      ['drop', 'Bien hidratado', 'Objetivo de agua 5 días', waterDays >= 5],
+      ['book', 'Aprendiz', '4 lecciones completadas', lessonsRead >= 4],
+      ['target', 'Retador', '4 retos semanales', retos >= 4],
+      ['trend', state.d.objetivo === 'vol' ? '+1 kg' : state.d.objetivo === 'def' ? '−2 kg' : 'Estable', 'Tu objetivo de peso en marcha', goalOk],
+      ['cap', 'Graduado', 'Las 12 lecciones', lessonsRead >= PROGRAM.weeks]
     ];
   }
   function fmtKg(x) { return x.toLocaleString('es-ES', {maximumFractionDigits: 1}) + ' kg'; }
@@ -2272,10 +3086,11 @@ if (typeof module !== 'undefined') module.exports = MN;
     var ds = weekDates(n); if (!ds.length) return null;
     var tr = MN.training(state.d), trainDays = ds.filter(function (x) { return tr.sessions.some(function (s) { return s.day === (parseISO(x).getDay() + 6) % 7; }); });
     var pct = function (arr, f) { return arr.length ? arr.filter(f).length / arr.length : 1; };
-    var score = 0.40 * pct(ds, function (x) { return prog.done[x]; }) +
+    var menu = ds.length ? ds.reduce(function (s, x) { return s + (+prog.done[x] || 0); }, 0) / ds.length : 1;
+    var score = 0.40 * menu +
       0.20 * (trainDays.length ? pct(trainDays, function (x) { return (prog.train || {})[x]; }) : 1) +
       0.15 * pct(ds, function (x) { return (prog.water[x] || 0) >= waterGoal(); }) +
-      0.10 * (prog.lessons[n] && prog.lessons[n].read ? 1 : 0) + 0.05 * (prog.reto[n] ? 1 : 0) + 0.10 * (prog.w[n] != null ? 1 : 0);
+      0.10 * (prog.lessons[n] && prog.lessons[n].read ? 1 : 0) + 0.05 * (prog.reto[n] ? 1 : 0) + 0.10 * (prog.ci[n] || prog.w[n] != null ? 1 : 0);
     return Math.round(score * 100);
   }
   function adherenceAvg(wk) {
@@ -2305,8 +3120,9 @@ if (typeof module !== 'undefined') module.exports = MN;
     }
     h += '<header class="app-head"><div><div class="hello">Hola, ' + esc(d.nombre.split(' ')[0]) + '</div>' +
       '<div class="meta">Semana <b>' + wk + '</b> de ' + PROGRAM.weeks + ' · ' + MN.GOAL_NAME[d.objetivo] + ' · ' + n0(plan.t.kcal) + ' kcal</div></div>' +
-      '<div class="streak" title="Días seguidos cumpliendo"><span class="flame">🔥</span><b>' + streak() + '</b></div></header>' +
+      '<div class="streak" title="Días seguidos cumpliendo">' + ICON.flame + '<b>' + streak() + '</b></div></header>' +
       '<div class="wk-bar" aria-hidden="true"><i style="width:' + (wk / PROGRAM.weeks * 100).toFixed(0) + '%"></i></div>';
+    if (state.ci && ciPending(wk)) return h + ciView(wk);
     if (tab === 'hoy') h += todayView(plan, wk);
     if (tab === 'menu') {
       var sub = state.msub || 'semana';
@@ -2331,33 +3147,107 @@ if (typeof module !== 'undefined') module.exports = MN;
     var dayIdx = (new Date().getDay() + 6) % 7, day = plan.days[dayIdx];
     var meals = day.meals.filter(function (m) { return m.recipe; });
     var mins = meals.reduce(function (s2, m) { return s2 + (m.recipe.min || 20); }, 0);
-    var done = !!prog.done[t];
-    // Orden de Hoy: lo de cada día (menú, entreno, agua) arriba; lo semanal, en una sola tarjeta abajo.
+    var mv = prog.done[t], pend = ciPending(wk), r = wk - 1, ci = prog.ci[r];
+    // Orden de Hoy: check-in pendiente arriba; luego lo de cada día (menú, entreno, agua); lo semanal, en una sola lista abajo.
     var h = '<div class="cards">';
+    if (pend) h += '<article class="panel card wide ci-due"><h3 class="card-t">' + (isSunday() ? 'Es domingo: toca tu check-in' : 'Tienes pendiente tu check-in') + '</h3>' +
+      '<p class="meta">Un minuto: peso, cintura y cómo ha ido tu semana ' + r + '. Con esto tu coach ve tu avance y se desbloquea la lección de esta semana.</p>' +
+      '<button class="btn primary" id="ciOpen">Hacer mi check-in</button></article>';
+    else if (ci && !ci.sent) h += '<article class="panel card wide ci-due"><h3 class="card-t">Envía tu check-in a tu coach</h3><p class="meta">Lo tienes guardado. Falta mandarlo por WhatsApp para que lo vea.</p>' + ciSendLink(r) + '</article>';
     if (dayIdx === 6 || dayIdx === 2) h += prepCard(plan, dayIdx === 6 ? 0 : 3, dayIdx === 6 ? 2 : 4, true);
-    h += '<article class="panel card wide"><div class="today-head"><div><div class="card-k">Hoy · ' + day.name + '</div><div class="card-t">Tu menú</div></div><span class="time-chip">≈ ' + mins + ' min de cocina</span></div>' +
+    h += '<article class="panel card wide"><div class="today-head"><div><h3 class="card-t">Tu menú de hoy</h3><p class="meta">' + day.name + ' · unos ' + mins + ' min de cocina</p></div></div>' +
       '<div class="today-meals">' + meals.map(function (m) {
         return '<details class="tm"><summary><span class="meta">' + m.slot + ' · ' + (m.recipe.min || 20) + ' min</span>' + esc(m.recipe.n) + '</summary><ul class="items">' + m.items.map(itemLi).join('') + '</ul>' + stepsBlock(m.recipe) + '</details>'; }).join('') + '</div>' +
-      '<button class="btn ' + (done ? 'small done-btn' : 'primary') + '" id="toggleDone">' + (done ? '✓ Hoy he cumplido' : 'He cumplido mi menú hoy') + '</button></article>';
+      '<div class="menu-log"><span class="meta">¿Cómo ha ido tu menú hoy?</span><div class="seg3" role="group" aria-label="Menú de hoy">' +
+      [[1, 'Cumplido'], [0.5, 'A medias'], [0, 'No']].map(function (o) { return '<button class="seg3-b" data-menu="' + o[0] + '" aria-pressed="' + (mv === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div></article>';
     h += trainingToday();
     var goal = waterGoal(), wn = prog.water[t] || 0;
-    h += '<article class="panel card"><div class="today-head"><div><div class="card-k">Agua</div><div class="card-t">' + wn + ' de ' + goal + ' vasos</div></div>' +
+    h += '<article class="panel card"><div class="today-head"><div><h3 class="card-t">Agua</h3><p class="meta">' + wn + ' de ' + goal + ' vasos</p></div>' +
       '<div class="data-row" style="margin:0"><button class="btn small" data-water="-1" aria-label="Quitar un vaso">−</button><button class="btn primary small" data-water="1">+ 1 vaso</button></div></div>' +
       '<div class="glasses">' + Array.from({length: goal}, function (_, i) { return '<span class="glass' + (i < wn ? ' full' : '') + '"></span>'; }).join('') + '</div>' +
       '<a class="linkish" download="agua-metanutricion.ics" href="' + icsHref() + '">Recordatorios en mi calendario</a></article>';
-    // Tu semana: lección, reto, pesaje y constancia en una sola lista.
-    var has = prog.w[wk] != null, adh = adherence(wk);
-    var weigh = has ? '<span class="ok">✓ ' + fmtKg(prog.w[wk]) + '</span>' :
-      (isSunday() ? '<span class="data-row" style="margin:0"><input type="number" id="kgIn" step="0.1" min="35" max="250" inputmode="decimal" placeholder="kg" style="width:90px"><button class="btn primary small" id="saveKg">Guardar</button></span>' :
-       '<span class="meta">El domingo</span>');
-    h += '<article class="panel card wide"><div class="card-k">Tu semana ' + wk + ' de ' + PROGRAM.weeks + '</div><ul class="week-list">' +
-      '<li><span><span class="emo-s" aria-hidden="true">' + L.e + '</span> Lección: ' + esc(L.t) + '</span><button class="btn ' + (read ? 'small' : 'primary small') + '" data-lesson="' + wk + '">' + (read ? '✓ Repasar' : 'Empezar · 3 min') + '</button></li>' +
+    // Tu semana: lección, reto, check-in y constancia en una sola lista.
+    var adh = adherence(wk);
+    var ciRow = wk < 2 ? '<span class="meta">El domingo</span>' : pend ? '<button class="btn primary small" id="ciOpen">Hacer · 1 min</button>' :
+      ci && ci.sent ? '<span class="ok">' + ICON.check + ' Enviado</span>' : ciSendLink(r, true);
+    h += '<article class="panel card wide"><h3 class="card-t">Tu semana ' + wk + ' de ' + PROGRAM.weeks + '</h3><ul class="week-list">' +
+      '<li><span>Lección: ' + esc(L.t) + '</span>' + (pend ? '<span class="meta">Tras tu check-in</span>' : '<button class="btn ' + (read ? 'small' : 'primary small') + '" data-lesson="' + wk + '">' + (read ? 'Repasar' : 'Empezar · 3 min') + '</button>') + '</li>' +
       '<li><label class="reto"><input type="checkbox" id="retoChk"' + (prog.reto[wk] ? ' checked' : '') + '><span>Reto: ' + esc(L.reto) + '</span></label></li>' +
-      '<li><span>Pesaje semanal</span>' + weigh + '</li>' +
+      '<li><span>' + (wk < 2 ? 'Primer check-in' : 'Check-in de la semana ' + r) + '</span>' + ciRow + '</li>' +
       '<li><span>Constancia de la semana</span><b class="' + (adh >= 80 ? 'ok' : '') + '">' + (adh == null ? 0 : adh) + ' %</b></li></ul></article>';
-    if (dayIdx === CONFIG.freeDay || dayIdx === CONFIG.freeDay - 1) h += '<article class="panel card free-card"><div class="card-k">Fin de semana</div><div class="card-t">Tu comida libre casera</div><button class="btn small" data-goto="libre">Elegir receta</button></article>';
+    if (dayIdx === CONFIG.freeDay || dayIdx === CONFIG.freeDay - 1) h += '<article class="panel card free-card"><h3 class="card-t">Tu comida libre casera</h3><p class="meta">Este fin de semana</p><button class="btn small" data-goto="libre">Elegir receta</button></article>';
     h += '</div>';
     return h;
+  }
+
+  /* ---------- Check-in semanal obligatorio: los datos que el coach necesita para hacer el seguimiento ---------- */
+  // Obligatorio cada domingo (o en cuanto abra la app si se le pasó): desbloquea la lección de la semana.
+  var CI_SCALES = [['ha', 'Hambre entre comidas', ['Nada', 'Poca', 'Normal', 'Bastante', 'Mucha']],
+                   ['en', 'Energía durante el día', ['Muy baja', 'Baja', 'Normal', 'Buena', 'Muy buena']],
+                   ['su', 'Cómo has dormido', ['Muy mal', 'Mal', 'Normal', 'Bien', 'Muy bien']],
+                   ['es', 'Estrés', ['Nada', 'Poco', 'Normal', 'Bastante', 'Mucho']]];
+  var PASOS_OPTS = [[1, 'Menos de 5.000'], [2, '5.000 a 8.000'], [3, '8.000 a 10.000'], [4, 'Más de 10.000']];
+  var DIF_OPTS = [['ninguna', 'Ninguna'], ['tiempo', 'Falta de tiempo'], ['fuera', 'Comidas fuera'], ['antojos', 'Antojos'], ['hambre', 'Hambre'], ['animo', 'Ánimo o estrés'], ['evento', 'Viaje o celebración'], ['salud', 'Enfermedad o lesión']];
+  function ciPending(wk) { return wk >= 2 && !prog.ci[wk - 1]; }
+  // Lo que la app ya sabe de la semana por los toques diarios: menú, entrenos y agua.
+  function weekStats(n) {
+    var ds = weekDates(n), tr = MN.training(state.d), plan = tr.start ? 2 : tr.sessions.length;
+    var cnt = function (f) { return ds.filter(f).length; };
+    return {s: cnt(function (x) { return prog.done[x] === 1; }), m: cnt(function (x) { return prog.done[x] === 0.5; }), x: cnt(function (x) { return prog.done[x] === 0; }),
+      tr: [Math.min(7, cnt(function (x) { return (prog.train || {})[x]; })), plan], ag: cnt(function (x) { return (prog.water[x] || 0) >= waterGoal(); }), dias: ds.length};
+  }
+  function ciView(wk) {
+    var r = wk - 1, f = state.ciDraft || (state.ciDraft = {}), st = weekStats(r);
+    var scale = function (k, label, opts) {
+      return '<div class="f-group"><div class="f-lab">' + label + '</div><div class="scale" role="radiogroup" aria-label="' + label + '">' + opts.map(function (o, i) {
+        return '<button class="scale-b" data-ci="' + k + ':' + (i + 1) + '" role="radio" aria-checked="' + (f[k] === i + 1) + '">' + o + '</button>'; }).join('') + '</div></div>';
+    };
+    return '<div class="panel ci"><button class="opt-btn" id="ciBack">← Volver</button><h2>Check-in de tu semana ' + r + '</h2>' +
+      '<p class="lead">Un minuto. Con esto tu coach ve tu avance y ajusta tu plan. Todo es obligatorio salvo la nota.</p>' +
+      '<p class="ci-auto">Esta semana has registrado: menú cumplido <b>' + st.s + (st.s === 1 ? ' día' : ' días') + '</b>' + (st.m ? ' y <b>' + st.m + '</b> a medias' : '') + ' · entrenos <b>' + st.tr[0] + ' de ' + st.tr[1] + '</b> · agua completa <b>' + st.ag + (st.ag === 1 ? ' día' : ' días') + '</b>.</p>' +
+      '<div class="row"><label class="f">Peso de hoy en ayunas (kg)<input type="number" id="ciKg" step="0.1" min="35" max="250" inputmode="decimal" value="' + esc(f.kg || '') + '"></label>' +
+      '<label class="f">Cintura a la altura del ombligo (cm)<input type="number" id="ciCm" step="0.5" min="40" max="200" inputmode="decimal" value="' + esc(f.cm || '') + '"></label></div>' +
+      CI_SCALES.map(function (s) { return scale(s[0], s[1], s[2]); }).join('') +
+      '<div class="f-group"><div class="f-lab">Pasos al día, de media</div><div class="scale" role="radiogroup" aria-label="Pasos">' + PASOS_OPTS.map(function (o) {
+        return '<button class="scale-b" data-ci="pa:' + o[0] + '" role="radio" aria-checked="' + (f.pa === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="f-group"><div class="f-lab">Lo que más te ha costado</div><div class="scale wrap" role="radiogroup" aria-label="Lo que más te ha costado">' + DIF_OPTS.map(function (o) {
+        return '<button class="scale-b" data-ci="di:' + o[0] + '" role="radio" aria-checked="' + (f.di === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
+      '<label class="f">Algo que quieras contar a tu coach (opcional)<textarea id="ciNo" maxlength="280" rows="3">' + esc(f.no || '') + '</textarea></label>' +
+      '<div class="err" role="alert" id="ciErr">' + esc(state.ciErr || '') + '</div><button class="btn primary big" id="ciSave">Guardar mi check-in</button></div>';
+  }
+  function ciRead() {
+    var f = state.ciDraft || (state.ciDraft = {});
+    if ($('ciKg')) f.kg = $('ciKg').value; if ($('ciCm')) f.cm = $('ciCm').value; if ($('ciNo')) f.no = $('ciNo').value.slice(0, 280);
+    return f;
+  }
+  function ciSave(wk) {
+    var f = ciRead(), r = wk - 1, num = function (v) { return parseFloat(String(v || '').replace(',', '.')); };
+    var kg = num(f.kg), cm = num(f.cm), err = '';
+    if (!(kg >= 35 && kg <= 250)) err = 'Escribe tu peso de hoy en kilos.';
+    else if (!(cm >= 40 && cm <= 200)) err = 'Escribe tu cintura en centímetros.';
+    else if (CI_SCALES.some(function (s) { return !f[s[0]]; })) err = 'Responde las cuatro preguntas de cómo te has sentido.';
+    else if (!f.pa) err = 'Elige tus pasos al día.';
+    else if (!f.di) err = 'Elige lo que más te ha costado (o «Ninguna»).';
+    state.ciErr = err;
+    if (err) { render(); return; }
+    var st = weekStats(r);
+    prog.ci[r] = {f: todayISO(), kg: kg, cm: cm, ha: f.ha, en: f.en, su: f.su, es: f.es, pa: f.pa, di: f.di, no: (f.no || '').trim(), s: st.s, m: st.m, x: st.x, tr: st.tr, ag: st.ag, sent: 0};
+    prog.ci[r].adh = adherence(r) || 0;
+    prog.w[wk] = kg; prog.waist[wk] = cm; saveProg();
+    state.ci = false; state.ciDraft = null; state.ciErr = ''; render(); window.scrollTo(0, 0);
+  }
+  // Código MN2: el check-in en un texto que el coach pega en su panel de seguimiento. Sin datos de salud del diagnóstico.
+  function ciCode(r) {
+    var c = prog.ci[r], d = state.d, o = {v: 1, id: state.client.id, n: d.nombre, o: d.objetivo, p0: d.peso, wk: r};
+    ['f', 'kg', 'cm', 'ha', 'en', 'su', 'es', 'pa', 'di', 'no', 's', 'm', 'x', 'tr', 'ag', 'adh'].forEach(function (k) { o[k] = c[k]; });
+    return 'MN2.' + b64u(new TextEncoder().encode(JSON.stringify(o)));
+  }
+  function ciSendLink(r, small) {
+    var c = prog.ci[r], lab = function (opts, v) { return (opts.filter(function (o) { return o[0] === v; })[0] || ['', ''])[1]; };
+    var txt = 'Check-in de ' + state.d.nombre + ', semana ' + r + ' de 12:\n· Peso ' + dec(c.kg) + ' kg · cintura ' + dec(c.cm) + ' cm\n· Menú cumplido ' + c.s + (c.s === 1 ? ' día' : ' días') + (c.m ? ' (+' + c.m + ' a medias)' : '') + ' · entrenos ' + c.tr[0] + ' de ' + c.tr[1] + ' · agua ' + c.ag + ' días\n' +
+      '· Hambre ' + c.ha + '/5 · energía ' + c.en + '/5 · sueño ' + c.su + '/5 · estrés ' + c.es + '/5\n· Pasos: ' + lab(PASOS_OPTS, c.pa) + ' · lo que más costó: ' + lab(DIF_OPTS, c.di).toLowerCase() +
+      (c.no ? '\n· Nota: ' + c.no : '') + '\n\nCódigo de seguimiento: ' + ciCode(r);
+    return '<a class="btn ' + (small ? 'primary small' : 'primary') + '" data-cisent="' + r + '" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar a mi coach por WhatsApp</a>';
   }
   // Tarjeta «Cocina una vez, come 3 días».
   function prepCard(plan, from, to, compact) {
@@ -2381,15 +3271,15 @@ if (typeof module !== 'undefined') module.exports = MN;
   function learnView(wk) {
     if (state.lesson) return lessonView(state.lesson, wk);
     return '<div class="lessons">' + PROGRAM.lessons.map(function (L, i) {
-      var n = i + 1, open = n <= wk, r = prog.lessons[n];
-      return '<button class="panel lesson-row" ' + (open ? 'data-lesson="' + n + '"' : 'disabled') + '><span class="ln">' + (r && r.read ? '✓' : n) + '</span>' +
-        '<span><b>' + esc(L.t) + '</b><br><span class="meta">' + (open ? (r && r.read ? 'Completada' + (r.score != null ? ' · ' + r.score + '/3' : '') : 'Disponible') : '🔒 Se desbloquea en la semana ' + n) + '</span></span><span class="emo-s" aria-hidden="true">' + L.e + '</span></button>';
+      var n = i + 1, open = n <= wk && !(n === wk && ciPending(wk)), r = prog.lessons[n];
+      return '<button class="panel lesson-row" ' + (open ? 'data-lesson="' + n + '"' : 'disabled') + '><span class="ln">' + (r && r.read ? ICON.check : n) + '</span>' +
+        '<span><b>' + esc(L.t) + '</b><br><span class="meta">' + (open ? (r && r.read ? 'Completada' + (r.score != null ? ' · ' + r.score + '/3' : '') : 'Disponible') : n <= wk ? 'Se desbloquea con tu check-in del domingo' : 'Se desbloquea en la semana ' + n) + '</span></span>' + (open ? '' : ICON.lock) + '</button>';
     }).join('') + '</div>';
   }
   function lessonView(n, wk) {
     var L = PROGRAM.lessons[n - 1], r = prog.lessons[n] || {}, ans = state.quiz || {};
     var h = '<div class="panel lesson"><button class="opt-btn" id="lessonBack">← Todas las lecciones</button>' +
-      '<div class="card-k">Semana ' + n + '</div><h2><span aria-hidden="true">' + L.e + '</span> ' + esc(L.t) + '</h2><ol class="lpoints">' + L.p.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' +
+      '<div class="card-k">Semana ' + n + '</div><h2>' + esc(L.t) + '</h2><ol class="lpoints">' + L.p.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' +
       '<div class="card-k">Comprueba lo aprendido</div>';
     L.q.forEach(function (q, qi) {
       h += '<div class="quiz"><div class="qq">' + esc(q[0]) + '</div><div class="qopts">' + q[1].map(function (o, oi) {
@@ -2434,7 +3324,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   function progressView(plan, wk) {
     var ws = weights(), last = ws.length ? ws[ws.length - 1].kg : state.d.peso, diff = last - state.d.peso;
     var lessonsRead = Object.keys(prog.lessons).filter(function (k) { return prog.lessons[k].read; }).length;
-    var retos = Object.keys(prog.reto).filter(function (k) { return prog.reto[k]; }).length, days = Object.keys(prog.done).length;
+    var retos = Object.keys(prog.reto).filter(function (k) { return prog.reto[k]; }).length, days = Object.keys(prog.done).filter(function (k) { return prog.done[k] === 1; }).length;
     var h = '<div class="cards"><article class="panel card wide"><div class="card-k">Tu peso</div><div class="kgrow"><div><div class="kcal" style="font-size:36px">' + fmtKg(last) + '</div><span class="meta">Inicio ' + fmtKg(state.d.peso) + '</span></div>' +
       (ws.length ? '<div class="delta ' + (diff === 0 ? '' : (diff < 0) === (state.d.objetivo !== 'vol') ? 'ok' : 'off') + '">' + (diff > 0 ? '+' : diff < 0 ? '−' : '') + fmtKg(Math.abs(diff)) + '</div>' : '') + '</div>' + weightChart(ws) + '</article>';
     h += '<article class="panel card"><div class="card-k">Cintura (cm)</div><p class="meta">Mídela a la altura del ombligo, una vez a la semana.</p><div class="data-row"><input type="number" id="waistIn" step="0.5" min="40" max="200" inputmode="decimal" value="' + (prog.waist[wk] || '') + '" style="width:110px"><button class="btn small" id="saveWaist">Guardar</button></div>' +
@@ -2442,13 +3332,108 @@ if (typeof module !== 'undefined') module.exports = MN;
     h += adherenceCard(wk) + trainingCard(true);
     h += '<article class="panel card"><div class="card-k">Tu constancia</div><ul class="stats"><li><b>' + streak() + '</b> días de racha</li><li><b>' + days + '</b> días cumplidos</li><li><b>' + lessonsRead + '</b> de 12 lecciones</li><li><b>' + retos + '</b> retos superados</li></ul></article>';
     h += '<article class="panel card wide"><div class="card-k">Logros</div><div class="badges">' + badges().map(function (b) {
-      return '<div class="badge' + (b[3] ? ' on' : '') + '"><span class="bemo" aria-hidden="true">' + b[0] + '</span><b>' + esc(b[1]) + '</b><span class="meta">' + esc(b[2]) + '</span></div>'; }).join('') + '</div></article>';
+      return '<div class="badge' + (b[3] ? ' on' : '') + '"><span class="bemo">' + ICON[b[0]] + '</span><b>' + esc(b[1]) + '</b><span class="meta">' + esc(b[2]) + '</span></div>'; }).join('') + '</div></article>';
     var txt = 'Resumen de ' + state.d.nombre + ' (semana ' + wk + ' de 12): peso inicial ' + fmtKg(state.d.peso) + ', actual ' + fmtKg(last) + ' (' + (diff > 0 ? '+' : '') + dec(Math.round(diff * 10) / 10) + ' kg). ' +
       days + ' días cumplidos, ' + Object.keys(prog.train || {}).length + ' entrenos, racha de ' + streak() + ', ' + lessonsRead + ' lecciones y ' + retos + ' retos. Adherencia media ' + adherenceAvg(wk) + ' %.' +
       (state.d.meta ? ' Meta: ' + fmtKg(+state.d.meta) + '.' : '') + (Object.keys(prog.waist).length ? ' Cintura: ' + Object.keys(prog.waist).map(function (k) { return 'S' + k + ' ' + dec(prog.waist[k]); }).join(', ') + ' cm.' : '');
     h += '<article class="panel card wide"><div class="card-k">Revisión con tu coach</div><p class="meta">Envía tu resumen por WhatsApp para la revisión del trimestre o si tienes dudas.</p>' +
       '<a class="btn primary small" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar resumen por WhatsApp</a></article></div>';
     return h;
+  }
+
+  /* ---------- Coach: panel de seguimiento con los check-ins (códigos MN2) ---------- */
+  // Se guarda solo en el dispositivo del coach. Nada sale a ningún servidor.
+  var SEGSTORE = 'metanutricion-seguimiento';
+  function segLoad() { try { var o = JSON.parse(lsGet(SEGSTORE) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  // Valida un check-in que llega por WhatsApp: solo números en rango y valores conocidos. Lo que no cuadra, se descarta.
+  function cleanCI(o) {
+    if (!o || typeof o !== 'object' || o.v !== 1) return null;
+    var int = function (x, a, b) { x = +x; return Math.floor(x) === x && x >= a && x <= b ? x : null; }, num = function (x, a, b) { x = +x; return isFinite(x) && x >= a && x <= b ? Math.round(x * 10) / 10 : null; };
+    var r = {id: typeof o.id === 'string' && /^[a-z0-9]{1,12}$/.test(o.id) ? o.id : null, n: typeof o.n === 'string' ? o.n.slice(0, 60) : '',
+      o: ['def', 'man', 'vol'].indexOf(o.o) >= 0 ? o.o : 'man', p0: num(o.p0, 35, 250), wk: int(o.wk, 1, 26),
+      f: typeof o.f === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.f) ? o.f : null, kg: num(o.kg, 35, 250), cm: num(o.cm, 40, 200),
+      ha: int(o.ha, 1, 5), en: int(o.en, 1, 5), su: int(o.su, 1, 5), es: int(o.es, 1, 5), pa: int(o.pa, 1, 4),
+      di: DIF_OPTS.some(function (x) { return x[0] === o.di; }) ? o.di : 'ninguna', no: typeof o.no === 'string' ? o.no.slice(0, 280) : '',
+      s: int(o.s, 0, 7) || 0, m: int(o.m, 0, 7) || 0, x: int(o.x, 0, 7) || 0, ag: int(o.ag, 0, 7) || 0, adh: int(o.adh, 0, 100) || 0,
+      tr: Array.isArray(o.tr) ? [int(o.tr[0], 0, 7) || 0, int(o.tr[1], 0, 7) || 0] : [0, 0]};
+    return r.id && r.wk && r.f && r.kg != null && r.p0 != null ? r : null;
+  }
+  function segImport(txt) {
+    var db = segLoad(), n = 0, re = /MN2\.([\w\-]{20,4000})/g, m;
+    txt = String(txt || '').slice(0, 200000);
+    while ((m = re.exec(txt))) {
+      var o = null; try { o = cleanCI(JSON.parse(new TextDecoder().decode(unb64u(m[1])))); } catch (e) {}
+      if (!o) continue;
+      var c = db[o.id] || (db[o.id] = {n: o.n, o: o.o, p0: o.p0, rows: {}});
+      c.n = o.n; c.o = o.o; c.p0 = o.p0; c.rows[o.wk] = o; n++;
+    }
+    if (n) lsSet(SEGSTORE, JSON.stringify(db));
+    return n;
+  }
+  function segRows(c) { return Object.keys(c.rows).map(Number).sort(function (a, b) { return a - b; }).map(function (k) { return c.rows[k]; }); }
+  function daysSince(iso) { return Math.round((parseISO(todayISO()) - parseISO(iso)) / 864e5); }
+  // Avisos para el coach: qué cliente necesita atención esta semana y por qué.
+  function segFlags(c) {
+    var rows = segRows(c), last = rows[rows.length - 1], prev = rows[rows.length - 2], out = [];
+    if (!last) return out;
+    var ago = daysSince(last.f);
+    if (ago > 8) out.push(['bad', 'Sin check-in hace ' + ago + ' días']);
+    if (last.adh < 60 && (!prev || prev.adh < 60)) out.push(['bad', 'Constancia baja']);
+    if (prev) {
+      var rate = (last.kg - prev.kg) / prev.kg * 100;
+      if (c.o === 'def' && rate < -1) out.push(['warn', 'Baja más del 1 % en una semana']);
+      if (c.o === 'vol' && rate > 0.5) out.push(['warn', 'Sube más del 0,5 % en una semana']);
+      if (c.o === 'def' && rate >= 0 && last.adh >= 80) out.push(['warn', 'No baja y cumple: revisar menú']);
+    }
+    if (last.ha >= 4) out.push(['warn', 'Hambre alta']);
+    if (last.en <= 2) out.push(['warn', 'Energía baja']);
+    if (last.su <= 2) out.push(['warn', 'Duerme mal']);
+    if (last.es >= 4) out.push(['warn', 'Estrés alto']);
+    if (last.tr[1] && last.tr[0] < last.tr[1] / 2) out.push(['warn', 'Pocos entrenos']);
+    return out;
+  }
+  function segCsv(db) {
+    var head = ['cliente', 'id', 'semana', 'fecha', 'peso_kg', 'cintura_cm', 'adherencia', 'menu_cumplido', 'menu_a_medias', 'entrenos', 'entrenos_plan', 'agua_dias', 'hambre', 'energia', 'sueno', 'estres', 'pasos', 'dificultad', 'nota'];
+    var q = function (v) { v = String(v == null ? '' : v); return /[";\n]/.test(v) || /^[=+\-@]/.test(v) ? '"' + v.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"' : v; };
+    var lines = [head.join(';')];
+    Object.keys(db).forEach(function (id) { segRows(db[id]).forEach(function (r) {
+      lines.push([db[id].n, id, r.wk, r.f, dec(r.kg), dec(r.cm), r.adh, r.s, r.m, r.tr[0], r.tr[1], r.ag, r.ha, r.en, r.su, r.es, (PASOS_OPTS[r.pa - 1] || ['', ''])[1], r.di, r.no].map(q).join(';'));
+    }); });
+    return 'data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + lines.join('\r\n'));
+  }
+  function segView() {
+    var db = segLoad(), ids = Object.keys(db), h = '<div class="panel data-tools seg-panel"><h3 class="seg-title">Seguimiento de clientes</h3>' +
+      '<p class="meta" style="margin:0">Cada domingo tus clientes te envían su check-in por WhatsApp. Pega aquí los mensajes (uno o varios a la vez) y verás quién necesita atención.</p>' +
+      '<textarea id="segIn" placeholder="Pega aquí los mensajes con el código MN2"></textarea><div class="data-row"><button class="btn primary small" id="segLoad">Añadir check-ins</button><span class="meta" id="segMsg"></span></div>';
+    if (!ids.length) return h + '<p class="meta" style="margin:0">Aún no hay check-ins. Cuando pegues el primero, aquí verás peso, cintura, constancia y avisos de cada cliente.</p></div>';
+    if (state.segId && db[state.segId]) return h + '</div>' + segDetail(db[state.segId]);
+    ids.sort(function (a, b) { return segFlags(db[b]).length - segFlags(db[a]).length; });
+    h += '<div class="table-wrap"><table class="seg-table"><thead><tr><th>Cliente</th><th>Semana</th><th>Peso</th><th>Constancia</th><th>Avisos</th></tr></thead><tbody>' + ids.map(function (id) {
+      var c = db[id], rows = segRows(c), last = rows[rows.length - 1], diff = last.kg - c.p0, fl = segFlags(c);
+      return '<tr><td><button class="pname" data-seg="' + esc(id) + '">' + esc(c.n) + '</button><span class="meta"> hace ' + daysSince(last.f) + ' d</span></td><td class="num">' + last.wk + '</td>' +
+        '<td class="num">' + dec(last.kg) + ' kg <span class="meta">(' + signedKg(Math.round(diff * 10) / 10) + ')</span></td><td class="num">' + last.adh + ' %</td>' +
+        '<td>' + (fl.length ? fl.map(function (f) { return '<span class="flag ' + f[0] + '">' + esc(f[1]) + '</span>'; }).join('') : '<span class="flag ok">Todo en orden</span>') + '</td></tr>';
+    }).join('') + '</tbody></table></div>' +
+      '<div class="data-row"><a class="btn small" download="seguimiento-metanutricion.csv" href="' + segCsv(db) + '">Descargar todo en CSV (Excel)</a></div></div>';
+    return h;
+  }
+  function segDetail(c) {
+    var rows = segRows(c), fl = segFlags(c);
+    var ws = rows.map(function (r) { return {wk: r.wk, kg: r.kg}; });
+    var pts = [{wk: 0, kg: c.p0}].concat(ws), W = 320, H = 130, px = 30, py = 14, kgs = pts.map(function (p) { return p.kg; });
+    var lo = Math.floor(Math.min.apply(null, kgs) - 0.5), hi = Math.ceil(Math.max.apply(null, kgs) + 0.5);
+    var X = function (wk) { return px + wk / 12 * (W - px - 8); }, Y = function (kg) { return py + (hi - kg) / (hi - lo) * (H - py * 2); };
+    var chart = '<svg class="wchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Peso por semana"><text x="2" y="' + (Y(hi) + 4) + '" class="wlab">' + hi + '</text><text x="2" y="' + (Y(lo) + 4) + '" class="wlab">' + lo + '</text>' +
+      '<polyline class="wline" points="' + pts.map(function (p) { return X(p.wk).toFixed(1) + ',' + Y(p.kg).toFixed(1); }).join(' ') + '"/>' + pts.map(function (p) { return '<circle class="wdot" r="3" cx="' + X(p.wk).toFixed(1) + '" cy="' + Y(p.kg).toFixed(1) + '"/>'; }).join('') + '</svg>';
+    return '<div class="panel data-tools"><button class="opt-btn" id="segBack">← Todos los clientes</button><h3 class="seg-title">' + esc(c.n) + '</h3>' +
+      '<p class="meta" style="margin:0">Peso inicial ' + fmtKg(c.p0) + ' · objetivo: ' + MN.GOAL_NAME[c.o] + '</p>' +
+      (fl.length ? '<div>' + fl.map(function (f) { return '<span class="flag ' + f[0] + '">' + esc(f[1]) + '</span>'; }).join('') + '</div>' : '') + chart +
+      '<div class="table-wrap"><table class="seg-table"><thead><tr><th>Sem.</th><th>Peso</th><th>Cintura</th><th>Const.</th><th>Menú</th><th>Entreno</th><th>Hambre</th><th>Energía</th><th>Sueño</th><th>Estrés</th><th>Pasos</th><th>Le costó</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td class="num">' + r.wk + '</td><td class="num">' + dec(r.kg) + '</td><td class="num">' + dec(r.cm) + '</td><td class="num">' + r.adh + ' %</td><td class="num">' + r.s + (r.m ? '+' + r.m + '½' : '') + '/7</td><td class="num">' + r.tr[0] + '/' + r.tr[1] + '</td>' +
+          '<td class="num">' + r.ha + '</td><td class="num">' + r.en + '</td><td class="num">' + r.su + '</td><td class="num">' + r.es + '</td><td>' + esc((PASOS_OPTS[r.pa - 1] || ['', ''])[1]) + '</td><td>' + esc((DIF_OPTS.filter(function (x) { return x[0] === r.di; })[0] || ['', ''])[1]) + '</td></tr>' +
+          (r.no ? '<tr class="note-row"><td></td><td colspan="11">«' + esc(r.no) + '»</td></tr>' : '');
+      }).join('') + '</tbody></table></div><p class="meta" style="margin:0">Escalas de 1 a 5. Hambre y estrés: 5 es mucho. Energía y sueño: 5 es muy bien.</p></div>';
   }
 
   /* ---------- Acciones ---------- */
@@ -2505,10 +3490,27 @@ if (typeof module !== 'undefined') module.exports = MN;
     generate(d, false); state.tab = 'objetivo'; render();
     $('result').scrollIntoView({behavior: 'smooth', block: 'start'});
   });
+  $('result').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'actPass' || (e.target.id === 'actEmail' && state.act && /^(login|pass)$/.test(state.act.stage))) { e.preventDefault(); var st0 = state.act.stage; if (st0 === 'login') actLogin(); else if (st0 === 'pass') actCreate(); else if (st0 === 'newpass') actNewPass(); return; }
+    if (e.target.id === 'actEmail') { e.preventDefault(); actSend(); }
+    if (e.target.id === 'actCode') { e.preventDefault(); actVerify(); }
+  });
   $('result').addEventListener('input', function (e) { if (e.target.id === 'keyIn' && $('keyErr')) $('keyErr').textContent = ''; if (e.target.id === 'accessIn' && $('accessErr')) $('accessErr').textContent = ''; });
   $('result').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-cisent]');
+    if (a) { var rr = +a.dataset.cisent; if (prog && prog.ci[rr]) { prog.ci[rr].sent = 1; saveProg(); setTimeout(render, 0); } return; }
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.tab) { if (state.mode === 'client' && b.dataset.tab === 'libre') { state.ctab = 'menu'; state.msub = 'libre'; } else state.tab = b.dataset.tab; state.open = -1; render(); return; }
+    if (b.dataset.menu != null && state.mode === 'client') { var tm = todayISO(), mv = +b.dataset.menu; if (prog.done[tm] === mv) delete prog.done[tm]; else prog.done[tm] = mv; saveProg(); render(); return; }
+    if (b.id === 'ciOpen') { state.ci = true; state.ciErr = ''; render(); window.scrollTo(0, 0); return; }
+    if (b.id === 'ciBack') { ciRead(); state.ci = false; render(); return; }
+    if (b.dataset.ci) { ciRead(); var kv = b.dataset.ci.split(':'); state.ciDraft[kv[0]] = kv[0] === 'di' ? kv[1] : +kv[1]; state.ciErr = ''; render(); return; }
+    if (b.id === 'ciSave') { ciSave(progWeek()); return; }
+    if (b.id === 'segLoad') { var nn = segImport($('segIn').value); $('segIn').value = ''; state.segId = null; render(); if ($('segMsg')) $('segMsg').textContent = nn ? nn + (nn === 1 ? ' check-in añadido.' : ' check-ins añadidos.') : 'No encuentro ningún código MN2 válido.'; return; }
+    if (b.dataset.seg) { state.segId = b.dataset.seg; render(); return; }
+    if (b.id === 'segBack') { state.segId = null; render(); return; }
+    if (b.id === 'demoPayOk') { location.hash = '#gracias'; return; }
+    if (b.dataset.tab) { if (state.mode === 'client' && b.dataset.tab === 'libre') { state.ctab = 'menu'; state.msub = 'libre'; } else state.tab = b.dataset.tab; state.open = -1; render(); if (b.classList.contains('bnav-b')) window.scrollTo(0, 0); return; }
     if (b.dataset.ctab) { state.ctab = b.dataset.ctab; state.lesson = 0; state.open = -1; render(); window.scrollTo(0, 0); return; }
     if (b.dataset.msub) { state.msub = b.dataset.msub; render(); return; }
     if (b.dataset.goto) { state.ctab = 'menu'; state.msub = b.dataset.goto; render(); window.scrollTo(0, 0); return; }
@@ -2520,14 +3522,42 @@ if (typeof module !== 'undefined') module.exports = MN;
       prog.lessons[state.lesson] = {read: 1, score: sc}; saveProg(); state.lesson = 0; render(); return;
     }
     if (b.dataset.water) { var td = todayISO(); prog.water[td] = Math.max(0, (prog.water[td] || 0) + +b.dataset.water); saveProg(); render(); return; }
-    if (b.dataset.plan) { state.dx.plan = b.dataset.plan; render(); var cta = document.querySelector('.offer'); if (cta) cta.scrollIntoView({block: 'start'}); return; }
+    if (b.dataset.plan) { var y0 = window.scrollY; state.dx.plan = b.dataset.plan; render(); window.scrollTo(0, y0); return; }
+    if (b.dataset.commit) { var first = !state.dx.d.compromiso, y1 = window.scrollY; state.dx.d.compromiso = +b.dataset.commit; render(); window.scrollTo(0, y1); var cm = $('dxOffer'); if (first && cm) cm.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
+    if (b.id === 'toCommit') { var cb = $('dxCommit'); if (cb) cb.scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
+    if (b.dataset.vsl) { playVsl(b); return; }
+    if (b.id === 'actSend') { actSend(); return; }
+    if (b.id === 'actLogin') { actLogin(); return; }
+    if (b.id === 'actCreate') { actCreate(); return; }
+    if (b.id === 'actNewPass') { actNewPass(); return; }
+    if (b.id === 'actSkip') { var pa = state.act.pending; if (demoAct()) demoEnter(); else useAccess(pa); return; }
+    if (b.id === 'actForgot') { state.act.stage = 'email'; state.act.reset = true; state.act.err = ''; render(); return; }
+    if (b.id === 'actToLogin') { state.act.stage = 'login'; state.act.reset = false; state.act.err = ''; render(); return; }
+    if (b.dataset.eye) { var pi = $(b.dataset.eye); if (pi) { var sh = pi.type === 'password'; pi.type = sh ? 'text' : 'password'; b.textContent = sh ? 'Ocultar' : 'Ver'; b.setAttribute('aria-label', sh ? 'Ocultar contraseña' : 'Mostrar contraseña'); } return; }
+    if (b.id === 'actVerify') { actVerify(); return; }
+    if (b.id === 'actRestart') { state.act.stage = 'email'; state.act.err = ''; render(); return; }
+    if (b.id === 'needDxGo') { state.mode = 'dx'; state.dx = {step: 1, d: JSON.parse(JSON.stringify(DX_DEF)), err: '', plan: CONFIG.planInicial, anim: 'fwd'}; render(); window.scrollTo(0, 0); return; }
+    if (b.id === 'mn1Btn') {
+      var md = mn1Decode($('mn1In').value);
+      if (!md) { $('mn1Err').textContent = 'No encuentro un código MN1 válido en el texto.'; return; }
+      lsSet(DXSTORE, JSON.stringify({code: dxCode(md), nombre: md.nombre, plan: '', src: 'directo', at: todayISO()}));
+      var tk0 = state.pendingToken; state.pendingToken = null; enterClient(tk0, false).then(function () { window.scrollTo(0, 0); }); return;
+    }
     if (b.dataset.dxgoal) { dxRead(); state.dx.d.objetivo = b.dataset.dxgoal; state.dx.err = ''; render(); return; }
     if (b.dataset.dx) {
       var dx = state.dx;
       if (b.dataset.dx === 'restart') { state.dx = null; render(); window.scrollTo(0, 0); return; }
       dxRead();
-      if (b.dataset.dx === 'back') { dx.step = Math.max(0, dx.step - 1); dx.err = ''; }
-      else { dx.err = dxCheck(dx.step); if (!dx.err) dx.step++; }
+      if (b.dataset.dx === 'back') { dx.step = Math.max(state.pendingToken ? 1 : 0, dx.step - 1); dx.err = ''; dx.anim = 'back'; }
+      else {
+        dx.err = dx.step <= DX_STEPS ? dxCheck(dx.step) : '';
+        if (!dx.err) { dx.step = Math.min(DX_BOFU, dx.step + 1); dx.anim = 'fwd'; }
+        // Acceso automático sin diagnóstico en este móvil: al terminar las preguntas se abre el plan directamente.
+        if (!dx.err && dx.step === DX_RES && state.pendingToken && !MN.healthBlock(dx.d)) {
+          lsSet(DXSTORE, JSON.stringify({code: dxCode(dx.d), nombre: dx.d.nombre, plan: '', src: 'directo', at: todayISO()}));
+          var tk1 = state.pendingToken; state.pendingToken = null; enterClient(tk1, false).then(function () { window.scrollTo(0, 0); }); return;
+        }
+      }
       render(); window.scrollTo(0, 0); return;
     }
     if (b.id === 'toggleTrain') { var t3 = todayISO(); prog.train = prog.train || {}; if (prog.train[t3]) delete prog.train[t3]; else prog.train[t3] = 1; saveProg(); render(); return; }
@@ -2571,9 +3601,9 @@ if (typeof module !== 'undefined') module.exports = MN;
       // Un diagnóstico (código MN1) pegado aquí también vale: se rellena el formulario como en «Rellenar con el diagnóstico».
       if (/MN1\./.test($('fichaIn').value)) { $('dxIn').value = $('fichaIn').value; $('fichaIn').value = ''; $('dxLoad').click(); window.scrollTo(0, 0); return; }
       try {
-        var o = JSON.parse($('fichaIn').value);
-        if (!o || !o.d || !o.week) throw 0;
-        state.d = o.d; state.week = o.week; state.isExample = false; state.day = 0; state.link = ''; fillForm(o.d); save(); state.tab = 'menu'; render();
+        var o = JSON.parse($('fichaIn').value.slice(0, 20000)), fd = o && cleanD(o.d);
+        if (!fd || validate(fd) || !weekOk(o.week)) throw 0;
+        state.d = fd; state.week = o.week; state.isExample = false; state.day = 0; state.link = ''; fillForm(o.d); save(); state.tab = 'menu'; render();
       } catch (er2) { $('fichaErr').textContent = 'No se reconoce la ficha. Pega el texto completo que copiaste.'; }
       return;
     }
@@ -2583,6 +3613,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   $('sheet').addEventListener('click', function (e) {
     if (e.target.id === 'closeSheet' || e.target === $('sheet')) { $('sheet').close ? $('sheet').close() : $('sheet').removeAttribute('open'); }
   });
+  $('sheet').addEventListener('error', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && im.dataset.fallback != null) im.parentNode.textContent = im.dataset.fallback; }, true);
   $('sheet').addEventListener('close', function () { if (state.tab === 'compra') render(); });
   $('sheet').addEventListener('input', function (e) {
     if (e.target.id !== 'priceIn') return;
@@ -2597,12 +3628,28 @@ if (typeof module !== 'undefined') module.exports = MN;
     var m = (location.hash || '').match(/[#&]c=([\w\-]+\.[\w\-]+)/) || (location.search || '').match(/[?&]c=([\w\-]+\.[\w\-]+)/);
     return m ? m[1] : null;
   }
+  // Abrir la app dentro de un marco de otra web (clickjacking) no está permitido, salvo en la demo.
+  function framed() { try { return window.top !== window.self; } catch (e) { return true; } }
   function start() {
+    if (framed() && !CONFIG.demo) { document.body.textContent = ''; var pg = document.createElement('p'), ln = document.createElement('a'); ln.href = CONFIG.appUrl || location.href; ln.target = '_top'; ln.textContent = 'Abrir MetaNutrición'; pg.style.padding = '24px'; pg.appendChild(ln); document.body.appendChild(pg); return; }
     loadCoachKey();
+    if (CONFIG.demo) demoBar();
+    if (CONFIG.demo && !location.hash) { state.mode = 'dx'; state.dx = null; render(); return; }
+    if (CONFIG.demo && /^#coach/.test(location.hash)) { startCoach(); return; }
+    if (CONFIG.demo && /^#pago-demo-/.test(location.hash)) { state.mode = 'demopay'; render(); return; }
+    if (sbOn()) {
+      var hs = sbHashSession();
+      if (hs) {
+        state.mode = 'activar'; state.act = {stage: 'email', email: '', from: 'entrar', err: hs.access_token ? '' : 'El enlace del email ha caducado o ya se usó. Pide un código nuevo.'};
+        if (hs.access_token) { sbSaveSession(hs); activate(hs.access_token, 0); } else render();
+        return;
+      }
+    }
     if (/^#diagnostico/.test(location.hash)) { state.mode = 'dx'; state.dx = null; render(); return; }
-    if (/^#gracias/.test(location.hash)) { state.mode = 'thanks'; render(); return; }
+    if (/^#(gracias|entrar)/.test(location.hash)) { openActivation(); return; }
     var tok = tokenFromUrl();
-    if (tok) { enterClient(tok, false); return; }
+    // El enlace personal se guarda en la app y se quita de la barra de direcciones (capturas, historial compartido).
+    if (tok) { try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]c=[^&]*/, '')); } catch (e) {} enterClient(tok, false); return; }
     var stored = lsGet(CLIENTSTORE);
     if (stored && !coachKey) { enterClient(stored, false); return; }
     if (!CONFIG.coachPublicKey) { startCoach(); return; }
@@ -2610,6 +3657,30 @@ if (typeof module !== 'undefined') module.exports = MN;
       if (!ok) { state.mode = 'locked'; render(); return; }
       startCoach();
     });
+  }
+  // Demo: barra fija con accesos a cada parte para probarlo todo sin pagar ni enviar nada a clientes.
+  function demoBar() {
+    if (document.querySelector('.demo-bar')) return;
+    var bar = document.createElement('div'); bar.className = 'demo-bar';
+    var t = document.createElement('b'); t.textContent = 'Demo · pagos de 0 €'; bar.appendChild(t);
+    [['#diagnostico-ig', 'Diagnóstico'], ['#entrar', 'Entrar'], ['#coach', 'Panel del coach']].forEach(function (x) { var a = document.createElement('a'); a.href = x[0]; a.textContent = x[1]; bar.appendChild(a); });
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  // #gracias (vuelta de Stripe) y #entrar: acceso automático si está configurado; si no, la página de gracias de siempre.
+  function openActivation() {
+    var paid = /^#gracias/.test(location.hash), stored = lsGet(CLIENTSTORE), cs = sbOn() ? stripeSession() : '';
+    // Quien ya tiene su acceso en este móvil entra directo (si acaba de renovar, el acceso nuevo llega al comprobarlo en segundo plano).
+    if (stored && !coachKey && !cs && !demoAct()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} enterClient(stored, false); return; }
+    if (demoAct()) {
+      state.mode = 'activar'; state.act = {stage: paid ? 'pass' : 'login', email: paid ? 'tu@email.com' : '', err: '', from: paid ? 'gracias' : 'entrar'};
+      if (paid) { state.act.claim = true; render(); wait(2200).then(function () { state.act.claim = false; render(); }); return; }
+      render(); return;
+    }
+    if (!sbOn()) { state.mode = paid ? 'thanks' : 'locked'; render(); return; }
+    if (cs) cleanUrl();
+    state.mode = 'activar'; state.act = {stage: paid ? 'email' : 'login', email: '', err: '', from: paid ? 'gracias' : 'entrar'};
+    if (cs) { claim(cs, 1); return; }
+    render();
   }
   function startCoach() {
     state.mode = 'coach';
@@ -2619,7 +3690,10 @@ if (typeof module !== 'undefined') module.exports = MN;
   }
   window.addEventListener('hashchange', function () {
     if (/^#diagnostico/.test(location.hash)) { state.mode = 'dx'; state.dx = null; render(); window.scrollTo(0, 0); }
-    else if (/^#gracias/.test(location.hash)) { state.mode = 'thanks'; render(); window.scrollTo(0, 0); }
+    else if (/^#(gracias|entrar)/.test(location.hash)) { openActivation(); window.scrollTo(0, 0); }
+    else if (CONFIG.demo && /^#pago-demo-/.test(location.hash)) { state.mode = 'demopay'; render(); window.scrollTo(0, 0); }
+    else if (CONFIG.demo && /^#coach/.test(location.hash)) { prog = null; state.preview = false; state.client = null; startCoach(); window.scrollTo(0, 0); }
+    else if (tokenFromUrl()) { var tk = tokenFromUrl(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} enterClient(tk, false).then(function () { window.scrollTo(0, 0); }); }
   });
   start();
 })();

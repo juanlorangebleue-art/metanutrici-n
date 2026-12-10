@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad y aviso legal · MetaNutrición</title>
 <meta name="theme-color" content="#0A0F0D">
@@ -12,7 +14,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; padding: 24px 16px 48px; }
 main { max-width: 720px; margin: 0 auto; }
-h1, h2 { font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 600; line-height: 1.2; }
+h1, h2 { font-family: Inter, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 h1 { font-size: 28px; margin: 8px 0 4px; }
 h2 { font-size: 19px; margin: 28px 0 8px; }
 p, li { color: var(--text); }
@@ -26,7 +28,7 @@ ul { padding-left: 20px; }
 <main>
 <a class="back" href="./">← Volver a la app</a>
 <h1>Privacidad y aviso legal</h1>
-<p class="meta">Última actualización: 3 de diciembre de 2026</p>
+<p class="meta">Última actualización: 4 de diciembre de 2026</p>
 
 <h2>Quién está detrás</h2>
 <p>MetaNutrición es un servicio de coaching de hábitos alimentarios prestado por Juan, coach de hábitos (no dietista-nutricionista). Contacto: WhatsApp <a href="https://wa.me/34641094154">+34 641 094 154</a>.</p>
@@ -35,10 +37,16 @@ ul { padding-left: 20px; }
 <ul>
   <li>Tu plan se crea con los datos que das a tu coach: nombre, sexo, edad, altura, peso, nivel de actividad, objetivo y preferencias de comida.</li>
   <li>Esos datos viajan dentro de tu enlace personal, firmados para que nadie pueda cambiarlos. El enlace no está cifrado: quien lo tenga puede leerlos, así que no lo compartas.</li>
-  <li>Lo que registras en la app (peso semanal, cintura, agua, lecciones, retos) se guarda solo en tu móvil. No tenemos servidor ni base de datos, así que no lo vemos ni lo almacenamos.</li>
+  <li>Lo que registras en la app (peso semanal, cintura, agua, lecciones, retos) se guarda solo en tu móvil. No lo vemos ni lo almacenamos en ningún servidor.</li>
   <li>Las respuestas del diagnóstico gratis se quedan en tu móvil. Se guardan ahí para que, después de pagar, puedas enviarlas a tu coach con un toque.</li>
-  <li>Solo recibimos tus datos cuando tú decides enviarlos, por ejemplo con el botón «Enviar resumen por WhatsApp». En ese caso se rigen también por la política de privacidad de WhatsApp.</li>
+  <li>Cada domingo la app te pide un check-in: peso, cintura, cómo has comido, entrenado, dormido y cómo te has sentido (hambre, energía, estrés), pasos y lo que más te ha costado. Es la información que tu coach necesita para hacer el seguimiento.</li>
+  <li>Solo recibimos tus datos cuando tú decides enviarlos, con los botones «Enviar a mi coach por WhatsApp» o «Enviar resumen por WhatsApp». Tu coach guarda tus check-ins en su propio dispositivo para ver tu evolución durante el programa y los borra al terminar el servicio, salvo que pidas renovarlo. Por WhatsApp se rigen también por la política de privacidad de WhatsApp.</li>
+  <li>El servicio se presta en línea: por la app, por WhatsApp y por videollamada.</li>
 </ul>
+
+<h2>Tu acceso al área privada</h2>
+<p>Cuando pagas, guardamos un registro de tu acceso: tu email, tu nombre, el plan, las fechas de inicio y fin, el importe y la referencia del pago en Stripe. Nunca guardamos ahí datos de salud: tu diagnóstico se queda en tu móvil y el menú se calcula allí. Para entrar, te enviamos un código a tu email; así sabemos que el email es tuyo sin pedirte contraseña.</p>
+<p>Este registro se guarda en Supabase (Supabase, Inc.), en un servidor de la Unión Europea, y los emails del código se envían con un proveedor de envío de correo. Los dos actúan como encargados del tratamiento, con contrato de protección de datos. Lo tratamos para cumplir el contrato del servicio y lo conservamos mientras dure tu programa y hasta 12 meses después (para renovaciones o reclamaciones), salvo que pidas borrarlo antes. Las facturas siguen en Stripe el tiempo que exige la ley fiscal.</p>
 
 <h2>Para qué los usamos</h2>
 <p>Solo para preparar tu plan orientativo y hacer el seguimiento que contrataste. Tus datos de salud (peso, medidas, condiciones de salud) se tratan con tu consentimiento explícito, que das al marcar la casilla del diagnóstico y puedes retirar cuando quieras. El resto se trata para cumplir el contrato del servicio. No vendemos ni cedemos tus datos a terceros.</p>
@@ -47,7 +55,7 @@ ul { padding-left: 20px; }
 <p>Los pagos se hacen en una página segura de Stripe (Stripe Payments Europe, Ltd., Irlanda). Stripe recibe tu nombre, email y los datos de pago; nosotros nunca vemos ni guardamos los datos de tu tarjeta. A Stripe no le enviamos ningún dato de salud: solo el plan elegido y por qué canal nos conociste. Las facturas se conservan el tiempo que exige la ley fiscal. Puedes consultar la <a href="https://stripe.com/es/privacy" target="_blank" rel="noopener">privacidad de Stripe</a>.</p>
 
 <h2>Cookies y servicios externos</h2>
-<p>La app no usa cookies ni herramientas de analítica o publicidad. La página de pago de Stripe usa las cookies necesarias para procesar el pago y prevenir el fraude. Las fuentes tipográficas se sirven desde la propia app. Los enlaces a supermercados, YouTube o Amazon solo se abren si los pulsas. Los enlaces a Amazon pueden ser de afiliado: si compras, MetaNutrición puede recibir una pequeña comisión sin coste extra para ti.</p>
+<p>La app no usa cookies ni herramientas de analítica o publicidad. La página de pago de Stripe usa las cookies necesarias para procesar el pago y prevenir el fraude. Las fuentes tipográficas se sirven desde la propia app. Los enlaces a supermercados, YouTube o Amazon solo se abren si los pulsas. El vídeo de presentación del diagnóstico se carga desde YouTube (modo de privacidad mejorada) o Vimeo solo cuando pulsas «Reproducir»; desde ese momento se aplica la política de privacidad de esa plataforma. Los enlaces a Amazon pueden ser de afiliado: si compras, MetaNutrición puede recibir una pequeña comisión sin coste extra para ti.</p>
 
 <h2>Tus derechos</h2>
 <p>Puedes pedir por WhatsApp acceder a tus datos, corregirlos o borrarlos, y retirar tu consentimiento cuando quieras. Para borrar lo guardado en tu móvil, basta con borrar los datos de esta web en el navegador. Si crees que no hemos atendido tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
