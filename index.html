@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nAymWRTiqFbiep5BXvIf/W1hOZfQrdDjNBLdtAyw0e8=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-MQvGCVHHQglQTz6+8RaBfNd0WEagTzP95Wsw/7vX3so=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c4LZ0VbL2tKPmgx9RB+cdv0LSHB6tkBN91armbqunCg=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-H2fRg6SHT4tfAfWk7g1lp955NOS+QD0uz1x02vu/4EE=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -71,6 +71,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .logo { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
 .logo b { color: var(--brand); font-weight: 600; }
+a.logo { color: inherit; text-decoration: none; padding: 12px 0; margin: -12px 0; -webkit-tap-highlight-color: transparent; }
+.act-home { display: block; text-align: center; margin-top: 4px; }
 .tag { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 .spacer { flex: 1; }
 .pill {
@@ -214,7 +216,7 @@ a.btn { text-decoration: none; }
 @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
 
 /* Opciones equivalentes, comidas libres, compra con gastos, ficha de producto y vista de cliente */
-.opt-btn { background: none; border: 0; color: var(--mint); cursor: pointer; font-size: 12px; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.opt-btn { background: none; border: 0; color: var(--mint); cursor: pointer; font-size: 12px; padding: 12px 4px; margin: -8px 0; text-decoration: underline; text-underline-offset: 3px; }
 .eqs { display: grid; gap: 8px; border-top: 1px dashed var(--line); padding-top: 10px; }
 .eqs-head { font-size: 12px; color: var(--muted); }
 .eq { display: grid; gap: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
@@ -525,6 +527,8 @@ label.f { font-size: 14px; color: var(--soft); gap: 6px; }
 .phase i::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--brand), var(--mint)); border-radius: inherit; transition: transform .6s var(--ease); }
 .phase.on { color: var(--ink); }
 .phase.done { color: var(--soft); }
+button.phase { background: none; border: 0; padding: 6px 0; margin: -6px 0; font: inherit; font-size: 12.5px; font-weight: 500; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; }
+button.phase:hover, button.phase:focus-visible { text-decoration-color: currentColor; }
 
 /* Portada */
 .dx-hero { display: grid; gap: 20px; padding-top: 8px; }
@@ -821,7 +825,7 @@ body.coach .seg-b { white-space: nowrap; }
 
 
 <header class="topbar">
-  <div class="logo">Meta<b>Nutrición</b></div>
+  <a class="logo" href="#inicio" aria-label="MetaNutrición: ir al inicio">Meta<b>Nutrición</b></a>
   <span class="tag">Hábitos · Entrenamiento · Constancia</span>
   <span class="spacer"></span>
   <span class="example" id="exampleBadge">Datos de ejemplo</span>
@@ -953,6 +957,9 @@ var CONFIG = {
   coachPublicKey: 'VDNJlk9PFL6bYSHMQB1-aHT1SRqzQTUjt6BzvupT_P0.MQ_aHJ_f7pRcV8_JAVqKa_r-9XsdZ6FerLDFMu4IBVQ',  // tu clave pública de coach (pestaña Cliente). Con ella, solo tus dispositivos pueden crear planes.
   youtube: '',         // tu canal, p. ej. 'https://www.youtube.com/@metanutricion'
   whatsapp: '34641094154',        // tu número con prefijo, sin espacios ni +, p. ej. '34600111222'
+  // Videollamadas del plan Coaching, siempre en domingo. agenda: enlace de tu página de reservas de Google Calendar
+  // (p. ej. 'https://calendar.app.google/xxxx'). Si está vacío, la persona elige día y hora y te lo pide por WhatsApp.
+  videollamada: {agenda: '', semanas: [1, 5, 9], horas: ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'], minutos: 20},
   amazonTag: '',       // tu identificador de afiliado de Amazon, si lo tienes
   imgBase: '',         // carpeta con tus fotos de producto (p. ej. 'img/'): img/pollo.jpg, img/arroz.jpg...
   freeDay: 5,          // día de la comida libre: 0 lunes ... 5 sábado, 6 domingo
@@ -2368,7 +2375,8 @@ if (typeof module !== 'undefined') module.exports = MN;
     var ph = st <= DX_RES ? 0 : st === DX_MOFU ? 1 : 2;
     var fill = [Math.min(1, st / DX_RES), st > DX_MOFU ? 1 : st === DX_MOFU ? 0.5 : 0, st === DX_BOFU ? (state.dx.d.compromiso ? 0.65 : 0.25) : 0];
     return '<nav class="phases" aria-label="Fases del diagnóstico">' + ['Diagnóstico', 'Tu método', 'Tu plan'].map(function (n, i) {
-      return '<div class="phase' + (i === ph ? ' on' : i < ph ? ' done' : '') + '"' + (i === ph ? ' aria-current="step"' : '') + '><i style="--p:' + fill[i].toFixed(2) + '"></i>' + n + '</div>';
+      if (i < ph) return '<button class="phase done" data-dxjump="' + [DX_RES, DX_MOFU][i] + '" aria-label="Volver a ' + n + '"><i style="--p:' + fill[i].toFixed(2) + '"></i>' + n + '</button>';
+      return '<div class="phase' + (i === ph ? ' on' : '') + '"' + (i === ph ? ' aria-current="step"' : '') + '><i style="--p:' + fill[i].toFixed(2) + '"></i>' + n + '</div>';
     }).join('') + '</nav>';
   }
   // Barra flotante con la acción principal, siempre al alcance del pulgar.
@@ -2387,8 +2395,25 @@ if (typeof module !== 'undefined') module.exports = MN;
     return state.mode === 'locked' && /^#coach/.test(location.hash) ? '<details class="coachkey" open><summary>Soy el coach</summary><div style="display:grid;gap:8px;margin-top:8px"><textarea id="keyIn" placeholder="Pega aquí la copia de seguridad de tu clave"></textarea>' +
       '<div class="data-row"><button class="btn small" id="importKey">Importar clave</button><span class="err" id="keyErr"></span></div></div></details>' : '';
   }
+  // Borrador del diagnóstico en esta pestaña: si recarga a mitad, sigue donde estaba. Se borra al cerrar la pestaña.
+  var DXDRAFT = 'metanutricion-dx-borrador';
+  function dxDraft() {
+    try { var o = JSON.parse(sessionStorage.getItem(DXDRAFT) || 'null'); if (!o || !o.d || typeof o.d !== 'object') return null;
+      // Solo las claves del diagnóstico, con su tipo: textos cortos, números y listas de códigos.
+      var d = JSON.parse(JSON.stringify(DX_DEF));
+      Object.keys(DX_DEF).forEach(function (k) {
+        var v = o.d[k];
+        if (Array.isArray(DX_DEF[k])) { if (Array.isArray(v)) d[k] = v.filter(function (x) { return typeof x === 'string' && /^[a-z_]{1,20}$/.test(x); }).slice(0, 12); }
+        else if (typeof DX_DEF[k] === 'boolean') d[k] = v === true;
+        else if (typeof v === 'number' && isFinite(v)) d[k] = v;
+        else if (typeof v === 'string') d[k] = v.slice(0, 140);
+      });
+      return {step: Math.max(0, Math.min(DX_BOFU, Math.floor(+o.step) || 0)), d: d, err: '', plan: planById(o.plan) ? o.plan : CONFIG.planInicial, anim: ''};
+    } catch (e) { return null; }
+  }
   function dxView() {
-    if (!state.dx) state.dx = {step: 0, d: JSON.parse(JSON.stringify(DX_DEF)), err: '', plan: CONFIG.planInicial, anim: 'fwd'};
+    if (!state.dx) state.dx = dxDraft() || {step: 0, d: JSON.parse(JSON.stringify(DX_DEF)), err: '', plan: CONFIG.planInicial, anim: 'fwd'};
+    try { sessionStorage.setItem(DXDRAFT, JSON.stringify(state.dx)); } catch (e) {}
     var x = state.dx, d = x.d, st = x.step, anim = x.anim || '';
     x.anim = ''; state.dxCount = anim === 'fwd' && st === DX_RES;
     var h = '<div class="dx' + (anim ? ' ' + anim : '') + (st >= DX_RES ? ' dx-result' : '') + '">';
@@ -2729,12 +2754,12 @@ if (typeof module !== 'undefined') module.exports = MN;
       '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actSkip">Ahora no, entrar ya</button></p></div></div>';
     // 2. Nueva contraseña tras entrar con un código (la olvidó o no la creó).
     if (a.stage === 'newpass') return h + '<div class="act-card"><h2>Elige tu nueva contraseña</h2><p class="lead">La usarás para entrar con <b>' + esc(a.email) + '</b>.</p>' +
-      pwField('actPass', 'Nueva contraseña', 'new-password') + busy('actNewPass', 'Guardar y entrar') + err + '</div></div>';
+      pwField('actPass', 'Nueva contraseña', 'new-password') + busy('actNewPass', 'Guardar y entrar') + err + '</div>' + homeLink() + '</div>';
     // 3. Entrar: email y contraseña.
     if (a.stage === 'login') return h + '<h2>Entra en tu área privada</h2><p class="lead">Con el email con el que pagaste y tu contraseña.</p><div class="act-card">' +
       '<label class="f">Email<input type="email" id="actEmail" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(a.email) + '" placeholder="tu@email.com"></label>' +
       pwField('actPass', 'Contraseña', 'current-password') + busy('actLogin', 'Entrar') + err +
-      '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actForgot">¿Olvidaste tu contraseña o aún no la tienes?</button></p></div></div>';
+      '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actForgot">¿Olvidaste tu contraseña o aún no la tienes?</button></p></div>' + homeLink() + '</div>';
     // 4. Código por email (recuperar contraseña, o si el acceso automático no pudo abrirse).
     h += paid ? '<div class="act-ok">' + ICON.check + '</div><h2>Pago completado. Activa tu área privada</h2><p class="lead">Escribe el email que pusiste al pagar: te llega un código y entras al momento.</p>'
       : '<h2>' + (a.reset ? 'Recupera tu acceso' : 'Entra con un código') + '</h2><p class="lead">Escribe el email con el que pagaste. Te enviamos un código de 6 cifras' + (a.reset ? ' y después eliges tu contraseña.' : '.') + '</p>';
@@ -2746,8 +2771,9 @@ if (typeof module !== 'undefined') module.exports = MN;
       '<button class="btn primary big' + (a.stage === 'busy' ? ' is-busy' : '') + '" id="actVerify">' + (a.stage === 'busy' ? esc(a.msg || 'Comprobando') : 'Continuar') + '</button>' +
       (a.email ? '<p class="meta" style="margin:0"><button class="opt-btn" id="actRestart">Cambiar email o pedir otro código</button></p>' : '');
     h += err + (paid ? '' : '<p class="meta" style="margin:0;text-align:center"><button class="opt-btn" id="actToLogin">Volver a entrar con contraseña</button></p>') + '</div>';
-    return h + '</div>';
+    return h + homeLink() + '</div>';
   }
+  function homeLink() { return '<a class="btn ghost act-home" href="#inicio">Volver al inicio</a>'; }
   function pwVal() { return (($('actPass') || {}).value || ''); }
   function pwBad(pw) { return pw.length < 8 ? 'La contraseña necesita al menos 8 caracteres.' : pw.length > 72 ? 'La contraseña es demasiado larga.' : ''; }
   function actLogin() {
@@ -2960,7 +2986,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     return verifyToken(token).then(function (p) {
       state.mode = 'client'; state.preview = !!preview; state.tab = 'menu'; state.day = 0; state.open = -1;
       if (!p) { state.mode = 'invalid'; render(); return; }
-      state.client = {id: p.id, exp: p.exp, n: p.n, st: p.st || todayISO(), auto: p.v === 2};
+      state.client = {id: p.id, exp: p.exp, n: p.n, st: p.st || todayISO(), auto: p.v === 2, plan: p.plan || ''};
       prog = null; state.ctab = 'hoy'; state.msub = 'semana'; state.lesson = 0; state.quiz = {}; if (!preview) state.sim = null;
       if ((CONFIG.revoked || []).indexOf(p.id) >= 0) { state.mode = 'revoked'; if (!preview && lsGet(CLIENTSTORE) === token) lsSet(CLIENTSTORE, ''); render(); return; }
       if ((preview ? todayISO() : seenToday()) > p.exp) { state.mode = 'expired'; render(); return; }
@@ -2985,7 +3011,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   function parseISO(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(s, n) { var d = parseISO(s); d.setDate(d.getDate() + n); return todayISO(d); }
   function loadProg() {
-    var empty = {w: {}, waist: {}, water: {}, done: {}, lessons: {}, reto: {}, train: {}, ci: {}};
+    var empty = {w: {}, waist: {}, water: {}, done: {}, lessons: {}, reto: {}, train: {}, ci: {}, vc: {}};
     if (state.preview) { prog = prog && prog._preview ? prog : Object.assign(empty, {_preview: true}); return; }
     try { prog = Object.assign(empty, JSON.parse(lsGet(PROGSTORE + state.client.id) || '{}')); } catch (e) { prog = empty; }
   }
@@ -3154,6 +3180,7 @@ if (typeof module !== 'undefined') module.exports = MN;
       '<p class="meta">Un minuto: peso, cintura y cómo ha ido tu semana ' + r + '. Con esto tu coach ve tu avance y se desbloquea la lección de esta semana.</p>' +
       '<button class="btn primary" id="ciOpen">Hacer mi check-in</button></article>';
     else if (ci && !ci.sent) h += '<article class="panel card wide ci-due"><h3 class="card-t">Envía tu check-in a tu coach</h3><p class="meta">Lo tienes guardado. Falta mandarlo por WhatsApp para que lo vea.</p>' + ciSendLink(r) + '</article>';
+    h += vcCard(wk);
     if (dayIdx === 6 || dayIdx === 2) h += prepCard(plan, dayIdx === 6 ? 0 : 3, dayIdx === 6 ? 2 : 4, true);
     h += '<article class="panel card wide"><div class="today-head"><div><h3 class="card-t">Tu menú de hoy</h3><p class="meta">' + day.name + ' · unos ' + mins + ' min de cocina</p></div></div>' +
       '<div class="today-meals">' + meals.map(function (m) {
@@ -3178,6 +3205,26 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (dayIdx === CONFIG.freeDay || dayIdx === CONFIG.freeDay - 1) h += '<article class="panel card free-card"><h3 class="card-t">Tu comida libre casera</h3><p class="meta">Este fin de semana</p><button class="btn small" data-goto="libre">Elegir receta</button></article>';
     h += '</div>';
     return h;
+  }
+
+  /* ---------- Videollamada del plan Coaching: al empezar y cada 4 semanas, en domingo ---------- */
+  // Acceso automático: solo el plan Coaching. Enlaces creados a mano por el coach: también (el coach decide a quién se lo da).
+  function vcOn() { var c = state.client; return !!c && (c.plan === 'coaching' || !c.auto); }
+  // Semana de videollamada que toca ahora (la de la lista o la siguiente, por si se le pasó), o 0.
+  function vcDue(wk) { var ss = (CONFIG.videollamada || {}).semanas || []; for (var i = ss.length - 1; i >= 0; i--) if (wk >= ss[i] && wk <= ss[i] + 1) return ss[i]; return 0; }
+  function vcSundays() { var a = [], d = parseISO(nextSunday()); if (new Date().getDay() === 0) d.setDate(d.getDate() - 7); for (var i = 0; i < 3; i++) { a.push(todayISO(d)); d.setDate(d.getDate() + 7); } return a; }
+  function vcCard(wk) {
+    var V = CONFIG.videollamada || {}, s = vcDue(wk);
+    if (!vcOn() || !s) return '';
+    var b = prog.vc[s], min = +V.minutos || 20, title = s === 1 ? 'Reserva tu videollamada de inicio' : 'Toca tu videollamada de la semana ' + s;
+    if (b && b.at) return '<article class="panel card wide"><h3 class="card-t">Tu videollamada con tu coach</h3><p class="meta">Domingo ' + esc(fmtDate(b.at)) + ' a las ' + esc(b.h) + ' · ' + min + ' minutos. Tu coach te confirma por WhatsApp y te manda el enlace.</p><button class="btn small" id="vcReset">Cambiar la hora</button></article>';
+    if (b && b.ok) return '<article class="panel card wide"><h3 class="card-t">Videollamada reservada</h3><p class="meta">Te llega la confirmación con el enlace de la llamada por email.</p><button class="btn small" id="vcReset">Reservar otra hora</button></article>';
+    var h = '<article class="panel card wide ci-due" data-vcweek="' + s + '"><h3 class="card-t">' + title + '</h3><p class="meta">' + min + ' minutos, en domingo, para revisar cómo vas y ajustar tu plan.</p>';
+    if (/^https:\/\//.test(V.agenda || '')) return h + '<div class="row"><a class="btn primary" target="_blank" rel="noopener" href="' + esc(V.agenda) + '">Elegir día y hora</a><button class="btn small" id="vcOk">Ya la he reservado</button></div></article>';
+    var opt = function (v, t) { return '<option value="' + esc(v) + '">' + esc(t) + '</option>'; };
+    return h + '<div class="row"><label class="f">Domingo<select id="vcDay">' + vcSundays().map(function (x) { return opt(x, fmtDate(x)); }).join('') + '</select></label>' +
+      '<label class="f">Hora<select id="vcHour">' + (V.horas || []).map(function (x) { return opt(x, x); }).join('') + '</select></label></div>' +
+      '<button class="btn primary" id="vcSend">Pedir esta hora por WhatsApp</button></article>';
   }
 
   /* ---------- Check-in semanal obligatorio: los datos que el coach necesita para hacer el seguimiento ---------- */
@@ -3337,7 +3384,8 @@ if (typeof module !== 'undefined') module.exports = MN;
       days + ' días cumplidos, ' + Object.keys(prog.train || {}).length + ' entrenos, racha de ' + streak() + ', ' + lessonsRead + ' lecciones y ' + retos + ' retos. Adherencia media ' + adherenceAvg(wk) + ' %.' +
       (state.d.meta ? ' Meta: ' + fmtKg(+state.d.meta) + '.' : '') + (Object.keys(prog.waist).length ? ' Cintura: ' + Object.keys(prog.waist).map(function (k) { return 'S' + k + ' ' + dec(prog.waist[k]); }).join(', ') + ' cm.' : '');
     h += '<article class="panel card wide"><div class="card-k">Revisión con tu coach</div><p class="meta">Envía tu resumen por WhatsApp para la revisión del trimestre o si tienes dudas.</p>' +
-      '<a class="btn primary small" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar resumen por WhatsApp</a></article></div>';
+      '<a class="btn primary small" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar resumen por WhatsApp</a></article>' +
+      (state.preview ? '' : '<article class="panel card wide"><div class="card-k">Este dispositivo</div><p class="meta">Si usas un móvil u ordenador compartido, cierra la sesión. Tu progreso guardado aquí no se borra.</p><button class="btn small" id="logout">Cerrar sesión</button></article>') + '</div>';
     return h;
   }
 
@@ -3502,6 +3550,21 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (a) { var rr = +a.dataset.cisent; if (prog && prog.ci[rr]) { prog.ci[rr].sent = 1; saveProg(); setTimeout(render, 0); } return; }
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.menu != null && state.mode === 'client') { var tm = todayISO(), mv = +b.dataset.menu; if (prog.done[tm] === mv) delete prog.done[tm]; else prog.done[tm] = mv; saveProg(); render(); return; }
+    if (b.id === 'vcSend' || b.id === 'vcOk' || b.id === 'vcReset') {
+      var vs = vcDue(progWeek()); if (!vs) return;
+      if (b.id === 'vcReset') delete prog.vc[vs];
+      else if (b.id === 'vcOk') prog.vc[vs] = {ok: 1};
+      else {
+        var vd = $('vcDay').value, vh = $('vcHour').value;
+        window.open(waLink('Hola, soy ' + (state.d.nombre || '').split(' ')[0] + '. Quiero reservar mi videollamada de la semana ' + vs + ': domingo ' + fmtDate(vd) + ' a las ' + vh + '.'), '_blank', 'noopener');
+        prog.vc[vs] = {at: vd, h: vh};
+      }
+      saveProg(); render(); return;
+    }
+    if (b.id === 'logout') {
+      lsSet(CLIENTSTORE, ''); lsSet(SESSTORE, ''); lsSet(PAYSTORE, ''); try { sessionStorage.removeItem(DXDRAFT); } catch (e) {}
+      state.mode = 'dx'; state.client = null; state.d = null; prog = null; state.dx = null; render(); window.scrollTo(0, 0); return;
+    }
     if (b.id === 'ciOpen') { state.ci = true; state.ciErr = ''; render(); window.scrollTo(0, 0); return; }
     if (b.id === 'ciBack') { ciRead(); state.ci = false; render(); return; }
     if (b.dataset.ci) { ciRead(); var kv = b.dataset.ci.split(':'); state.ciDraft[kv[0]] = kv[0] === 'di' ? kv[1] : +kv[1]; state.ciErr = ''; render(); return; }
@@ -3544,9 +3607,10 @@ if (typeof module !== 'undefined') module.exports = MN;
       var tk0 = state.pendingToken; state.pendingToken = null; enterClient(tk0, false).then(function () { window.scrollTo(0, 0); }); return;
     }
     if (b.dataset.dxgoal) { dxRead(); state.dx.d.objetivo = b.dataset.dxgoal; state.dx.err = ''; render(); return; }
+    if (b.dataset.dxjump) { dxRead(); state.dx.step = +b.dataset.dxjump; state.dx.err = ''; state.dx.anim = 'back'; render(); window.scrollTo(0, 0); return; }
     if (b.dataset.dx) {
       var dx = state.dx;
-      if (b.dataset.dx === 'restart') { state.dx = null; render(); window.scrollTo(0, 0); return; }
+      if (b.dataset.dx === 'restart') { state.dx = null; try { sessionStorage.removeItem(DXDRAFT); } catch (e) {} render(); window.scrollTo(0, 0); return; }
       dxRead();
       if (b.dataset.dx === 'back') { dx.step = Math.max(state.pendingToken ? 1 : 0, dx.step - 1); dx.err = ''; dx.anim = 'back'; }
       else {
@@ -3634,6 +3698,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (framed() && !CONFIG.demo) { document.body.textContent = ''; var pg = document.createElement('p'), ln = document.createElement('a'); ln.href = CONFIG.appUrl || location.href; ln.target = '_top'; ln.textContent = 'Abrir MetaNutrición'; pg.style.padding = '24px'; pg.appendChild(ln); document.body.appendChild(pg); return; }
     loadCoachKey();
     if (CONFIG.demo) demoBar();
+    if (/^#inicio/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     if (CONFIG.demo && !location.hash) { state.mode = 'dx'; state.dx = null; render(); return; }
     if (CONFIG.demo && /^#coach/.test(location.hash)) { startCoach(); return; }
     if (CONFIG.demo && /^#pago-demo-/.test(location.hash)) { state.mode = 'demopay'; render(); return; }
@@ -3688,7 +3753,20 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (saved) { state.d = saved.d; state.week = saved.week; state.isExample = saved.isExample; fillForm(saved.d); render(); }
     else { fillForm(EXAMPLE); generate(EXAMPLE, true); }
   }
+  // Inicio: el logo, «Volver al inicio» y el botón Atrás del navegador hasta una dirección sin #.
+  function goHome() {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    state.act = null; state.ci = false;
+    var stored = lsGet(CLIENTSTORE);
+    if (state.mode === 'client' && state.preview) { state.preview = false; state.client = null; prog = null; startCoach(); }
+    else if (state.mode === 'client') { state.ctab = 'hoy'; render(); }
+    else if (stored && !coachKey) { enterClient(stored, false); }
+    else if (coachKey || (!CONFIG.coachPublicKey && !CONFIG.demo)) { if (state.mode !== 'coach') startCoach(); else { state.tab = 'resumen'; render(); } }
+    else { state.mode = 'dx'; if (state.dx) { state.dx.step = 0; state.dx.anim = 'back'; } render(); }
+    window.scrollTo(0, 0);
+  }
   window.addEventListener('hashchange', function () {
+    if (!location.hash || location.hash === '#' || /^#inicio/.test(location.hash)) { goHome(); return; }
     if (/^#diagnostico/.test(location.hash)) { state.mode = 'dx'; state.dx = null; render(); window.scrollTo(0, 0); }
     else if (/^#(gracias|entrar)/.test(location.hash)) { openActivation(); window.scrollTo(0, 0); }
     else if (CONFIG.demo && /^#pago-demo-/.test(location.hash)) { state.mode = 'demopay'; render(); window.scrollTo(0, 0); }
