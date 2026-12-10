@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nAymWRTiqFbiep5BXvIf/W1hOZfQrdDjNBLdtAyw0e8=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-MQvGCVHHQglQTz6+8RaBfNd0WEagTzP95Wsw/7vX3so=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c4LZ0VbL2tKPmgx9RB+cdv0LSHB6tkBN91armbqunCg=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-1wv3rY9zqPQ983izgJAozz9UhYTklPuQTkzyiJLwNls=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -953,6 +953,9 @@ var CONFIG = {
   coachPublicKey: 'VDNJlk9PFL6bYSHMQB1-aHT1SRqzQTUjt6BzvupT_P0.MQ_aHJ_f7pRcV8_JAVqKa_r-9XsdZ6FerLDFMu4IBVQ',  // tu clave pública de coach (pestaña Cliente). Con ella, solo tus dispositivos pueden crear planes.
   youtube: '',         // tu canal, p. ej. 'https://www.youtube.com/@metanutricion'
   whatsapp: '34641094154',        // tu número con prefijo, sin espacios ni +, p. ej. '34600111222'
+  // Videollamadas del plan Coaching, siempre en domingo. agenda: enlace de tu página de reservas de Google Calendar
+  // (p. ej. 'https://calendar.app.google/xxxx'). Si está vacío, la persona elige día y hora y te lo pide por WhatsApp.
+  videollamada: {agenda: '', semanas: [1, 5, 9], horas: ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'], minutos: 20},
   amazonTag: '',       // tu identificador de afiliado de Amazon, si lo tienes
   imgBase: '',         // carpeta con tus fotos de producto (p. ej. 'img/'): img/pollo.jpg, img/arroz.jpg...
   freeDay: 5,          // día de la comida libre: 0 lunes ... 5 sábado, 6 domingo
@@ -2960,7 +2963,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     return verifyToken(token).then(function (p) {
       state.mode = 'client'; state.preview = !!preview; state.tab = 'menu'; state.day = 0; state.open = -1;
       if (!p) { state.mode = 'invalid'; render(); return; }
-      state.client = {id: p.id, exp: p.exp, n: p.n, st: p.st || todayISO(), auto: p.v === 2};
+      state.client = {id: p.id, exp: p.exp, n: p.n, st: p.st || todayISO(), auto: p.v === 2, plan: p.plan || ''};
       prog = null; state.ctab = 'hoy'; state.msub = 'semana'; state.lesson = 0; state.quiz = {}; if (!preview) state.sim = null;
       if ((CONFIG.revoked || []).indexOf(p.id) >= 0) { state.mode = 'revoked'; if (!preview && lsGet(CLIENTSTORE) === token) lsSet(CLIENTSTORE, ''); render(); return; }
       if ((preview ? todayISO() : seenToday()) > p.exp) { state.mode = 'expired'; render(); return; }
@@ -2985,7 +2988,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   function parseISO(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(s, n) { var d = parseISO(s); d.setDate(d.getDate() + n); return todayISO(d); }
   function loadProg() {
-    var empty = {w: {}, waist: {}, water: {}, done: {}, lessons: {}, reto: {}, train: {}, ci: {}};
+    var empty = {w: {}, waist: {}, water: {}, done: {}, lessons: {}, reto: {}, train: {}, ci: {}, vc: {}};
     if (state.preview) { prog = prog && prog._preview ? prog : Object.assign(empty, {_preview: true}); return; }
     try { prog = Object.assign(empty, JSON.parse(lsGet(PROGSTORE + state.client.id) || '{}')); } catch (e) { prog = empty; }
   }
@@ -3154,6 +3157,7 @@ if (typeof module !== 'undefined') module.exports = MN;
       '<p class="meta">Un minuto: peso, cintura y cómo ha ido tu semana ' + r + '. Con esto tu coach ve tu avance y se desbloquea la lección de esta semana.</p>' +
       '<button class="btn primary" id="ciOpen">Hacer mi check-in</button></article>';
     else if (ci && !ci.sent) h += '<article class="panel card wide ci-due"><h3 class="card-t">Envía tu check-in a tu coach</h3><p class="meta">Lo tienes guardado. Falta mandarlo por WhatsApp para que lo vea.</p>' + ciSendLink(r) + '</article>';
+    h += vcCard(wk);
     if (dayIdx === 6 || dayIdx === 2) h += prepCard(plan, dayIdx === 6 ? 0 : 3, dayIdx === 6 ? 2 : 4, true);
     h += '<article class="panel card wide"><div class="today-head"><div><h3 class="card-t">Tu menú de hoy</h3><p class="meta">' + day.name + ' · unos ' + mins + ' min de cocina</p></div></div>' +
       '<div class="today-meals">' + meals.map(function (m) {
@@ -3178,6 +3182,26 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (dayIdx === CONFIG.freeDay || dayIdx === CONFIG.freeDay - 1) h += '<article class="panel card free-card"><h3 class="card-t">Tu comida libre casera</h3><p class="meta">Este fin de semana</p><button class="btn small" data-goto="libre">Elegir receta</button></article>';
     h += '</div>';
     return h;
+  }
+
+  /* ---------- Videollamada del plan Coaching: al empezar y cada 4 semanas, en domingo ---------- */
+  // Acceso automático: solo el plan Coaching. Enlaces creados a mano por el coach: también (el coach decide a quién se lo da).
+  function vcOn() { var c = state.client; return !!c && (c.plan === 'coaching' || !c.auto); }
+  // Semana de videollamada que toca ahora (la de la lista o la siguiente, por si se le pasó), o 0.
+  function vcDue(wk) { var ss = (CONFIG.videollamada || {}).semanas || []; for (var i = ss.length - 1; i >= 0; i--) if (wk >= ss[i] && wk <= ss[i] + 1) return ss[i]; return 0; }
+  function vcSundays() { var a = [], d = parseISO(nextSunday()); if (new Date().getDay() === 0) d.setDate(d.getDate() - 7); for (var i = 0; i < 3; i++) { a.push(todayISO(d)); d.setDate(d.getDate() + 7); } return a; }
+  function vcCard(wk) {
+    var V = CONFIG.videollamada || {}, s = vcDue(wk);
+    if (!vcOn() || !s) return '';
+    var b = prog.vc[s], min = +V.minutos || 20, title = s === 1 ? 'Reserva tu videollamada de inicio' : 'Toca tu videollamada de la semana ' + s;
+    if (b && b.at) return '<article class="panel card wide"><h3 class="card-t">Tu videollamada con tu coach</h3><p class="meta">Domingo ' + esc(fmtDate(b.at)) + ' a las ' + esc(b.h) + ' · ' + min + ' minutos. Tu coach te confirma por WhatsApp y te manda el enlace.</p><button class="btn small" id="vcReset">Cambiar la hora</button></article>';
+    if (b && b.ok) return '<article class="panel card wide"><h3 class="card-t">Videollamada reservada</h3><p class="meta">Te llega la confirmación con el enlace de la llamada por email.</p><button class="btn small" id="vcReset">Reservar otra hora</button></article>';
+    var h = '<article class="panel card wide ci-due" data-vcweek="' + s + '"><h3 class="card-t">' + title + '</h3><p class="meta">' + min + ' minutos, en domingo, para revisar cómo vas y ajustar tu plan.</p>';
+    if (/^https:\/\//.test(V.agenda || '')) return h + '<div class="row"><a class="btn primary" target="_blank" rel="noopener" href="' + esc(V.agenda) + '">Elegir día y hora</a><button class="btn small" id="vcOk">Ya la he reservado</button></div></article>';
+    var opt = function (v, t) { return '<option value="' + esc(v) + '">' + esc(t) + '</option>'; };
+    return h + '<div class="row"><label class="f">Domingo<select id="vcDay">' + vcSundays().map(function (x) { return opt(x, fmtDate(x)); }).join('') + '</select></label>' +
+      '<label class="f">Hora<select id="vcHour">' + (V.horas || []).map(function (x) { return opt(x, x); }).join('') + '</select></label></div>' +
+      '<button class="btn primary" id="vcSend">Pedir esta hora por WhatsApp</button></article>';
   }
 
   /* ---------- Check-in semanal obligatorio: los datos que el coach necesita para hacer el seguimiento ---------- */
@@ -3502,6 +3526,17 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (a) { var rr = +a.dataset.cisent; if (prog && prog.ci[rr]) { prog.ci[rr].sent = 1; saveProg(); setTimeout(render, 0); } return; }
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.menu != null && state.mode === 'client') { var tm = todayISO(), mv = +b.dataset.menu; if (prog.done[tm] === mv) delete prog.done[tm]; else prog.done[tm] = mv; saveProg(); render(); return; }
+    if (b.id === 'vcSend' || b.id === 'vcOk' || b.id === 'vcReset') {
+      var vs = vcDue(progWeek()); if (!vs) return;
+      if (b.id === 'vcReset') delete prog.vc[vs];
+      else if (b.id === 'vcOk') prog.vc[vs] = {ok: 1};
+      else {
+        var vd = $('vcDay').value, vh = $('vcHour').value;
+        window.open(waLink('Hola, soy ' + (state.d.nombre || '').split(' ')[0] + '. Quiero reservar mi videollamada de la semana ' + vs + ': domingo ' + fmtDate(vd) + ' a las ' + vh + '.'), '_blank', 'noopener');
+        prog.vc[vs] = {at: vd, h: vh};
+      }
+      saveProg(); render(); return;
+    }
     if (b.id === 'ciOpen') { state.ci = true; state.ciErr = ''; render(); window.scrollTo(0, 0); return; }
     if (b.id === 'ciBack') { ciRead(); state.ci = false; render(); return; }
     if (b.dataset.ci) { ciRead(); var kv = b.dataset.ci.split(':'); state.ciDraft[kv[0]] = kv[0] === 'di' ? kv[1] : +kv[1]; state.ciErr = ''; render(); return; }
