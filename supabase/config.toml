@@ -1,0 +1,7 @@
+# Solo hace falta si despliegas con la CLI de Supabase (supabase functions deploy).
+# Las dos funciones comprueban ellas mismas quién llama: Stripe firma sus avisos y la app manda la sesión del cliente.
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.acceso]
+verify_jwt = false
