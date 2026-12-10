@@ -1,5 +1,5 @@
 // Guarda la app para que abra sin conexión; siempre intenta primero la versión nueva.
-const CACHE = 'metanutricion-v19';
+const CACHE = 'metanutricion-v20';
 const FILES = ['./', './index.html', './privacidad.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './fonts/fonts.css', './fonts/InterVar-latin.woff2', './fonts/InterVar-latin-ext.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
