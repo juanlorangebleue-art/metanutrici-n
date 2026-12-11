@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-z5kiD6kiplOs+isfPuvedCVJZFymmY2iVCieQ/g9Bfg=' 'sha256-Y/nHTsP4JVO77v+x6GZHl7UPp82VdeUmdTiwXbruaEo=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-VosZa2SmoKmIs1ty1EMZo7ochdCSru0RZXtXHX3+XsQ=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kG37/FPhV5Y3foqG/ZjyKVveqCMXlzpOhanmdS6TB+s=' 'sha256-Y/nHTsP4JVO77v+x6GZHl7UPp82VdeUmdTiwXbruaEo=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-Z1eJbChWyp72JJX+plXJ01zQn+HThmGmcdnizS+ATSo=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -1013,6 +1013,7 @@ var CONFIG = {
              'Videollamada mensual de 15 minutos conmigo: una cada mes, tres en total', 'Una lección práctica y un reto cada semana para adaptar tus hábitos', 'Seguimiento de tu peso, cintura y constancia en la app']}
   ],
   precioDespues: 39.90, // precio cuando se acaben las plazas de lanzamiento y para renovar (0 = no se muestra)
+  pagoDespues: 'https://buy.stripe.com/fZu5kD6lSa7I35ReLddAk05', // enlace de pago de 39,90 €: la app lo usa sola cuando quedan 0 plazas
   // Acceso automático después de pagar (ver docs/acceso-automatico.md). Vacío = el acceso lo envía el coach a mano, como antes.
   // url y key son públicas (dirección del proyecto y clave publicable «anon»): nunca pongas aquí la clave secreta ni la de servicio.
   supabase: {url: 'https://ovigwkpnykqcakchatay.supabase.co', key: 'sb_publishable_MLEgVZqZico9n2hgmGOwnw_GXYncym8'},
@@ -1024,7 +1025,7 @@ var CONFIG = {
   demo: false,
   planInicial: 'coaching', // plan marcado por defecto
   plazasTotal: 20,     // plazas reales de lanzamiento este trimestre (las que puedes acompañar bien)
-  plazasLibres: 20,    // plazas que quedan: bájalo a mano con cada venta (0 oculta el aviso). Stripe deja de cobrar al llegar a 20.
+  plazasLibres: 20,    // plazas que quedan. Se actualiza solo al abrir la app (Supabase cuenta los pagos de 29,90 €); este número es solo el de respaldo. Con 0, la oferta pasa sola a precioDespues.
   entregaHoras: 24,    // en cuánto tiempo prometes enviar el acceso después del pago
   garantiaDias: 7,     // días de garantía de devolución
   coach: {nombre: 'Juan Morales', texto: 'Coach de hábitos y director de un gimnasio en Madrid. Te acompaño en línea, por WhatsApp y videollamada, durante las 12 semanas.', foto: ''}  // foto: p. ej. 'coach.jpg' subida al repositorio
@@ -2265,8 +2266,8 @@ if (typeof module !== 'undefined') module.exports = MN;
       BIO.map(function (x) { return row(x[1], baseUrl() + '#diagnostico-' + x[0]); }).join('') +
       row('Demo de la app (datos de ejemplo)', baseUrl() + '#demo') + '<span class="meta" id="bioMsg" role="status"></span></div>';
     h += '<div class="panel data-tools"><h3>Plazas de lanzamiento</h3><p class="meta" style="margin:0">' +
-      (left > 0 ? 'La oferta dice que quedan <b>' + left + '</b>' + (total ? ' de ' + total : '') + '. Bájalo en CONFIG.plazasLibres con cada venta. Stripe deja de cobrar solo al llegar a ' + (total || 20) + ' pagos.' :
-        'El aviso de plazas está oculto (CONFIG.plazasLibres es 0).') + '</p></div>';
+      (left > 0 ? 'Quedan <b>' + left + '</b>' + (total ? ' de ' + total : '') + ' plazas a ' + eur2((CONFIG.planes[0] || {}).precio || 0) + ' €. Se cuentan solas con cada pago: no tienes que tocar nada.' :
+        soldOut() ? 'Plazas de lanzamiento agotadas: la oferta ya muestra ' + eur2(+CONFIG.precioDespues) + ' € con su enlace de pago.' : 'El aviso de plazas está oculto.') + '</p></div>';
     h += '<div class="panel data-tools"><h3>Copia de seguridad de los check-ins</h3>' +
       '<p class="meta" style="margin:0">Los check-ins solo se guardan en este navegador. Descarga una copia cada semana y guárdala en tu Drive. Para pasarlos a otro móvil u ordenador, restaura la copia allí.</p>' +
       '<div class="data-row"><a class="btn small" download="checkins-metanutricion.json" href="' + segBackupHref() + '">Descargar copia</a>' +
@@ -2423,7 +2424,24 @@ if (typeof module !== 'undefined') module.exports = MN;
   function dxSource() { var m = location.hash.match(/^#diagnostico-([a-z]+)/); return m && SRC[m[1]] ? SRC[m[1]] : ''; }
   var DXSTORE = 'metanutricion-diagnostico';
   function eur2(x) { return (Math.round(x * 100) / 100).toFixed(2).replace('.', ',').replace(',00', ''); }
-  function plans() { return (CONFIG.planes || []).filter(function (p) { return p && p.id && p.precio > 0; }); }
+  // Plazas agotadas: el plan pasa solo al precio normal y a su enlace de pago (sin tocar nada a mano).
+  function soldOut() { return (+CONFIG.plazasTotal || 0) > 0 && (+CONFIG.plazasLibres || 0) <= 0 && (+CONFIG.precioDespues || 0) > 0 && /^https:\/\/buy\.stripe\.com\//.test(CONFIG.pagoDespues || ''); }
+  function plans() {
+    var ps = (CONFIG.planes || []).filter(function (p) { return p && p.id && p.precio > 0; });
+    if (!soldOut()) return ps;
+    return ps.map(function (p) { var q = {}; for (var k in p) q[k] = p[k]; q.precio = +CONFIG.precioDespues; q.pago = CONFIG.pagoDespues; return q; });
+  }
+  // Plazas reales: Supabase cuenta los pagos de 29,90 € y devuelve solo un número (plazas_lanzamiento). Si falla, se queda el valor de CONFIG.
+  function syncPlazas() {
+    if (CONFIG.demo || !sbOn() || !(+CONFIG.plazasTotal > 0)) return;
+    fetch(CONFIG.supabase.url.replace(/\/$/, '') + '/rest/v1/rpc/plazas_lanzamiento', {method: 'POST', headers: {'apikey': CONFIG.supabase.key, 'Content-Type': 'application/json'}, body: '{}', credentials: 'omit', cache: 'no-store'})
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (n) {
+        if (typeof n !== 'number' || n < 0 || n > +CONFIG.plazasTotal || n === +CONFIG.plazasLibres) return;
+        CONFIG.plazasLibres = n;
+        if (state.mode === 'dx' && !demoPub) render();
+      }).catch(function () {});
+  }
   function planById(id) { var ps = plans(); return ps.filter(function (p) { return p.id === id; })[0] || ps.filter(function (p) { return p.id === CONFIG.planInicial; })[0] || ps[0]; }
   function srcTag() { var m = location.hash.match(/^#diagnostico-([a-z]+)/); return m && SRC[m[1]] ? m[1] : 'directo'; }
   // Enlace de pago de Stripe. Solo se añade el origen (ig, gym...) para saber qué canal vende; nunca datos de salud.
@@ -2432,10 +2450,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (!/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(p.pago || '')) return '';
     return p.pago + (p.pago.indexOf('?') >= 0 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(srcTag() + '-' + p.id);
   }
-  // Plazas de lanzamiento: solo se muestran si el número es real (CONFIG.plazasLibres lo baja Juan con cada venta).
+  // Plazas de lanzamiento: el número llega solo de Supabase (syncPlazas); si no responde, se usa CONFIG.plazasLibres.
   function spotsLine() {
     var left = +CONFIG.plazasLibres || 0, total = +CONFIG.plazasTotal || 0, after = +CONFIG.precioDespues || 0;
-    if (left <= 0) return after ? 'Después de las plazas de lanzamiento y al renovar, el precio es de ' + eur2(after) + ' €.' : '';
+    if (left <= 0) return soldOut() ? 'Las ' + (total || '') + ' plazas de lanzamiento ya están cogidas. El precio actual del programa es de ' + eur2(after) + ' €.' : (after ? 'Después de las plazas de lanzamiento y al renovar, el precio es de ' + eur2(after) + ' €.' : '');
     return 'Precio de lanzamiento para ' + (total ? 'las primeras ' + total + ' personas' : 'las primeras plazas') + ': quedan ' + left + '. Acompaño a un grupo reducido para poder revisar cada check-in.' +
       (after ? ' Después, y para renovar, el programa cuesta ' + eur2(after) + ' €.' : '');
   }
@@ -3918,6 +3936,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   function start() {
     if (framed() && !CONFIG.demo) { document.body.textContent = ''; var pg = document.createElement('p'), ln = document.createElement('a'); ln.href = CONFIG.appUrl || location.href; ln.target = '_top'; ln.textContent = 'Abrir MetaNutrición'; pg.style.padding = '24px'; pg.appendChild(ln); document.body.appendChild(pg); return; }
     loadCoachKey();
+    syncPlazas();
     if (CONFIG.demo) demoBar();
     if (/^#demo\b/.test(location.hash)) { enterDemo(); return; }
     if (/^#inicio/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
