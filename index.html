@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-z5kiD6kiplOs+isfPuvedCVJZFymmY2iVCieQ/g9Bfg=' 'sha256-Y/nHTsP4JVO77v+x6GZHl7UPp82VdeUmdTiwXbruaEo=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-j6RglsJkunafypMYosxnT9L+R2nuFO+4w0Ly2JXKSjk=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-z5kiD6kiplOs+isfPuvedCVJZFymmY2iVCieQ/g9Bfg=' 'sha256-Y/nHTsP4JVO77v+x6GZHl7UPp82VdeUmdTiwXbruaEo=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-VosZa2SmoKmIs1ty1EMZo7ochdCSru0RZXtXHX3+XsQ=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -649,6 +649,17 @@ dl.gains { margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
 .bnav { z-index: 42; }
 .bnav-b.tour-hi { color: var(--mint); outline: 2px solid var(--mint); outline-offset: -2px; border-radius: 14px; }
 @media (prefers-reduced-motion: no-preference) { .tour { animation: tourIn .25s var(--ease); } @keyframes tourIn { from { opacity: 0; transform: translate(-50%, 8px); } } }
+.wk-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wk-kpis b { display: block; font: 700 26px/1.1 var(--font-display); color: var(--mint); }
+@media (max-width: 480px) { .wk-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wk-list { display: grid; gap: 10px; }
+.wk-item { display: grid; gap: 6px; border-left: 3px solid var(--hair-2); }
+.wk-item.st-resp { border-left-color: var(--mint); } .wk-item.st-bad { border-left-color: var(--bad); } .wk-item.st-pend, .wk-item.st-fin { border-left-color: var(--vol); }
+.wk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wk-st { margin: 0; font-size: 15px; }
+.bio-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--hair); }
+.bio-row > span { display: grid; min-width: 0; } .bio-row .meta { overflow-wrap: anywhere; font-size: 13px; }
+.adv summary { cursor: pointer; }
 .now-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .demo-pub { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 10px 14px; background: #F5B841; color: #1a1406; font-size: 14px; border-radius: 0 0 var(--r-sm) var(--r-sm); }
 .demo-pub b { font-weight: 700; }
@@ -1964,7 +1975,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   var FORM_DEF = {meta:'', entreno:3, lugar:'gym', tiempo:'normal', motivo:''};
   var STORES = [['Mercadona','https://tienda.mercadona.es/search-results?query='],['Carrefour','https://www.carrefour.es/?q='],
                 ['Dia','https://www.dia.es/search?q='],['Lidl','https://www.lidl.es/q/search?q=']];
-  var state = {d: null, week: null, tab: 'resumen', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
+  var state = {d: null, week: null, tab: 'semana', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
   var coachKey = null, prices = {};
   function svgI(d) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   // Iconos dibujados (un mismo trazo), en lugar de emojis.
@@ -2024,7 +2035,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   function render() {
     var res = $('result');
     document.body.className = (state.d ? 'goal-' + state.d.objetivo : '') + ' client' + (state.mode === 'coach' ? ' coach' + (state.tab === 'ficha' ? ' ficha' : '') : '');
-    $('exampleBadge').hidden = !(state.mode === 'coach' && state.isExample);
+    $('exampleBadge').hidden = !(state.mode === 'coach' && state.isExample && COACH_GENERAL.indexOf(state.tab) < 0);
 
     if (state.mode === 'locked' || state.mode === 'dx') { $('goalPill').hidden = true; res.innerHTML = dxView(); dxAfter(); return; }
     if (state.mode === 'thanks') { $('goalPill').hidden = true; res.innerHTML = thanksView(); return; }
@@ -2053,10 +2064,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     var avgDev = plan.days.reduce(function (s, x) { return s + Math.abs(x.dev); }, 0) / 7;
     var oc = MN.optionCount(d), totalOpts = oc.reduce(function (s, x) { return s + x.recipes + x.combos; }, 0);
     // Panel del coach con la misma estructura que la app del cliente: saludo, secciones en la barra flotante de abajo.
-    var tab = state.tab === 'objetivo' ? 'resumen' : state.tab;
-    if (['resumen','menu','compra','libre','poster','ficha','seguimiento','cliente'].indexOf(tab) < 0) tab = 'resumen';
+    var tab = state.tab === 'objetivo' ? 'resumen' : state.tab === 'cliente' ? 'ajustes' : state.tab;
+    if (['semana','resumen','menu','compra','libre','poster','ficha','seguimiento','ajustes'].indexOf(tab) < 0) tab = 'semana';
     state.tab = tab;
-    var html = coachHead(d, plan);
+    var html = coachHead(d, plan, tab);
     if (tab === 'resumen') {
       html += '<section class="panel summary"><div class="summary-head"><h2 class="client-name">' + esc(d.nombre) + '</h2>' +
         '<span class="meta">' + (d.sexo === 'h' ? 'Hombre' : 'Mujer') + ' · ' + d.edad + ' años · ' + d.altura + ' cm · ' + String(d.peso).replace('.', ',') + ' kg · ' + MN.LEVEL_NAME[d.nivel] + '</span></div>' +
@@ -2066,7 +2077,7 @@ if (typeof module !== 'undefined') module.exports = MN;
         '<span>Ajuste por objetivo <b>×' + String(t.factor.toFixed(2)).replace('.', ',') + '</b></span>' +
         '<span>Precisión del menú <b class="' + (avgDev <= 0.05 ? 'ok' : 'off') + '">±' + (avgDev*100).toFixed(1).replace('.', ',') + ' %</b></span>' +
         '<span>Opciones que cumplen sus macros <b>' + n0(totalOpts) + '</b></span></div>' +
-        '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' +
+        '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><button class="btn small" data-tab="ficha">Editar ficha</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' +
         t.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
       html += '<div class="cards">' + goalCard(plan, null) + balanceCard(plan) + trainingCard(true) + '</div>';
     }
@@ -2079,22 +2090,27 @@ if (typeof module !== 'undefined') module.exports = MN;
       if (tab === 'poster') html += posterView(plan, true);
     }
     if (tab === 'ficha') html += '<p class="meta coach-hint">Cambia los datos de ' + esc(d.nombre.split(' ')[0]) + ' y pulsa «Generar plan». También puedes pegar el código MN1 de su diagnóstico.</p>';
-    if (tab === 'cliente') html += clientTabView();
+    if (tab === 'semana') html += semanaView();
+    if (tab === 'ajustes') html += ajustesView();
     if (tab === 'seguimiento') html += segView();
     html += coachNav(tab);
     document.body.classList.toggle('ficha', tab === 'ficha');
     res.innerHTML = html;
     $('printArea').innerHTML = posterView(plan, false);
   }
-  function coachHead(d, plan) {
+  // Pestañas del coach que no dependen del cliente cargado (no muestran su nombre ni «Datos de ejemplo»).
+  var COACH_GENERAL = ['semana', 'seguimiento', 'ajustes'];
+  function coachHead(d, plan, tab) {
+    if (COACH_GENERAL.indexOf(tab) >= 0) return '<header class="app-head"><div><div class="hello">Panel del coach</div><div class="meta">' +
+      {semana: 'Tu semana: reportes, respuestas y videollamadas', seguimiento: 'Check-ins de tus clientes', ajustes: 'Enlaces, copia de seguridad y opciones avanzadas'}[tab] + '</div></div></header>';
     return '<header class="app-head"><div><div class="hello">Panel del coach</div>' +
       '<div class="meta">' + esc(d.nombre) + ' · ' + MN.GOAL_NAME[d.objetivo] + (plan ? ' · ' + n0(plan.t.kcal) + ' kcal' : '') + '</div></div></header>';
   }
   function coachNav(tab) {
     var menuOn = ['menu','compra','libre','poster'].indexOf(tab) >= 0;
-    return '<nav class="bnav" aria-label="Secciones del coach">' + [['resumen','Resumen','M4 19V5M4 19h16M8 15l4-4 3 3 5-6'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],
-      ['ficha','Ficha','M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4'],['seguimiento','Check-ins','M5 12l4 4 10-10'],['cliente','Cliente','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6']].map(function (x) {
-      var on = x[0] === tab || (x[0] === 'menu' && menuOn);
+    return '<nav class="bnav" aria-label="Secciones del coach">' + [['semana','Semana','M4 6h16v14H4zM4 10h16M9 3v4M15 3v4'],['seguimiento','Check-ins','M5 12l4 4 10-10'],
+      ['resumen','Cliente','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],['ajustes','Ajustes','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.5-1.5M5.5 18.5 7 17M17 17l1.5 1.5M5.5 5.5 7 7']].map(function (x) {
+      var on = x[0] === tab || (x[0] === 'menu' && menuOn) || (x[0] === 'resumen' && tab === 'ficha');
       return '<button class="bnav-b" data-tab="' + x[0] + '" aria-current="' + (on ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
     }).join('') + '</nav>';
   }
@@ -2239,9 +2255,46 @@ if (typeof module !== 'undefined') module.exports = MN;
   }
 
   /* ---------- Pestaña Cliente: enlace único firmado + ficha ---------- */
+  /* ---------- Ajustes del coach: lo de cada día arriba; lo manual (enlaces firmados, clave, ficha), plegado ---------- */
+  var BIO = [['tt', 'TikTok'], ['yt', 'YouTube'], ['ig', 'Instagram'], ['wa', 'WhatsApp'], ['gym', 'El gimnasio']];
+  function ajustesView() {
+    var left = +CONFIG.plazasLibres || 0, total = +CONFIG.plazasTotal || 0;
+    var row = function (lab, url) { return '<div class="bio-row"><span><b>' + esc(lab) + '</b><span class="meta">' + esc(url) + '</span></span><button class="btn small" data-copy="' + esc(url) + '">Copiar</button></div>'; };
+    var h = '<div class="panel data-tools"><h3>Enlaces para tus redes</h3>' +
+      '<p class="meta" style="margin:0">Cada red tiene su enlace: así sabes de dónde viene cada venta (aparece en Stripe y en Supabase como origen).</p>' +
+      BIO.map(function (x) { return row(x[1], baseUrl() + '#diagnostico-' + x[0]); }).join('') +
+      row('Demo de la app (datos de ejemplo)', baseUrl() + '#demo') + '<span class="meta" id="bioMsg" role="status"></span></div>';
+    h += '<div class="panel data-tools"><h3>Plazas de lanzamiento</h3><p class="meta" style="margin:0">' +
+      (left > 0 ? 'La oferta dice que quedan <b>' + left + '</b>' + (total ? ' de ' + total : '') + '. Bájalo en CONFIG.plazasLibres con cada venta. Stripe deja de cobrar solo al llegar a ' + (total || 20) + ' pagos.' :
+        'El aviso de plazas está oculto (CONFIG.plazasLibres es 0).') + '</p></div>';
+    h += '<div class="panel data-tools"><h3>Copia de seguridad de los check-ins</h3>' +
+      '<p class="meta" style="margin:0">Los check-ins solo se guardan en este navegador. Descarga una copia cada semana y guárdala en tu Drive. Para pasarlos a otro móvil u ordenador, restaura la copia allí.</p>' +
+      '<div class="data-row"><a class="btn small" download="checkins-metanutricion.json" href="' + segBackupHref() + '">Descargar copia</a>' +
+      '<label class="btn small">Restaurar copia<input type="file" id="segFile" accept="application/json,.json" hidden></label><span class="meta" id="segFileMsg" role="status"></span></div></div>';
+    h += '<details class="panel data-tools adv"><summary><b>Avanzado: accesos a mano, clave de coach y ficha</b></summary>' +
+      '<p class="meta" style="margin:0">Después de pagar, el acceso llega solo. Esto es solo para casos especiales: alguien que paga fuera de Stripe o a quien regalas el programa.</p>' + clientTabView() + '</details>';
+    return h;
+  }
+  function segBackupHref() { return 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({tipo: 'metanutricion-checkins', v: 1, fecha: todayISO(), datos: segLoad()})); }
+  // Restaura una copia: cada check-in pasa otra vez por cleanCI. Se suma a lo que ya hay; no borra nada.
+  function segRestore(txt) {
+    var o; try { o = JSON.parse(txt); } catch (e) { return -1; }
+    if (!o || o.tipo !== 'metanutricion-checkins' || !o.datos || typeof o.datos !== 'object') return -1;
+    var db = segLoad(), n = 0;
+    Object.keys(o.datos).forEach(function (id) {
+      var c0 = o.datos[id]; if (!c0 || typeof c0 !== 'object' || !c0.rows) return;
+      Object.keys(c0.rows).forEach(function (k) {
+        var r = cleanCI(Object.assign({}, c0.rows[k], {v: 1, id: id, n: c0.n, o: c0.o, p0: c0.p0})); if (!r) return;
+        var c = db[r.id] || (db[r.id] = {n: r.n, o: r.o, p0: r.p0, rows: {}}); c.rows[r.wk] = r; n++;
+      });
+      if (db[id] && c0.resp && typeof c0.resp === 'object') { db[id].resp = db[id].resp || {}; Object.keys(c0.resp).forEach(function (w) { if (/^\d{1,2}$/.test(w)) db[id].resp[w] = 1; }); }
+    });
+    if (n) lsSet(SEGSTORE, JSON.stringify(db));
+    return n;
+  }
   function clientTabView() {
-    var h = '<div class="panel data-tools"><h3>Enlace personal del cliente</h3>' +
-      '<p class="meta" style="margin:0">El cliente abre su programa con este enlace. Lleva sus datos firmados con tu clave de coach: si alguien cambia algo, el enlace deja de funcionar, y caduca en la fecha que elijas.</p>' +
+    var h = '<div class="data-tools" style="padding:0"><h3>Acceso a mano para un cliente</h3>' +
+      '<p class="meta" style="margin:0">Crea un enlace con el plan de la ficha cargada, firmado con tu clave de coach. Caduca en la fecha que elijas. Lleva sus datos del diagnóstico dentro: envíalo solo a esa persona.</p>' +
       '<div class="data-row"><label class="f" style="min-width:150px">Empieza el<input type="date" id="startIn" value="' + todayISO() + '"></label><label class="f" style="min-width:170px">Válido durante<select id="weeks"><option value="13" selected>Trimestre (13 semanas)</option><option value="26">Dos trimestres</option><option value="4">4 semanas</option></select></label>' +
       '<button class="btn primary small" id="makeLink">Crear enlace</button></div>';
     if (state.link) {
@@ -2249,15 +2302,12 @@ if (typeof module !== 'undefined') module.exports = MN;
         '<div class="data-row"><button class="btn small" id="copyLink">Copiar enlace</button>' +
         '<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Hola ' + state.d.nombre.split(' ')[0] + ', aquí tienes tu plan de MetaNutrición: ' + state.link + '\n\nSi instalas la app en la pantalla de inicio, ábrela, toca «Ya tengo plan» y pega este mismo enlace. Solo la primera vez.') + '">Enviar por WhatsApp</a>' +
         '<button class="btn small" id="previewClient">Ver como cliente</button><span class="meta" id="linkMsg"></span></div>' +
-        '<p class="meta" style="margin:0">Código del enlace: <b>' + esc(state.linkId || '') + '</b>. Para anularlo, añádelo a CONFIG.revoked y vuelve a publicar la app. El enlace lleva los datos del cliente legibles: envíalo solo a esa persona.</p>';
-      if (!CONFIG.appUrl) h += '<p class="note" style="margin:0">Cuando publiques la app en GitHub Pages, escribe su dirección en CONFIG.appUrl para que los enlaces apunten a ella.</p>';
+        '<p class="meta" style="margin:0">Código del enlace: <b>' + esc(state.linkId || '') + '</b>. Si tienes que anularlo, pásame este código y lo bloqueo en la app.</p>';
     }
-    h += '<hr class="sep"><h3>Enlace para tu bio y tus mensajes</h3><p class="meta" style="margin:0">Quien abre la app sin enlace de cliente ve el diagnóstico gratis. Este enlace lo abre directamente:</p>' +
-      '<input type="text" readonly value="' + esc(baseUrl() + '#diagnostico') + '" aria-label="Enlace del diagnóstico">';
     h += '<hr class="sep"><h3>Tu clave de coach</h3>';
     if (coachKey) {
       var match = CONFIG.coachPublicKey && CONFIG.coachPublicKey === coachKey.pub;
-      h += '<p class="meta" style="margin:0">' + (match ? 'Clave activa y registrada en la configuración.' : 'Clave creada en este dispositivo. Copia la clave pública en CONFIG.coachPublicKey al publicar la app: así solo tus dispositivos podrán crear planes.') + '</p>' +
+      h += '<p class="meta" style="margin:0">' + (match ? 'Clave activa: este dispositivo abre el panel del coach.' : 'Esta clave no es la registrada en la app: importa tu copia de seguridad para usar el panel en este dispositivo.') + '</p>' +
         '<label class="f">Clave pública<input type="text" readonly id="pubOut" value="' + esc(coachKey.pub) + '"></label>' +
         '<div class="data-row"><button class="btn small" id="copyPub">Copiar clave pública</button><button class="btn small" id="copyBackup">Copiar copia de seguridad</button><span class="meta" id="keyMsg"></span></div>' +
         '<p class="meta" style="margin:0">Guarda la copia de seguridad en un sitio privado. Sirve para usar la app de coach en otro dispositivo y no se comparte con nadie.</p>';
@@ -3575,6 +3625,39 @@ if (typeof module !== 'undefined') module.exports = MN;
     }); });
     return 'data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + lines.join('\r\n'));
   }
+  /* ---------- Coach: «Esta semana» — quién ha enviado su reporte, a quién responder y a quién le toca videollamada ---------- */
+  function segStatus(c) {
+    var rows = segRows(c), last = rows[rows.length - 1], ago = daysSince(last.f), ss = (CONFIG.videollamada || {}).semanas || [];
+    var now = last.wk + 1 + Math.floor(ago / 7), st;
+    if (last.wk >= PROGRAM.weeks) st = ['fin', 'Programa terminado: revisión final y renovación'];
+    else if (ago <= 7) st = (c.resp && c.resp[last.wk]) ? ['ok', 'Reporte de la semana ' + last.wk + ' respondido'] : ['resp', 'Responder el reporte de la semana ' + last.wk];
+    else if (ago <= 14) st = ['pend', 'Falta el reporte de la semana ' + (last.wk + 1)];
+    else st = ['bad', 'Sin reporte hace ' + ago + ' días'];
+    var vc = ss.filter(function (x) { return now >= x && now <= x + 1; })[0] || 0;
+    return {last: last, ago: ago, now: Math.min(now, PROGRAM.weeks), st: st, vc: vc, vcN: ss.indexOf(vc) + 1};
+  }
+  function replyText(c, s) {
+    var first = (c.n || '').split(' ')[0], fl = segFlags(c).filter(function (f) { return !/^Sin check-in/.test(f[1]); });
+    return 'Hola ' + first + ', he revisado tu reporte de la semana ' + s.last.wk + '. Constancia: ' + s.last.adh + ' %.\n' +
+      (fl.length ? 'Me fijo en esto: ' + fl.map(function (f) { return f[1].toLowerCase(); }).join(', ') + '.\n' : 'Vas bien, sigue así.\n') +
+      'Para esta semana: \n' + (s.vc ? 'Este mes toca tu videollamada: resérvala desde la pantalla Hoy de la app.\n' : '') + '¡Seguimos!';
+  }
+  function semanaView() {
+    var db = segLoad(), ids = Object.keys(db), order = {resp: 0, bad: 1, pend: 2, fin: 3, ok: 4};
+    var list = ids.map(function (id) { return {id: id, c: db[id], s: segStatus(db[id])}; }).sort(function (a, b) { return order[a.s.st[0]] - order[b.s.st[0]]; });
+    var cnt = function (k) { return list.filter(function (x) { return x.s.st[0] === k; }).length; }, vcs = list.filter(function (x) { return x.s.vc && x.s.st[0] !== 'fin'; }).length;
+    var h = '<div class="panel data-tools"><div class="wk-kpis"><div><b>' + cnt('resp') + '</b><span class="meta">por responder</span></div><div><b>' + (cnt('pend') + cnt('bad')) + '</b><span class="meta">sin reporte</span></div>' +
+      '<div><b>' + vcs + '</b><span class="meta">videollamadas este mes</span></div><div><b>' + cnt('fin') + '</b><span class="meta">terminan</span></div></div>' +
+      '<p class="meta" style="margin:0">Pega los reportes de WhatsApp en Check-ins y aquí verás qué hacer. Solo aparecen quienes te han enviado al menos un reporte; los pagos nuevos los ves en Stripe.</p></div>';
+    if (!list.length) return h + '<div class="panel data-tools"><p class="meta" style="margin:0">Aún no hay reportes. El primero llega el domingo de la primera semana de cada cliente.</p><button class="btn primary small" data-tab="seguimiento">Pegar reportes</button></div>';
+    return h + '<div class="wk-list">' + list.map(function (x) {
+      var s = x.s;
+      return '<article class="panel wk-item st-' + s.st[0] + '"><div class="wk-top"><button class="pname" data-segopen="' + esc(x.id) + '">' + esc(x.c.n) + '</button><span class="meta">semana ' + s.now + ' de ' + PROGRAM.weeks + '</span></div>' +
+        '<p class="wk-st">' + esc(s.st[1]) + (s.vc && s.st[0] !== 'fin' ? ' · <span class="flag warn">Videollamada del mes ' + s.vcN + '</span>' : '') + '</p>' +
+        (s.st[0] === 'resp' || s.st[0] === 'ok' ? '<div class="data-row"><button class="btn small" data-reply="' + esc(x.id) + '">Copiar respuesta</button>' +
+          (s.st[0] === 'resp' ? '<button class="btn primary small" data-replied="' + esc(x.id) + '">Marcar respondido</button>' : '') + '<span class="meta" id="rm-' + esc(x.id) + '" role="status"></span></div>' : '') + '</article>';
+    }).join('') + '</div>';
+  }
   function segView() {
     var db = segLoad(), ids = Object.keys(db), h = '<div class="panel data-tools seg-panel"><h3 class="seg-title">Seguimiento de clientes</h3>' +
       '<p class="meta" style="margin:0">Cada domingo tus clientes te envían su check-in por WhatsApp. Pega aquí los mensajes (uno o varios a la vez) y verás quién necesita atención.</p>' +
@@ -3650,6 +3733,10 @@ if (typeof module !== 'undefined') module.exports = MN;
 
   $('result').addEventListener('change', function (e) {
     if (e.target.id === 'retoChk') { prog.reto[progWeek()] = e.target.checked ? 1 : 0; saveProg(); return; }
+    if (e.target.id === 'segFile' && e.target.files && e.target.files[0]) {
+      var fr = new FileReader(); fr.onload = function () { var n = segRestore(String(fr.result || '')); render(); if ($('segFileMsg')) $('segFileMsg').textContent = n < 0 ? 'Este archivo no es una copia de MetaNutrición.' : n + ' check-ins restaurados.'; };
+      fr.readAsText(e.target.files[0].slice(0, 2000000)); return;
+    }
     if (e.target.id === 'simWeek' || e.target.id === 'simSunday') { state.sim = {week: +$('simWeek').value, sunday: $('simSunday').checked}; render(); }
   });
   $('dxLoad').addEventListener('click', function () {
@@ -3697,6 +3784,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (b.id === 'ciSave') { ciSave(progWeek()); return; }
     if (b.id === 'segLoad') { var nn = segImport($('segIn').value); $('segIn').value = ''; state.segId = null; render(); if ($('segMsg')) $('segMsg').textContent = nn ? nn + (nn === 1 ? ' check-in añadido.' : ' check-ins añadidos.') : 'No encuentro ningún código MN2 válido.'; return; }
     if (b.dataset.seg) { state.segId = b.dataset.seg; render(); return; }
+    if (b.dataset.segopen) { state.segId = b.dataset.segopen; state.tab = 'seguimiento'; render(); window.scrollTo(0, 0); return; }
+    if (b.dataset.copy) { copyText(b.dataset.copy, 'bioMsg', 'Enlace copiado.'); return; }
+    if (b.dataset.reply) { var dbr = segLoad(), cr = dbr[b.dataset.reply]; if (cr) copyText(replyText(cr, segStatus(cr)), 'rm-' + b.dataset.reply, 'Copiada: pégala en su chat y completa el ajuste.'); return; }
+    if (b.dataset.replied) { var dbp = segLoad(), cp = dbp[b.dataset.replied]; if (cp) { var lw = segStatus(cp).last.wk; cp.resp = cp.resp || {}; cp.resp[lw] = 1; lsSet(SEGSTORE, JSON.stringify(dbp)); render(); } return; }
     if (b.id === 'segBack') { state.segId = null; render(); return; }
     if (b.id === 'demoPayOk') { location.hash = '#gracias'; return; }
     if (b.dataset.tab) { if (state.mode === 'client' && b.dataset.tab === 'libre') { state.ctab = 'menu'; state.msub = 'libre'; } else state.tab = b.dataset.tab; state.open = -1; render(); if (b.classList.contains('bnav-b')) window.scrollTo(0, 0); return; }
@@ -3778,7 +3869,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     }
     if (b.id === 'resetPrices') { prices = {}; lsSet(PRICESTORE, '{}'); render(); return; }
     if (b.id === 'printBtn') { window.print(); return; }
-    if (b.id === 'exitPreview') { prog = null; state.sim = null; state.day = 0; state.mode = 'coach'; state.preview = false; state.client = null; var s0 = load(); if (s0) { state.d = s0.d; state.week = s0.week; } state.tab = 'cliente'; render(); return; }
+    if (b.id === 'exitPreview') { prog = null; state.sim = null; state.day = 0; state.mode = 'coach'; state.preview = false; state.client = null; var s0 = load(); if (s0) { state.d = s0.d; state.week = s0.week; } state.tab = 'ajustes'; render(); return; }
     if (b.id === 'makeLink') {
       if (!subtle) { state.link = ''; return; }
       makeToken(+$('weeks').value).then(function (tok) { state.token = tok; state.link = baseUrl() + '#c=' + tok; render(); });
@@ -3893,7 +3984,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (state.mode === 'client' && state.preview) { state.preview = false; state.client = null; prog = null; startCoach(); }
     else if (state.mode === 'client') { state.ctab = 'hoy'; render(); }
     else if (stored && !coachKey) { enterClient(stored, false); }
-    else if (coachKey || (!CONFIG.coachPublicKey && !CONFIG.demo)) { if (state.mode !== 'coach') startCoach(); else { state.tab = 'resumen'; render(); } }
+    else if (coachKey || (!CONFIG.coachPublicKey && !CONFIG.demo)) { if (state.mode !== 'coach') startCoach(); else { state.tab = 'semana'; render(); } }
     else { state.mode = 'dx'; if (state.dx) { state.dx.step = 0; state.dx.anim = 'back'; } render(); }
     window.scrollTo(0, 0);
   }
