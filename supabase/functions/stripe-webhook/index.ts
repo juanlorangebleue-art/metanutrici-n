@@ -17,7 +17,8 @@ const KEY = serviceKey();
 const WHSEC = Deno.env.get('STRIPE_WEBHOOK_SECRET') ?? '';
 const DIAS = Number(Deno.env.get('DIAS_ACCESO') ?? '91') || 91;
 const PLANES = ['esencial', 'coaching', 'hibrido'];
-const POR_IMPORTE: Record<number, string> = { 4500: 'esencial', 9900: 'coaching', 14900: 'hibrido' };
+// Respaldo por si el pago llega sin referencia: importe en céntimos → plan. 2990 y 3990 = oferta única (lanzamiento y precio normal).
+const POR_IMPORTE: Record<number, string> = { 2990: 'coaching', 3990: 'coaching', 4500: 'esencial', 9900: 'coaching', 14900: 'hibrido' };
 
 function serviceKey(): string {
   try { const k = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}'); if (k.default) return k.default; } catch { /* clave antigua */ }

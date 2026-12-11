@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-p6joHTv7Y/04BkRgzn+0lNVNNM+Wn4YOWcQPzEjaGN8=' 'sha256-8/h4A4+XjEbvAdOKEXJKRKMRVbRHf0uGvT+gPbX5kN0=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-H2fRg6SHT4tfAfWk7g1lp955NOS+QD0uz1x02vu/4EE=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-z5kiD6kiplOs+isfPuvedCVJZFymmY2iVCieQ/g9Bfg=' 'sha256-Y/nHTsP4JVO77v+x6GZHl7UPp82VdeUmdTiwXbruaEo=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-VosZa2SmoKmIs1ty1EMZo7ochdCSru0RZXtXHX3+XsQ=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -629,6 +629,42 @@ dl.gains { margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
 .gain dd { margin: 0; display: grid; gap: 4px; }
 .gain b { font: 750 22px/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
 .vs-h { font-size: 14px; font-weight: 650; }
+.cmp { display: grid; gap: 0; border: 1px solid var(--hair); border-radius: var(--r-sm); overflow: hidden; font-size: 14px; }
+.cmp-r { display: grid; grid-template-columns: 0.8fr 1fr 1.2fr; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--hair); align-items: start; }
+.cmp-r:first-child { border-top: 0; }
+.cmp-h { font-weight: 650; background: var(--raise); }
+.cmp-r > span:nth-child(2) { color: var(--muted); }
+.cmp-yes { color: var(--ink); }
+.cmp-h .cmp-yes, .cmp-h > span:last-child { color: var(--mint); }
+@media (max-width: 480px) { .cmp-r { grid-template-columns: 1fr 1fr; } .cmp-r > b { grid-column: 1 / -1; } .cmp-h > span:first-child { display: none; } }
+.tour-back { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 40; }
+.tour { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 24px)); z-index: 41; background: var(--raise); border: 1px solid var(--hair-2); border-radius: var(--r); box-shadow: var(--e3); padding: 18px 18px 14px; display: grid; gap: 8px; }
+.tour h3 { margin: 0; font: 700 20px/1.2 var(--font-display); }
+.tour p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.5; }
+.tour-dots { display: flex; gap: 5px; }
+.tour-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--hair-2); }
+.tour-dots i.on { width: 18px; background: var(--mint); }
+.tour-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+.tour-nav { display: flex; gap: 8px; }
+.bnav { z-index: 42; }
+.bnav-b.tour-hi { color: var(--mint); outline: 2px solid var(--mint); outline-offset: -2px; border-radius: 14px; }
+@media (prefers-reduced-motion: no-preference) { .tour { animation: tourIn .25s var(--ease); } @keyframes tourIn { from { opacity: 0; transform: translate(-50%, 8px); } } }
+.wk-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wk-kpis b { display: block; font: 700 26px/1.1 var(--font-display); color: var(--mint); }
+@media (max-width: 480px) { .wk-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wk-list { display: grid; gap: 10px; }
+.wk-item { display: grid; gap: 6px; border-left: 3px solid var(--hair-2); }
+.wk-item.st-resp { border-left-color: var(--mint); } .wk-item.st-bad { border-left-color: var(--bad); } .wk-item.st-pend, .wk-item.st-fin { border-left-color: var(--vol); }
+.wk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wk-st { margin: 0; font-size: 15px; }
+.bio-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--hair); }
+.bio-row > span { display: grid; min-width: 0; } .bio-row .meta { overflow-wrap: anywhere; font-size: 13px; }
+.adv summary { cursor: pointer; }
+.now-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.demo-pub { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 10px 14px; background: #F5B841; color: #1a1406; font-size: 14px; border-radius: 0 0 var(--r-sm) var(--r-sm); }
+.demo-pub b { font-weight: 700; }
+.demo-pub .btn { background: #1a1406; color: #fff; border-color: #1a1406; }
+.demo-toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 60; background: #1a1406; color: #fff; padding: 10px 14px; border-radius: 12px; font-size: 14px; max-width: 90vw; box-shadow: var(--e3); }
 .vs > div { border-radius: var(--r-sm); padding: 14px; border: 1px solid var(--hair); }
 .vs-yes { background: color-mix(in srgb, var(--brand) 10%, var(--raise)); border-color: color-mix(in srgb, var(--mint) 45%, transparent) !important; box-shadow: var(--e2); }
 
@@ -959,7 +995,7 @@ var CONFIG = {
   whatsapp: '34641094154',        // tu número con prefijo, sin espacios ni +, p. ej. '34600111222'
   // Videollamadas del plan Coaching, siempre en domingo. agenda: enlace de tu página de reservas de Google Calendar
   // (p. ej. 'https://calendar.app.google/xxxx'). Si está vacío, la persona elige día y hora y te lo pide por WhatsApp.
-  videollamada: {agenda: 'https://calendar.app.google/G81bmp1XLgUv7dLT9', semanas: [1, 5, 9], horas: ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'], minutos: 20},
+  videollamada: {agenda: 'https://calendar.app.google/G81bmp1XLgUv7dLT9', semanas: [1, 5, 9], horas: ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'], minutos: 15},
   amazonTag: '',       // tu identificador de afiliado de Amazon, si lo tienes
   imgBase: '',         // carpeta con tus fotos de producto (p. ej. 'img/'): img/pollo.jpg, img/arroz.jpg...
   freeDay: 5,          // día de la comida libre: 0 lunes ... 5 sábado, 6 domingo
@@ -967,14 +1003,16 @@ var CONFIG = {
   // Planes de 12 semanas que se ofrecen al final del diagnóstico. Precios finales con IVA.
   // pago: enlace de pago de Stripe (Payment Link) de cada plan, p. ej. 'https://buy.stripe.com/xxxx'.
   //   Vacío = el botón abre WhatsApp como hasta ahora. En Stripe, pon como página de confirmación: https://app.metanutricion.es/?s={CHECKOUT_SESSION_ID}#gracias (entra sin escribir nada)
+  // Oferta única de lanzamiento (Juan, 11/12/2026): 29,90 € por 12 semanas para las primeras 20 plazas; después y al renovar, 39,90 €.
+  // El id sigue siendo 'coaching' a propósito: el aviso de Stripe (stripe-webhook) y la tarjeta de videollamada ya reconocen ese plan.
+  // El enlace de pago tiene en Stripe un límite de 20 pagos: al llegar a 20 se cierra solo.
   planes: [
-    {id: 'esencial', nombre: 'Esencial', precio: 45, pago: 'https://buy.stripe.com/dRm8wP11yenY35R32vdAk00',
-     resumen: 'La app y tu método, a tu ritmo.',
-     items: ['Tu menú semanal con recetas y lista de la compra', 'Una lección y un reto cada semana', 'Check-in de cada domingo en la app', 'Revisión por WhatsApp al final de las 12 semanas']},
-    {id: 'coaching', nombre: 'Coaching', precio: 99, pago: 'https://buy.stripe.com/8x2bJ1bGc6VweOz1YrdAk01', destacado: 'Recomendado',
-     resumen: 'Tu coach revisa contigo cada semana.',
-     items: ['Todo lo de Esencial', 'Tu coach lee tu check-in y te responde por WhatsApp cada semana', 'Videollamada de 20 minutos al empezar y cada 4 semanas', 'Ajuste del menú cuando lo necesites']}
+    {id: 'coaching', nombre: 'Programa MetaNutrición', precio: 29.90, pago: 'https://buy.stripe.com/14A4gzcKg0x8bCneLddAk04',
+     resumen: '12 semanas de app y acompañamiento para aprender a comer mejor a tu ritmo.',
+     items: ['Acceso a la app durante 12 semanas: menú semanal, recetas y lista de la compra', 'Reporte semanal por WhatsApp: cada domingo me envías tu check-in y te respondo antes del martes',
+             'Videollamada mensual de 15 minutos conmigo: una cada mes, tres en total', 'Una lección práctica y un reto cada semana para adaptar tus hábitos', 'Seguimiento de tu peso, cintura y constancia en la app']}
   ],
+  precioDespues: 39.90, // precio cuando se acaben las plazas de lanzamiento y para renovar (0 = no se muestra)
   // Acceso automático después de pagar (ver docs/acceso-automatico.md). Vacío = el acceso lo envía el coach a mano, como antes.
   // url y key son públicas (dirección del proyecto y clave publicable «anon»): nunca pongas aquí la clave secreta ni la de servicio.
   supabase: {url: 'https://ovigwkpnykqcakchatay.supabase.co', key: 'sb_publishable_MLEgVZqZico9n2hgmGOwnw_GXYncym8'},
@@ -985,7 +1023,8 @@ var CONFIG = {
   // demo: true solo en la copia de pruebas. El botón de pago abre un pago simulado de 0 € y no cobra nada. Nunca en la app publicada.
   demo: false,
   planInicial: 'coaching', // plan marcado por defecto
-  plazasLibres: 15,    // plazas fundadoras que quedan (cámbialo a mano; 0 oculta el aviso)
+  plazasTotal: 20,     // plazas reales de lanzamiento este trimestre (las que puedes acompañar bien)
+  plazasLibres: 20,    // plazas que quedan: bájalo a mano con cada venta (0 oculta el aviso). Stripe deja de cobrar al llegar a 20.
   entregaHoras: 24,    // en cuánto tiempo prometes enviar el acceso después del pago
   garantiaDias: 7,     // días de garantía de devolución
   coach: {nombre: 'Juan Morales', texto: 'Coach de hábitos y director de un gimnasio en Madrid. Te acompaño en línea, por WhatsApp y videollamada, durante las 12 semanas.', foto: ''}  // foto: p. ej. 'coach.jpg' subida al repositorio
@@ -1001,7 +1040,7 @@ var PROGRAM = {
      p:['Tu plan parte de tu gasto diario y de tu objetivo: no es una dieta de moda, es tu cantidad de comida.',
         'Cada comida tiene gramos para que no tengas que adivinar. Al principio pesa; en unas semanas lo harás a ojo.',
         'Si un plato no te apetece, pulsa «Ver combinaciones»: todas cumplen lo mismo.',
-        'No tiene que ser perfecto. Cumplir 5 de 7 días ya da resultados.'],
+        'No tiene que ser perfecto. Cumplir 5 de 7 días ya es avanzar.'],
      q:[['¿Qué pasa si cambias un plato por una combinación equivalente?',['Rompes el plan','Sigues cumpliendo tus calorías y proteína','Tienes que compensar mañana'],1],
         ['¿Cuántos días a la semana bastan para avanzar?',['Los 7, sin fallos','5 de 7','Solo el fin de semana'],1],
         ['¿Para qué sirve pesar la comida al principio?',['Para siempre','Para aprender a calcular a ojo','No sirve'],1]]},
@@ -1936,7 +1975,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   var FORM_DEF = {meta:'', entreno:3, lugar:'gym', tiempo:'normal', motivo:''};
   var STORES = [['Mercadona','https://tienda.mercadona.es/search-results?query='],['Carrefour','https://www.carrefour.es/?q='],
                 ['Dia','https://www.dia.es/search?q='],['Lidl','https://www.lidl.es/q/search?q=']];
-  var state = {d: null, week: null, tab: 'resumen', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
+  var state = {d: null, week: null, tab: 'semana', day: 0, isExample: true, mode: 'coach', client: null, preview: false, open: -1, link: '', sheetId: null};
   var coachKey = null, prices = {};
   function svgI(d) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   // Iconos dibujados (un mismo trazo), en lugar de emojis.
@@ -1945,7 +1984,9 @@ if (typeof module !== 'undefined') module.exports = MN;
   ICON.mail = svgI('M3 6h18v12H3zM3 7l9 6 9-6'); ICON.arrow = svgI('M5 12h14M13 6l6 6-6 6');
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  // Demo pública (#demo): nada se guarda en el dispositivo mientras está activa.
+  var demoPub = false;
+  function lsSet(k, v) { if (demoPub) return; try { localStorage.setItem(k, v); } catch (e) {} }
   function load() { try { var s = JSON.parse(lsGet(STORE) || 'null'); if (s && s.d) return s; } catch (e) {} return null; }
   function save() {
     if (state.mode === 'client') { if (!state.preview) lsSet(CLIENTSTORE + '-' + state.client.id, JSON.stringify(state.week)); return; }
@@ -1994,7 +2035,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   function render() {
     var res = $('result');
     document.body.className = (state.d ? 'goal-' + state.d.objetivo : '') + ' client' + (state.mode === 'coach' ? ' coach' + (state.tab === 'ficha' ? ' ficha' : '') : '');
-    $('exampleBadge').hidden = !(state.mode === 'coach' && state.isExample);
+    $('exampleBadge').hidden = !(state.mode === 'coach' && state.isExample && COACH_GENERAL.indexOf(state.tab) < 0);
 
     if (state.mode === 'locked' || state.mode === 'dx') { $('goalPill').hidden = true; res.innerHTML = dxView(); dxAfter(); return; }
     if (state.mode === 'thanks') { $('goalPill').hidden = true; res.innerHTML = thanksView(); return; }
@@ -2023,10 +2064,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     var avgDev = plan.days.reduce(function (s, x) { return s + Math.abs(x.dev); }, 0) / 7;
     var oc = MN.optionCount(d), totalOpts = oc.reduce(function (s, x) { return s + x.recipes + x.combos; }, 0);
     // Panel del coach con la misma estructura que la app del cliente: saludo, secciones en la barra flotante de abajo.
-    var tab = state.tab === 'objetivo' ? 'resumen' : state.tab;
-    if (['resumen','menu','compra','libre','poster','ficha','seguimiento','cliente'].indexOf(tab) < 0) tab = 'resumen';
+    var tab = state.tab === 'objetivo' ? 'resumen' : state.tab === 'cliente' ? 'ajustes' : state.tab;
+    if (['semana','resumen','menu','compra','libre','poster','ficha','seguimiento','ajustes'].indexOf(tab) < 0) tab = 'semana';
     state.tab = tab;
-    var html = coachHead(d, plan);
+    var html = coachHead(d, plan, tab);
     if (tab === 'resumen') {
       html += '<section class="panel summary"><div class="summary-head"><h2 class="client-name">' + esc(d.nombre) + '</h2>' +
         '<span class="meta">' + (d.sexo === 'h' ? 'Hombre' : 'Mujer') + ' · ' + d.edad + ' años · ' + d.altura + ' cm · ' + String(d.peso).replace('.', ',') + ' kg · ' + MN.LEVEL_NAME[d.nivel] + '</span></div>' +
@@ -2036,7 +2077,7 @@ if (typeof module !== 'undefined') module.exports = MN;
         '<span>Ajuste por objetivo <b>×' + String(t.factor.toFixed(2)).replace('.', ',') + '</b></span>' +
         '<span>Precisión del menú <b class="' + (avgDev <= 0.05 ? 'ok' : 'off') + '">±' + (avgDev*100).toFixed(1).replace('.', ',') + ' %</b></span>' +
         '<span>Opciones que cumplen sus macros <b>' + n0(totalOpts) + '</b></span></div>' +
-        '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' +
+        '<div class="data-row"><button class="btn primary small" id="demoClient">Ver la app del cliente</button><button class="btn small" data-tab="ficha">Editar ficha</button><span class="meta">Así verá su programa de 12 semanas en el móvil.</span></div>' +
         t.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
       html += '<div class="cards">' + goalCard(plan, null) + balanceCard(plan) + trainingCard(true) + '</div>';
     }
@@ -2049,22 +2090,27 @@ if (typeof module !== 'undefined') module.exports = MN;
       if (tab === 'poster') html += posterView(plan, true);
     }
     if (tab === 'ficha') html += '<p class="meta coach-hint">Cambia los datos de ' + esc(d.nombre.split(' ')[0]) + ' y pulsa «Generar plan». También puedes pegar el código MN1 de su diagnóstico.</p>';
-    if (tab === 'cliente') html += clientTabView();
+    if (tab === 'semana') html += semanaView();
+    if (tab === 'ajustes') html += ajustesView();
     if (tab === 'seguimiento') html += segView();
     html += coachNav(tab);
     document.body.classList.toggle('ficha', tab === 'ficha');
     res.innerHTML = html;
     $('printArea').innerHTML = posterView(plan, false);
   }
-  function coachHead(d, plan) {
+  // Pestañas del coach que no dependen del cliente cargado (no muestran su nombre ni «Datos de ejemplo»).
+  var COACH_GENERAL = ['semana', 'seguimiento', 'ajustes'];
+  function coachHead(d, plan, tab) {
+    if (COACH_GENERAL.indexOf(tab) >= 0) return '<header class="app-head"><div><div class="hello">Panel del coach</div><div class="meta">' +
+      {semana: 'Tu semana: reportes, respuestas y videollamadas', seguimiento: 'Check-ins de tus clientes', ajustes: 'Enlaces, copia de seguridad y opciones avanzadas'}[tab] + '</div></div></header>';
     return '<header class="app-head"><div><div class="hello">Panel del coach</div>' +
       '<div class="meta">' + esc(d.nombre) + ' · ' + MN.GOAL_NAME[d.objetivo] + (plan ? ' · ' + n0(plan.t.kcal) + ' kcal' : '') + '</div></div></header>';
   }
   function coachNav(tab) {
     var menuOn = ['menu','compra','libre','poster'].indexOf(tab) >= 0;
-    return '<nav class="bnav" aria-label="Secciones del coach">' + [['resumen','Resumen','M4 19V5M4 19h16M8 15l4-4 3 3 5-6'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],
-      ['ficha','Ficha','M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4'],['seguimiento','Check-ins','M5 12l4 4 10-10'],['cliente','Cliente','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6']].map(function (x) {
-      var on = x[0] === tab || (x[0] === 'menu' && menuOn);
+    return '<nav class="bnav" aria-label="Secciones del coach">' + [['semana','Semana','M4 6h16v14H4zM4 10h16M9 3v4M15 3v4'],['seguimiento','Check-ins','M5 12l4 4 10-10'],
+      ['resumen','Cliente','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],['ajustes','Ajustes','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.5-1.5M5.5 18.5 7 17M17 17l1.5 1.5M5.5 5.5 7 7']].map(function (x) {
+      var on = x[0] === tab || (x[0] === 'menu' && menuOn) || (x[0] === 'resumen' && tab === 'ficha');
       return '<button class="bnav-b" data-tab="' + x[0] + '" aria-current="' + (on ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
     }).join('') + '</nav>';
   }
@@ -2199,7 +2245,7 @@ if (typeof module !== 'undefined') module.exports = MN;
           return '<td><div class="rn">' + esc(m.recipe.n) + '</div><div class="ri">' + m.items.map(function (it) { return '<b>' + it.g + ' g</b> ' + esc(MN.FOODS[it.id].n); }).join(' · ') + '</div></td>';
         }).join('') + '</tr>';
       }).join('') + '</tbody></table>';
-    var foot = '<div class="poster-foot"><span class="slogan">CONSTANCIA + DISCIPLINA + BUENA ALIMENTACIÓN = RESULTADOS</span><span>Plan orientativo para adultos sanos. No sustituye el consejo de un profesional sanitario.</span></div>';
+    var foot = '<div class="poster-foot"><span class="slogan">CONSTANCIA + DISCIPLINA + BUENA ALIMENTACIÓN = PROGRESO</span><span>Plan orientativo para adultos sanos. No sustituye el consejo de un profesional sanitario.</span></div>';
     var poster = '<div class="poster">' + head + table + foot + '</div>';
     if (!preview) return poster;
     var canPrint = window.self === window.top;
@@ -2209,9 +2255,46 @@ if (typeof module !== 'undefined') module.exports = MN;
   }
 
   /* ---------- Pestaña Cliente: enlace único firmado + ficha ---------- */
+  /* ---------- Ajustes del coach: lo de cada día arriba; lo manual (enlaces firmados, clave, ficha), plegado ---------- */
+  var BIO = [['tt', 'TikTok'], ['yt', 'YouTube'], ['ig', 'Instagram'], ['wa', 'WhatsApp'], ['gym', 'El gimnasio']];
+  function ajustesView() {
+    var left = +CONFIG.plazasLibres || 0, total = +CONFIG.plazasTotal || 0;
+    var row = function (lab, url) { return '<div class="bio-row"><span><b>' + esc(lab) + '</b><span class="meta">' + esc(url) + '</span></span><button class="btn small" data-copy="' + esc(url) + '">Copiar</button></div>'; };
+    var h = '<div class="panel data-tools"><h3>Enlaces para tus redes</h3>' +
+      '<p class="meta" style="margin:0">Cada red tiene su enlace: así sabes de dónde viene cada venta (aparece en Stripe y en Supabase como origen).</p>' +
+      BIO.map(function (x) { return row(x[1], baseUrl() + '#diagnostico-' + x[0]); }).join('') +
+      row('Demo de la app (datos de ejemplo)', baseUrl() + '#demo') + '<span class="meta" id="bioMsg" role="status"></span></div>';
+    h += '<div class="panel data-tools"><h3>Plazas de lanzamiento</h3><p class="meta" style="margin:0">' +
+      (left > 0 ? 'La oferta dice que quedan <b>' + left + '</b>' + (total ? ' de ' + total : '') + '. Bájalo en CONFIG.plazasLibres con cada venta. Stripe deja de cobrar solo al llegar a ' + (total || 20) + ' pagos.' :
+        'El aviso de plazas está oculto (CONFIG.plazasLibres es 0).') + '</p></div>';
+    h += '<div class="panel data-tools"><h3>Copia de seguridad de los check-ins</h3>' +
+      '<p class="meta" style="margin:0">Los check-ins solo se guardan en este navegador. Descarga una copia cada semana y guárdala en tu Drive. Para pasarlos a otro móvil u ordenador, restaura la copia allí.</p>' +
+      '<div class="data-row"><a class="btn small" download="checkins-metanutricion.json" href="' + segBackupHref() + '">Descargar copia</a>' +
+      '<label class="btn small">Restaurar copia<input type="file" id="segFile" accept="application/json,.json" hidden></label><span class="meta" id="segFileMsg" role="status"></span></div></div>';
+    h += '<details class="panel data-tools adv"><summary><b>Avanzado: accesos a mano, clave de coach y ficha</b></summary>' +
+      '<p class="meta" style="margin:0">Después de pagar, el acceso llega solo. Esto es solo para casos especiales: alguien que paga fuera de Stripe o a quien regalas el programa.</p>' + clientTabView() + '</details>';
+    return h;
+  }
+  function segBackupHref() { return 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({tipo: 'metanutricion-checkins', v: 1, fecha: todayISO(), datos: segLoad()})); }
+  // Restaura una copia: cada check-in pasa otra vez por cleanCI. Se suma a lo que ya hay; no borra nada.
+  function segRestore(txt) {
+    var o; try { o = JSON.parse(txt); } catch (e) { return -1; }
+    if (!o || o.tipo !== 'metanutricion-checkins' || !o.datos || typeof o.datos !== 'object') return -1;
+    var db = segLoad(), n = 0;
+    Object.keys(o.datos).forEach(function (id) {
+      var c0 = o.datos[id]; if (!c0 || typeof c0 !== 'object' || !c0.rows) return;
+      Object.keys(c0.rows).forEach(function (k) {
+        var r = cleanCI(Object.assign({}, c0.rows[k], {v: 1, id: id, n: c0.n, o: c0.o, p0: c0.p0})); if (!r) return;
+        var c = db[r.id] || (db[r.id] = {n: r.n, o: r.o, p0: r.p0, rows: {}}); c.rows[r.wk] = r; n++;
+      });
+      if (db[id] && c0.resp && typeof c0.resp === 'object') { db[id].resp = db[id].resp || {}; Object.keys(c0.resp).forEach(function (w) { if (/^\d{1,2}$/.test(w)) db[id].resp[w] = 1; }); }
+    });
+    if (n) lsSet(SEGSTORE, JSON.stringify(db));
+    return n;
+  }
   function clientTabView() {
-    var h = '<div class="panel data-tools"><h3>Enlace personal del cliente</h3>' +
-      '<p class="meta" style="margin:0">El cliente abre su programa con este enlace. Lleva sus datos firmados con tu clave de coach: si alguien cambia algo, el enlace deja de funcionar, y caduca en la fecha que elijas.</p>' +
+    var h = '<div class="data-tools" style="padding:0"><h3>Acceso a mano para un cliente</h3>' +
+      '<p class="meta" style="margin:0">Crea un enlace con el plan de la ficha cargada, firmado con tu clave de coach. Caduca en la fecha que elijas. Lleva sus datos del diagnóstico dentro: envíalo solo a esa persona.</p>' +
       '<div class="data-row"><label class="f" style="min-width:150px">Empieza el<input type="date" id="startIn" value="' + todayISO() + '"></label><label class="f" style="min-width:170px">Válido durante<select id="weeks"><option value="13" selected>Trimestre (13 semanas)</option><option value="26">Dos trimestres</option><option value="4">4 semanas</option></select></label>' +
       '<button class="btn primary small" id="makeLink">Crear enlace</button></div>';
     if (state.link) {
@@ -2219,15 +2302,12 @@ if (typeof module !== 'undefined') module.exports = MN;
         '<div class="data-row"><button class="btn small" id="copyLink">Copiar enlace</button>' +
         '<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Hola ' + state.d.nombre.split(' ')[0] + ', aquí tienes tu plan de MetaNutrición: ' + state.link + '\n\nSi instalas la app en la pantalla de inicio, ábrela, toca «Ya tengo plan» y pega este mismo enlace. Solo la primera vez.') + '">Enviar por WhatsApp</a>' +
         '<button class="btn small" id="previewClient">Ver como cliente</button><span class="meta" id="linkMsg"></span></div>' +
-        '<p class="meta" style="margin:0">Código del enlace: <b>' + esc(state.linkId || '') + '</b>. Para anularlo, añádelo a CONFIG.revoked y vuelve a publicar la app. El enlace lleva los datos del cliente legibles: envíalo solo a esa persona.</p>';
-      if (!CONFIG.appUrl) h += '<p class="note" style="margin:0">Cuando publiques la app en GitHub Pages, escribe su dirección en CONFIG.appUrl para que los enlaces apunten a ella.</p>';
+        '<p class="meta" style="margin:0">Código del enlace: <b>' + esc(state.linkId || '') + '</b>. Si tienes que anularlo, pásame este código y lo bloqueo en la app.</p>';
     }
-    h += '<hr class="sep"><h3>Enlace para tu bio y tus mensajes</h3><p class="meta" style="margin:0">Quien abre la app sin enlace de cliente ve el diagnóstico gratis. Este enlace lo abre directamente:</p>' +
-      '<input type="text" readonly value="' + esc(baseUrl() + '#diagnostico') + '" aria-label="Enlace del diagnóstico">';
     h += '<hr class="sep"><h3>Tu clave de coach</h3>';
     if (coachKey) {
       var match = CONFIG.coachPublicKey && CONFIG.coachPublicKey === coachKey.pub;
-      h += '<p class="meta" style="margin:0">' + (match ? 'Clave activa y registrada en la configuración.' : 'Clave creada en este dispositivo. Copia la clave pública en CONFIG.coachPublicKey al publicar la app: así solo tus dispositivos podrán crear planes.') + '</p>' +
+      h += '<p class="meta" style="margin:0">' + (match ? 'Clave activa: este dispositivo abre el panel del coach.' : 'Esta clave no es la registrada en la app: importa tu copia de seguridad para usar el panel en este dispositivo.') + '</p>' +
         '<label class="f">Clave pública<input type="text" readonly id="pubOut" value="' + esc(coachKey.pub) + '"></label>' +
         '<div class="data-row"><button class="btn small" id="copyPub">Copiar clave pública</button><button class="btn small" id="copyBackup">Copiar copia de seguridad</button><span class="meta" id="keyMsg"></span></div>' +
         '<p class="meta" style="margin:0">Guarda la copia de seguridad en un sitio privado. Sirve para usar la app de coach en otro dispositivo y no se comparte con nadie.</p>';
@@ -2339,7 +2419,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     return '<div class="coach-card">' + pic + '<div><div class="card-k">Tu coach</div><b>' + esc(c.nombre) + '</b><p class="meta" style="margin:2px 0 0">' + esc(c.texto || '') + '</p></div></div>';
   }
   // Origen del cliente según el enlace: #diagnostico-ig, -gym, -wa, -tt, -yt.
-  var SRC = {ig: 'Instagram', gym: 'el gimnasio', wa: 'WhatsApp', tt: 'TikTok', yt: 'YouTube'};
+  var SRC = {ig: 'Instagram', gym: 'el gimnasio', wa: 'WhatsApp', tt: 'TikTok', yt: 'YouTube', demo: 'la demo'};
   function dxSource() { var m = location.hash.match(/^#diagnostico-([a-z]+)/); return m && SRC[m[1]] ? SRC[m[1]] : ''; }
   var DXSTORE = 'metanutricion-diagnostico';
   function eur2(x) { return (Math.round(x * 100) / 100).toFixed(2).replace('.', ',').replace(',00', ''); }
@@ -2352,19 +2432,38 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (!/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(p.pago || '')) return '';
     return p.pago + (p.pago.indexOf('?') >= 0 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(srcTag() + '-' + p.id);
   }
+  // Plazas de lanzamiento: solo se muestran si el número es real (CONFIG.plazasLibres lo baja Juan con cada venta).
+  function spotsLine() {
+    var left = +CONFIG.plazasLibres || 0, total = +CONFIG.plazasTotal || 0, after = +CONFIG.precioDespues || 0;
+    if (left <= 0) return after ? 'Después de las plazas de lanzamiento y al renovar, el precio es de ' + eur2(after) + ' €.' : '';
+    return 'Precio de lanzamiento para ' + (total ? 'las primeras ' + total + ' personas' : 'las primeras plazas') + ': quedan ' + left + '. Acompaño a un grupo reducido para poder revisar cada check-in.' +
+      (after ? ' Después, y para renovar, el programa cuesta ' + eur2(after) + ' €.' : '');
+  }
   function offerBlock(sel) {
-    var ps = plans(), left = +CONFIG.plazasLibres || 0;
+    var ps = plans(), sl = spotsLine();
     if (!ps.length) return '';
-    return '<section class="dx-sec offer" id="dxOffer"><h3>Elige cómo quieres hacerlo</h3>' +
-      '<p class="meta">12 semanas, todo en línea: app, WhatsApp y videollamada.' + (left > 0 ? ' Plazas fundadoras: quedan ' + left + ' y mantienes el precio al renovar.' : '') + '</p>' +
-      '<div class="plans" role="radiogroup" aria-label="Planes">' + ps.map(function (p) {
-        return '<button class="plan" role="radio" data-plan="' + esc(p.id) + '" aria-checked="' + (p.id === sel.id) + '">' +
-          '<span class="plan-head"><b>' + esc(p.nombre) + (p.destacado ? ' <span class="plan-tag">' + esc(p.destacado) + '</span>' : '') + '</b><span class="plan-price">' + eur2(p.precio) + ' €</span></span>' +
-          (p.resumen ? '<span class="plan-sum">' + esc(p.resumen) + '</span>' : '') +
-          '<span class="meta">12 semanas · ' + eur2(p.precio / 12) + ' € a la semana</span>' +
-          '<ul>' + (p.items || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></button>';
-      }).join('') + '</div>' +
+    var card = function (p, single) {
+      var inner = '<span class="plan-head"><b>' + esc(p.nombre) + (p.destacado ? ' <span class="plan-tag">' + esc(p.destacado) + '</span>' : '') + '</b><span class="plan-price">' + eur2(p.precio) + ' €</span></span>' +
+        (p.resumen ? '<span class="plan-sum">' + esc(p.resumen) + '</span>' : '') +
+        '<span class="meta">12 semanas · ' + eur2(p.precio / 12) + ' € a la semana · pago único, no se renueva solo</span>' +
+        '<ul>' + (p.items || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
+      return single ? '<div class="plan" aria-checked="true">' + inner + '</div>' : '<button class="plan" role="radio" data-plan="' + esc(p.id) + '" aria-checked="' + (p.id === sel.id) + '">' + inner + '</button>';
+    };
+    return '<section class="dx-sec offer" id="dxOffer"><h3>' + (ps.length === 1 ? 'Tu programa de 12 semanas' : 'Elige cómo quieres hacerlo') + '</h3>' +
+      '<p class="meta">Todo en línea: app, WhatsApp y videollamada.' + (sl ? ' ' + sl : '') + '</p>' +
+      (ps.length === 1 ? '<div class="plans">' + card(ps[0], true) + '</div>' : '<div class="plans" role="radiogroup" aria-label="Planes">' + ps.map(function (p) { return card(p, false); }).join('') + '</div>') +
+      '<p class="meta" style="margin:0"><a class="linkish" href="#demo">Ver la app por dentro antes de decidir (demo con datos de ejemplo)</a></p>' +
+      '<p class="meta" style="margin:0">Lo que aprendes es tuyo: podrás seguir aplicándolo cuando terminen las 12 semanas. El acceso a la app y el acompañamiento duran 3 meses.</p>' +
       (CONFIG.garantiaDias ? '<p class="meta" style="margin:0">Garantía de ' + CONFIG.garantiaDias + ' días: si no te convence, te devuelvo el dinero.</p>' : '') + '</section>';
+  }
+  // Por qué empezar ahora, sin miedo ni prisas inventadas: el primer paso es pequeño y el acompañamiento está disponible.
+  function nowBlock() {
+    var left = +CONFIG.plazasLibres || 0;
+    return '<section class="dx-sec"><h3>El mejor momento es esta semana</h3><ul class="now-list">' +
+      '<li>Entras y tienes al momento tu menú de la semana y tu lista de la compra.</li>' +
+      '<li>El domingo haces tu primer check-in y empiezo a revisarlo contigo.</li>' +
+      '<li>No hace falta hacerlo perfecto. Hace falta empezar.</li>' +
+      (left > 0 ? '<li>Quedan ' + left + ' plazas con precio de lanzamiento.</li>' : '') + '</ul></section>';
   }
   /* ---------- Embudo en tres fases ----------
      TOFU (pasos 0 a 5): portada, cuatro preguntas y su resultado.
@@ -2565,11 +2664,23 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (plan) cards.push(['Precio real', eur(plan.precio / 84) + ' al día', 'El plan ' + plan.nombre + ' son ' + eur2(plan.precio) + ' € por 12 semanas' + (plan.precio / 84 < 1.5 ? ', menos que un café al día' : '') + '.' + (c ? ' Tu compra de la semana con este menú: unos ' + eur(c.week) + '.' : '')]);
     cards.push(['Tiempo y cabeza', 'Cero decisiones', 'Menú de 7 días' + (d.tiempo === 'poco' ? ' con platos de 20 minutos' : '') + ' y lista de la compra por secciones hechos para ti. Una compra a la semana y sabes qué comer cada día.']);
     cards.push(['Constancia', 'No vas por tu cuenta', 'Cada domingo haces tu check-in y ves tu avance' + (plan && plan.id !== 'esencial' ? ', y tu coach lo lee y te responde por WhatsApp' : '') + '. La constancia es lo que cambia el resultado, no la fuerza de voluntad.']);
-    return '<section class="dx-sec"><h3>Lo que ganas con el plan</h3><dl class="gains">' + cards.map(function (x) {
+    return '<section class="dx-sec"><h3>Lo que cambia cuando tienes un plan y alguien que te acompaña</h3><dl class="gains">' + cards.map(function (x) {
       return '<div class="gain"><dt>' + x[0] + '</dt><dd><b>' + esc(x[1]) + '</b><span class="meta">' + esc(x[2]) + '</span></dd></div>';
     }).join('') + '</dl>' +
-      '<div class="vs"><div><span class="vs-h">Por tu cuenta</span><ul><li>Pensar cada día qué comer</li><li>Calorías a ojo</li><li>Nadie te pregunta cómo vas</li><li>Empezar de cero cada lunes</li></ul></div>' +
-      '<div class="vs-yes"><span class="vs-h">Con MetaNutrición</span><ul><li>Menú y compra resueltos</li><li>Tus ' + n0(MN.calc(d).kcal) + ' kcal ya repartidas</li><li>Revisión cada domingo</li><li>Un plan de 12 semanas que sigue aunque falles un día</li></ul></div></div></section>';
+      cmpTable(d) + '</section>';
+  }
+  // Comparativa honesta: lo que cambia con el plan, sin decir que por tu cuenta no se puede.
+  function cmpTable(d) {
+    var rows = [['Planificación', 'Decides cada día qué comer, a veces con prisa', 'Menú semanal hecho con tus ' + n0(MN.calc(d).kcal) + ' kcal y combinaciones que cumplen lo mismo'],
+      ['Variedad', 'Es fácil repetir siempre lo mismo', 'Recetas y combinaciones para cambiar sin tener que pensar'],
+      ['Compra', 'Lista de memoria o improvisada', 'Lista hecha a partir de tu menú, con el gasto estimado de la semana'],
+      ['Seguimiento', 'Depende de que te acuerdes de apuntarlo', 'Check-in de un minuto cada domingo y tu evolución en gráficos'],
+      ['Constancia', 'Si un día fallas, es fácil dejarlo', 'Retos semanales y la revisión de tu coach cada semana'],
+      ['Dudas', 'Buscas en internet y cada fuente dice una cosa', 'Escribes a tu coach y tienes una videollamada al mes'],
+      ['Aprendizaje', 'Por tu cuenta, a tu ritmo', '12 lecciones prácticas para que el método sea tuyo']];
+    return '<div class="cmp" role="table" aria-label="Por tu cuenta o con MetaNutrición"><div class="cmp-r cmp-h" role="row"><span role="columnheader"></span><span role="columnheader">Por tu cuenta</span><span role="columnheader">Con MetaNutrición</span></div>' +
+      rows.map(function (r) { return '<div class="cmp-r" role="row"><b role="rowheader">' + r[0] + '</b><span role="cell">' + esc(r[1]) + '</span><span role="cell" class="cmp-yes">' + esc(r[2]) + '</span></div>'; }).join('') + '</div>' +
+      '<p class="meta" style="margin:8px 0 0">Mucha gente avanza por su cuenta. El programa te ahorra decisiones y te da apoyo; el ritmo de cada persona es distinto.</p>';
   }
   // Lo que le ha frenado: se nombra y se responde con lo que hace el programa, sin culpas.
   function dxObstacles(d) {
@@ -2643,7 +2754,8 @@ if (typeof module !== 'undefined') module.exports = MN;
   function faqBlock() {
     var q = [
       ['¿Cómo entro después de pagar?', sbOn() ? 'Al momento. Al terminar el pago entras directamente en tu área privada, sin contraseñas ni esperas. En otro móvil entras con tu email y un código de 6 cifras.' : 'Tu coach te envía tu enlace personal por WhatsApp en menos de ' + (+CONFIG.entregaHoras || 24) + ' horas.'],
-      ['¿Se renueva solo?', 'No. Es un pago único por 12 semanas. Al final lo revisamos juntos y decides si sigues.'],
+      ['¿Se renueva solo?', 'No. Es un pago único por 12 semanas. Al final lo revisamos juntos y decides si sigues' + (+CONFIG.precioDespues ? ' (la renovación cuesta ' + eur2(+CONFIG.precioDespues) + ' €).' : '.')],
+      ['¿Qué pasa al terminar?', 'El acceso a la app y el acompañamiento duran 12 semanas. Lo que has aprendido (organizar tu menú, tu compra y tus raciones) lo sigues pudiendo aplicar por tu cuenta.'],
       ['¿Y si no tengo tiempo para cocinar?', 'Platos de 20 minutos entre semana y una sesión de cocina el domingo que te deja tres días hechos.'],
       ['¿Es una dieta?', 'No. Es un programa de hábitos para adultos sanos, sin alimentos prohibidos. No sustituye a un dietista-nutricionista ni a tu médico.']];
     if (CONFIG.garantiaDias) q.push(['¿Y si no me convence?', 'Tienes ' + CONFIG.garantiaDias + ' días de garantía: me escribes y te devuelvo el dinero.']);
@@ -2657,7 +2769,7 @@ if (typeof module !== 'undefined') module.exports = MN;
       dock('<button class="btn ghost" data-dx="back">Atrás</button><button class="btn primary" id="toCommit">Elige tus días para seguir</button>');
     h += offerBlock(plan) +
       (pay ? '<p class="meta pay-note">' + ICON.lock + 'Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay. Precio final con IVA. Nunca vemos los datos de tu tarjeta.' + (sbOn() ? ' Acceso inmediato a tu área privada.' : '') + '</p>' : '') +
-      guaranteeBlock() + faqBlock() +
+      nowBlock() + guaranteeBlock() + faqBlock() +
       '<p class="meta fine">Estimación orientativa para adultos sanos. No sustituye el consejo de un profesional sanitario.</p>';
     var sum = plan ? '<div class="dock-sum"><b>' + eur2(plan.precio) + ' €</b><span>' + esc(plan.nombre) + ' · 12 semanas</span></div>' : '';
     h += dock(sum + (pay ? '<a class="btn primary" href="' + esc(pay) + '" rel="noopener">' + (CONFIG.demo ? 'Pagar 0 € (prueba)' : 'Pagar y empezar') + ICON.arrow + '</a>'
@@ -2998,10 +3110,67 @@ if (typeof module !== 'undefined') module.exports = MN;
       var own = null; if (!preview) { try { own = JSON.parse(lsGet(CLIENTSTORE + '-' + p.id) || 'null'); } catch (e) {} lsSet(CLIENTSTORE, token); }
       if (!own && !p.w) { own = MN.pickWeek(d); if (!preview) lsSet(CLIENTSTORE + '-' + p.id, JSON.stringify(own)); }
       state.week = own || p.w; state.day = (new Date().getDay() + 6) % 7;
+      state.tour = !preview && !lsGet(TOURSTORE) ? 0 : null;
       render();
       if (p.v === 2 && !preview) revalidate();
     });
   }
+  /* ---------- Recorrido por la app: al activar el acceso y la primera vez que se entra en este móvil ----------
+     Se puede saltar en cualquier momento y volver a ver desde Progreso. Solo guarda que ya se vio. */
+  var TOURSTORE = 'metanutricion-recorrido';
+  var TOUR = [
+    ['hoy', 'Bienvenida a tu programa', 'Te enseño la app en un minuto. Puedes saltarlo y volver a verlo cuando quieras desde Progreso.'],
+    ['hoy', 'Hoy', 'Cada día ves tu menú, marcas cómo ha ido, sumas tus vasos de agua y apuntas tu entreno. Con un par de toques es suficiente.'],
+    ['hoy', 'Tu reporte semanal por WhatsApp', 'Cada domingo haces tu check-in de un minuto (peso, cintura y cómo te has sentido) y lo envías por WhatsApp. Tu coach lo revisa y te responde antes del martes. Así se desbloquea la lección de la semana.'],
+    ['hoy', 'Tu videollamada mensual', 'Una vez al mes te aparece aquí el aviso para reservar 15 minutos con tu coach. En la llamada revisamos cómo vas y ajustamos tu plan.'],
+    ['menu', 'Menú', 'Tu semana completa con recetas y gramos. Si un plato no te apetece, cámbialo por otra combinación que cumple lo mismo. También tienes comidas libres caseras.'],
+    ['compra', 'Compra', 'La lista sale de tu menú, ordenada por secciones del súper y con el gasto estimado. Toca un producto para ver qué comprar y poner el precio de tu súper.'],
+    ['aprende', 'Aprende', 'Cada semana, una lección práctica corta y un reto. Lo que aprendes es tuyo: lo podrás seguir aplicando cuando termine el programa.'],
+    ['progreso', 'Progreso', 'Tu peso, tu cintura, tu constancia y tus logros. Desde aquí envías tu resumen a tu coach y puedes volver a ver este recorrido.']];
+  function tourView() {
+    var i = state.tour, st = TOUR[i], last = i === TOUR.length - 1;
+    return '<div class="tour-back" aria-hidden="true"></div><div class="tour" role="dialog" aria-modal="true" aria-labelledby="tourT">' +
+      '<div class="tour-dots" aria-label="Paso ' + (i + 1) + ' de ' + TOUR.length + '">' + TOUR.map(function (_, j) { return '<i' + (j === i ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
+      '<h3 id="tourT">' + esc(st[1]) + '</h3><p>' + esc(st[2]) + '</p>' +
+      '<div class="tour-row">' + (last ? '<span></span>' : '<button class="btn ghost small" id="tourSkip">Saltar</button>') +
+      '<span class="tour-nav">' + (i > 0 ? '<button class="btn small" id="tourPrev">Atrás</button>' : '') +
+      '<button class="btn primary small" id="tourNext">' + (last ? 'Empezar' : i === 0 ? 'Enséñamela' : 'Siguiente') + '</button></span></div></div>';
+  }
+  function tourGo(i) {
+    if (i < 0) i = 0;
+    if (i >= TOUR.length) { tourEnd(); return; }
+    state.tour = i; state.ctab = TOUR[i][0]; state.lesson = 0; state.open = -1; render(); window.scrollTo(0, 0);
+    var n = document.getElementById('tourNext'); if (n) n.focus();
+  }
+  function tourEnd() { state.tour = null; lsSet(TOURSTORE, '1'); state.ctab = 'hoy'; render(); window.scrollTo(0, 0); }
+
+  /* ---------- Demo pública (#demo): la app de cliente con una persona ficticia ----------
+     Datos inventados y marcados como ejemplo. No se guarda nada (lsSet no escribe), no se llama a Supabase,
+     y los enlaces a WhatsApp, a la agenda, al calendario y al pago se bloquean con un aviso. */
+  function enterDemo() {
+    demoPub = true;
+    var d = JSON.parse(JSON.stringify(EXAMPLE));
+    d.nombre = 'Laura (ejemplo)'; d.tiempo = 'normal'; d.salud = []; d.consent = true;
+    state.mode = 'client'; state.preview = true; state.tab = 'menu'; state.open = -1; state.act = null; state.ci = false;
+    state.client = {id: 'demo', exp: '2099-12-31', n: d.nombre, st: addDays(todayISO(), -21), auto: false, plan: 'coaching'};
+    prog = null; state.ctab = 'hoy'; state.msub = 'semana'; state.lesson = 0; state.quiz = {}; state.sim = {week: 4, sunday: false};
+    state.d = d; state.week = MN.pickWeek(d); state.day = (new Date().getDay() + 6) % 7; state.tour = 0;
+    render(); window.scrollTo(0, 0);
+  }
+  function demoToast(msg) {
+    var t = document.createElement('div'); t.className = 'demo-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
+  }
+  document.addEventListener('click', function (e) {
+    if (!demoPub || !e.target.closest) return;
+    var a = e.target.closest('a[href], #vcSend, #vcOk');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (a.id === 'vcSend' || a.id === 'vcOk' || /wa\.me|calendar\.app\.google|buy\.stripe\.com|^data:text\/calendar/.test(href) || a.hasAttribute('download')) {
+      e.preventDefault(); e.stopPropagation();
+      demoToast('En la demo no se envía, reserva ni descarga nada. Haz tu diagnóstico para empezar de verdad.');
+    }
+  }, true);
   function baseUrl() { return CONFIG.appUrl || location.href.split('#')[0].split('?')[0]; }
 
   /* ---------- App del cliente: programa de 12 semanas ---------- */
@@ -3138,7 +3307,12 @@ if (typeof module !== 'undefined') module.exports = MN;
   function clientApp(plan) {
     var d = state.d, wk = progWeek(), tab = state.ctab || 'hoy';
     var h = '';
-    if (state.preview) {
+    if (demoPub) {
+      h += '<div class="demo-pub" role="note"><span><b>Modo demo</b> · datos de ejemplo · no se guarda nada</span>' +
+        '<label>Semana <select id="simWeek">' + Array.from({length: PROGRAM.weeks}, function (_, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === wk ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('') + '</select></label>' +
+        '<label><input type="checkbox" id="simSunday"' + (isSunday() ? ' checked' : '') + '> Es domingo</label>' +
+        '<a class="btn small" href="#diagnostico-demo">Hacer mi diagnóstico</a></div>';
+    } else if (state.preview) {
       h += '<div class="panel sim-bar"><span class="meta">Vista de cliente (prueba). Simular:</span>' +
         '<label class="meta">Semana <select id="simWeek">' + Array.from({length: PROGRAM.weeks}, function (_, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === wk ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('') + '</select></label>' +
         '<label class="meta"><input type="checkbox" id="simSunday"' + (isSunday() ? ' checked' : '') + '> Es domingo</label>' +
@@ -3163,8 +3337,9 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (tab === 'progreso') h += progressView(plan, wk);
     h += '<nav class="bnav" aria-label="Secciones">' + [['hoy','Hoy','M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],['compra','Compra','M3 4h2l2.5 11h11L21 7H7M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01'],
       ['aprende','Aprende','M3 6l9-3 9 3-9 3zM7 8v5c0 1.5 2.5 3 5 3s5-1.5 5-3V8'],['progreso','Progreso','M4 19V5M4 19h16M8 15l4-4 3 3 5-6']].map(function (x) {
-      return '<button class="bnav-b" data-ctab="' + x[0] + '" aria-current="' + (tab === x[0] ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
+      return '<button class="bnav-b' + (state.tour != null && tab === x[0] ? ' tour-hi' : '') + '" data-ctab="' + x[0] + '" aria-current="' + (tab === x[0] ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
     }).join('') + '</nav>';
+    if (state.tour != null && TOUR[state.tour]) h += tourView();
     return h;
   }
 
@@ -3176,10 +3351,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     var mv = prog.done[t], pend = ciPending(wk), r = wk - 1, ci = prog.ci[r];
     // Orden de Hoy: check-in pendiente arriba; luego lo de cada día (menú, entreno, agua); lo semanal, en una sola lista abajo.
     var h = '<div class="cards">';
-    if (pend) h += '<article class="panel card wide ci-due"><h3 class="card-t">' + (isSunday() ? 'Es domingo: toca tu check-in' : 'Tienes pendiente tu check-in') + '</h3>' +
-      '<p class="meta">Un minuto: peso, cintura y cómo ha ido tu semana ' + r + '. Con esto tu coach ve tu avance y se desbloquea la lección de esta semana.</p>' +
+    if (pend) h += '<article class="panel card wide ci-due"><h3 class="card-t">' + (isSunday() ? 'Es domingo: toca tu reporte semanal' : 'Tienes pendiente tu reporte semanal') + '</h3>' +
+      '<p class="meta">Un minuto: peso, cintura y cómo ha ido tu semana ' + r + '. Lo envías por WhatsApp, tu coach te responde antes del martes y se desbloquea la lección de esta semana.</p>' +
       '<button class="btn primary" id="ciOpen">Hacer mi check-in</button></article>';
-    else if (ci && !ci.sent) h += '<article class="panel card wide ci-due"><h3 class="card-t">Envía tu check-in a tu coach</h3><p class="meta">Lo tienes guardado. Falta mandarlo por WhatsApp para que lo vea.</p>' + ciSendLink(r) + '</article>';
+    else if (ci && !ci.sent) h += '<article class="panel card wide ci-due"><h3 class="card-t">Envía tu reporte semanal a tu coach</h3><p class="meta">Lo tienes guardado. Falta mandarlo por WhatsApp para que lo revise.</p>' + ciSendLink(r) + '</article>';
     h += vcCard(wk);
     if (dayIdx === 6 || dayIdx === 2) h += prepCard(plan, dayIdx === 6 ? 0 : 3, dayIdx === 6 ? 2 : 4, true);
     h += '<article class="panel card wide"><div class="today-head"><div><h3 class="card-t">Tu menú de hoy</h3><p class="meta">' + day.name + ' · unos ' + mins + ' min de cocina</p></div></div>' +
@@ -3207,7 +3382,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     return h;
   }
 
-  /* ---------- Videollamada del plan Coaching: al empezar y cada 4 semanas, en domingo ---------- */
+  /* ---------- Videollamada mensual (semanas 1, 5 y 9 = una por mes del trimestre), en domingo ---------- */
   // Acceso automático: solo el plan Coaching. Enlaces creados a mano por el coach: también (el coach decide a quién se lo da).
   function vcOn() { var c = state.client; return !!c && (c.plan === 'coaching' || !c.auto); }
   // Semana de videollamada que toca ahora (la de la lista o la siguiente, por si se le pasó), o 0.
@@ -3216,10 +3391,10 @@ if (typeof module !== 'undefined') module.exports = MN;
   function vcCard(wk) {
     var V = CONFIG.videollamada || {}, s = vcDue(wk);
     if (!vcOn() || !s) return '';
-    var b = prog.vc[s], min = +V.minutos || 20, title = s === 1 ? 'Reserva tu videollamada de inicio' : 'Toca tu videollamada de la semana ' + s;
+    var b = prog.vc[s], min = +V.minutos || 20, nMes = ((V.semanas || []).indexOf(s) + 1) || 1, title = nMes === 1 ? 'Reserva tu videollamada de este mes' : 'Toca tu videollamada del mes ' + nMes;
     if (b && b.at) return '<article class="panel card wide"><h3 class="card-t">Tu videollamada con tu coach</h3><p class="meta">Domingo ' + esc(fmtDate(b.at)) + ' a las ' + esc(b.h) + ' · ' + min + ' minutos. Tu coach te confirma por WhatsApp y te manda el enlace.</p><button class="btn small" id="vcReset">Cambiar la hora</button></article>';
     if (b && b.ok) return '<article class="panel card wide"><h3 class="card-t">Videollamada reservada</h3><p class="meta">Te llega la confirmación con el enlace de la llamada por email.</p><button class="btn small" id="vcReset">Reservar otra hora</button></article>';
-    var h = '<article class="panel card wide ci-due" data-vcweek="' + s + '"><h3 class="card-t">' + title + '</h3><p class="meta">' + min + ' minutos, en domingo, para revisar cómo vas y ajustar tu plan.</p>';
+    var h = '<article class="panel card wide ci-due" data-vcweek="' + s + '"><h3 class="card-t">' + title + '</h3><p class="meta">' + 'Tu videollamada mensual: ' + min + ' minutos, en domingo, para revisar cómo vas y ajustar tu plan.</p>';
     if (/^https:\/\//.test(V.agenda || '')) return h + '<div class="row"><a class="btn primary" target="_blank" rel="noopener" href="' + esc(V.agenda) + '">Elegir día y hora</a><button class="btn small" id="vcOk">Ya la he reservado</button></div></article>';
     var opt = function (v, t) { return '<option value="' + esc(v) + '">' + esc(t) + '</option>'; };
     return h + '<div class="row"><label class="f">Domingo<select id="vcDay">' + vcSundays().map(function (x) { return opt(x, fmtDate(x)); }).join('') + '</select></label>' +
@@ -3294,7 +3469,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     var txt = 'Check-in de ' + state.d.nombre + ', semana ' + r + ' de 12:\n· Peso ' + dec(c.kg) + ' kg · cintura ' + dec(c.cm) + ' cm\n· Menú cumplido ' + c.s + (c.s === 1 ? ' día' : ' días') + (c.m ? ' (+' + c.m + ' a medias)' : '') + ' · entrenos ' + c.tr[0] + ' de ' + c.tr[1] + ' · agua ' + c.ag + ' días\n' +
       '· Hambre ' + c.ha + '/5 · energía ' + c.en + '/5 · sueño ' + c.su + '/5 · estrés ' + c.es + '/5\n· Pasos: ' + lab(PASOS_OPTS, c.pa) + ' · lo que más costó: ' + lab(DIF_OPTS, c.di).toLowerCase() +
       (c.no ? '\n· Nota: ' + c.no : '') + '\n\nCódigo de seguimiento: ' + ciCode(r);
-    return '<a class="btn ' + (small ? 'primary small' : 'primary') + '" data-cisent="' + r + '" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar a mi coach por WhatsApp</a>';
+    return '<a class="btn ' + (small ? 'primary small' : 'primary') + '" data-cisent="' + r + '" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar mi reporte por WhatsApp</a>';
   }
   // Tarjeta «Cocina una vez, come 3 días».
   function prepCard(plan, from, to, compact) {
@@ -3383,6 +3558,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     var txt = 'Resumen de ' + state.d.nombre + ' (semana ' + wk + ' de 12): peso inicial ' + fmtKg(state.d.peso) + ', actual ' + fmtKg(last) + ' (' + (diff > 0 ? '+' : '') + dec(Math.round(diff * 10) / 10) + ' kg). ' +
       days + ' días cumplidos, ' + Object.keys(prog.train || {}).length + ' entrenos, racha de ' + streak() + ', ' + lessonsRead + ' lecciones y ' + retos + ' retos. Adherencia media ' + adherenceAvg(wk) + ' %.' +
       (state.d.meta ? ' Meta: ' + fmtKg(+state.d.meta) + '.' : '') + (Object.keys(prog.waist).length ? ' Cintura: ' + Object.keys(prog.waist).map(function (k) { return 'S' + k + ' ' + dec(prog.waist[k]); }).join(', ') + ' cm.' : '');
+    h += '<article class="panel card wide"><div class="card-k">Cómo funciona la app</div><p class="meta">Repasa en un minuto todo lo que puedes hacer.</p><button class="btn small" id="tourAgain">Ver el recorrido otra vez</button></article>';
     h += '<article class="panel card wide"><div class="card-k">Revisión con tu coach</div><p class="meta">Envía tu resumen por WhatsApp para la revisión del trimestre o si tienes dudas.</p>' +
       '<a class="btn primary small" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar resumen por WhatsApp</a></article>' +
       (state.preview ? '' : '<article class="panel card wide"><div class="card-k">Este dispositivo</div><p class="meta">Si usas un móvil u ordenador compartido, cierra la sesión. Tu progreso guardado aquí no se borra.</p><button class="btn small" id="logout">Cerrar sesión</button></article>') + '</div>';
@@ -3448,6 +3624,39 @@ if (typeof module !== 'undefined') module.exports = MN;
       lines.push([db[id].n, id, r.wk, r.f, dec(r.kg), dec(r.cm), r.adh, r.s, r.m, r.tr[0], r.tr[1], r.ag, r.ha, r.en, r.su, r.es, (PASOS_OPTS[r.pa - 1] || ['', ''])[1], r.di, r.no].map(q).join(';'));
     }); });
     return 'data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + lines.join('\r\n'));
+  }
+  /* ---------- Coach: «Esta semana» — quién ha enviado su reporte, a quién responder y a quién le toca videollamada ---------- */
+  function segStatus(c) {
+    var rows = segRows(c), last = rows[rows.length - 1], ago = daysSince(last.f), ss = (CONFIG.videollamada || {}).semanas || [];
+    var now = last.wk + 1 + Math.floor(ago / 7), st;
+    if (last.wk >= PROGRAM.weeks) st = ['fin', 'Programa terminado: revisión final y renovación'];
+    else if (ago <= 7) st = (c.resp && c.resp[last.wk]) ? ['ok', 'Reporte de la semana ' + last.wk + ' respondido'] : ['resp', 'Responder el reporte de la semana ' + last.wk];
+    else if (ago <= 14) st = ['pend', 'Falta el reporte de la semana ' + (last.wk + 1)];
+    else st = ['bad', 'Sin reporte hace ' + ago + ' días'];
+    var vc = ss.filter(function (x) { return now >= x && now <= x + 1; })[0] || 0;
+    return {last: last, ago: ago, now: Math.min(now, PROGRAM.weeks), st: st, vc: vc, vcN: ss.indexOf(vc) + 1};
+  }
+  function replyText(c, s) {
+    var first = (c.n || '').split(' ')[0], fl = segFlags(c).filter(function (f) { return !/^Sin check-in/.test(f[1]); });
+    return 'Hola ' + first + ', he revisado tu reporte de la semana ' + s.last.wk + '. Constancia: ' + s.last.adh + ' %.\n' +
+      (fl.length ? 'Me fijo en esto: ' + fl.map(function (f) { return f[1].toLowerCase(); }).join(', ') + '.\n' : 'Vas bien, sigue así.\n') +
+      'Para esta semana: \n' + (s.vc ? 'Este mes toca tu videollamada: resérvala desde la pantalla Hoy de la app.\n' : '') + '¡Seguimos!';
+  }
+  function semanaView() {
+    var db = segLoad(), ids = Object.keys(db), order = {resp: 0, bad: 1, pend: 2, fin: 3, ok: 4};
+    var list = ids.map(function (id) { return {id: id, c: db[id], s: segStatus(db[id])}; }).sort(function (a, b) { return order[a.s.st[0]] - order[b.s.st[0]]; });
+    var cnt = function (k) { return list.filter(function (x) { return x.s.st[0] === k; }).length; }, vcs = list.filter(function (x) { return x.s.vc && x.s.st[0] !== 'fin'; }).length;
+    var h = '<div class="panel data-tools"><div class="wk-kpis"><div><b>' + cnt('resp') + '</b><span class="meta">por responder</span></div><div><b>' + (cnt('pend') + cnt('bad')) + '</b><span class="meta">sin reporte</span></div>' +
+      '<div><b>' + vcs + '</b><span class="meta">videollamadas este mes</span></div><div><b>' + cnt('fin') + '</b><span class="meta">terminan</span></div></div>' +
+      '<p class="meta" style="margin:0">Pega los reportes de WhatsApp en Check-ins y aquí verás qué hacer. Solo aparecen quienes te han enviado al menos un reporte; los pagos nuevos los ves en Stripe.</p></div>';
+    if (!list.length) return h + '<div class="panel data-tools"><p class="meta" style="margin:0">Aún no hay reportes. El primero llega el domingo de la primera semana de cada cliente.</p><button class="btn primary small" data-tab="seguimiento">Pegar reportes</button></div>';
+    return h + '<div class="wk-list">' + list.map(function (x) {
+      var s = x.s;
+      return '<article class="panel wk-item st-' + s.st[0] + '"><div class="wk-top"><button class="pname" data-segopen="' + esc(x.id) + '">' + esc(x.c.n) + '</button><span class="meta">semana ' + s.now + ' de ' + PROGRAM.weeks + '</span></div>' +
+        '<p class="wk-st">' + esc(s.st[1]) + (s.vc && s.st[0] !== 'fin' ? ' · <span class="flag warn">Videollamada del mes ' + s.vcN + '</span>' : '') + '</p>' +
+        (s.st[0] === 'resp' || s.st[0] === 'ok' ? '<div class="data-row"><button class="btn small" data-reply="' + esc(x.id) + '">Copiar respuesta</button>' +
+          (s.st[0] === 'resp' ? '<button class="btn primary small" data-replied="' + esc(x.id) + '">Marcar respondido</button>' : '') + '<span class="meta" id="rm-' + esc(x.id) + '" role="status"></span></div>' : '') + '</article>';
+    }).join('') + '</div>';
   }
   function segView() {
     var db = segLoad(), ids = Object.keys(db), h = '<div class="panel data-tools seg-panel"><h3 class="seg-title">Seguimiento de clientes</h3>' +
@@ -3524,6 +3733,10 @@ if (typeof module !== 'undefined') module.exports = MN;
 
   $('result').addEventListener('change', function (e) {
     if (e.target.id === 'retoChk') { prog.reto[progWeek()] = e.target.checked ? 1 : 0; saveProg(); return; }
+    if (e.target.id === 'segFile' && e.target.files && e.target.files[0]) {
+      var fr = new FileReader(); fr.onload = function () { var n = segRestore(String(fr.result || '')); render(); if ($('segFileMsg')) $('segFileMsg').textContent = n < 0 ? 'Este archivo no es una copia de MetaNutrición.' : n + ' check-ins restaurados.'; };
+      fr.readAsText(e.target.files[0].slice(0, 2000000)); return;
+    }
     if (e.target.id === 'simWeek' || e.target.id === 'simSunday') { state.sim = {week: +$('simWeek').value, sunday: $('simSunday').checked}; render(); }
   });
   $('dxLoad').addEventListener('click', function () {
@@ -3571,6 +3784,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (b.id === 'ciSave') { ciSave(progWeek()); return; }
     if (b.id === 'segLoad') { var nn = segImport($('segIn').value); $('segIn').value = ''; state.segId = null; render(); if ($('segMsg')) $('segMsg').textContent = nn ? nn + (nn === 1 ? ' check-in añadido.' : ' check-ins añadidos.') : 'No encuentro ningún código MN2 válido.'; return; }
     if (b.dataset.seg) { state.segId = b.dataset.seg; render(); return; }
+    if (b.dataset.segopen) { state.segId = b.dataset.segopen; state.tab = 'seguimiento'; render(); window.scrollTo(0, 0); return; }
+    if (b.dataset.copy) { copyText(b.dataset.copy, 'bioMsg', 'Enlace copiado.'); return; }
+    if (b.dataset.reply) { var dbr = segLoad(), cr = dbr[b.dataset.reply]; if (cr) copyText(replyText(cr, segStatus(cr)), 'rm-' + b.dataset.reply, 'Copiada: pégala en su chat y completa el ajuste.'); return; }
+    if (b.dataset.replied) { var dbp = segLoad(), cp = dbp[b.dataset.replied]; if (cp) { var lw = segStatus(cp).last.wk; cp.resp = cp.resp || {}; cp.resp[lw] = 1; lsSet(SEGSTORE, JSON.stringify(dbp)); render(); } return; }
     if (b.id === 'segBack') { state.segId = null; render(); return; }
     if (b.id === 'demoPayOk') { location.hash = '#gracias'; return; }
     if (b.dataset.tab) { if (state.mode === 'client' && b.dataset.tab === 'libre') { state.ctab = 'menu'; state.msub = 'libre'; } else state.tab = b.dataset.tab; state.open = -1; render(); if (b.classList.contains('bnav-b')) window.scrollTo(0, 0); return; }
@@ -3624,6 +3841,10 @@ if (typeof module !== 'undefined') module.exports = MN;
       }
       render(); window.scrollTo(0, 0); return;
     }
+    if (b.id === 'tourNext') { tourGo(state.tour + 1); return; }
+    if (b.id === 'tourPrev') { tourGo(state.tour - 1); return; }
+    if (b.id === 'tourSkip') { tourEnd(); return; }
+    if (b.id === 'tourAgain') { tourGo(0); return; }
     if (b.id === 'toggleTrain') { var t3 = todayISO(); prog.train = prog.train || {}; if (prog.train[t3]) delete prog.train[t3]; else prog.train[t3] = 1; saveProg(); render(); return; }
     if (b.id === 'toggleDone') { var t2 = todayISO(); if (prog.done[t2]) delete prog.done[t2]; else prog.done[t2] = 1; saveProg(); render(); return; }
     if (b.id === 'saveKg') { var kg = parseFloat(String($('kgIn').value).replace(',', '.')); if (kg >= 35 && kg <= 250) { prog.w[progWeek()] = kg; saveProg(); render(); } else $('kgIn').focus(); return; }
@@ -3648,7 +3869,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     }
     if (b.id === 'resetPrices') { prices = {}; lsSet(PRICESTORE, '{}'); render(); return; }
     if (b.id === 'printBtn') { window.print(); return; }
-    if (b.id === 'exitPreview') { prog = null; state.sim = null; state.day = 0; state.mode = 'coach'; state.preview = false; state.client = null; var s0 = load(); if (s0) { state.d = s0.d; state.week = s0.week; } state.tab = 'cliente'; render(); return; }
+    if (b.id === 'exitPreview') { prog = null; state.sim = null; state.day = 0; state.mode = 'coach'; state.preview = false; state.client = null; var s0 = load(); if (s0) { state.d = s0.d; state.week = s0.week; } state.tab = 'ajustes'; render(); return; }
     if (b.id === 'makeLink') {
       if (!subtle) { state.link = ''; return; }
       makeToken(+$('weeks').value).then(function (tok) { state.token = tok; state.link = baseUrl() + '#c=' + tok; render(); });
@@ -3698,6 +3919,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (framed() && !CONFIG.demo) { document.body.textContent = ''; var pg = document.createElement('p'), ln = document.createElement('a'); ln.href = CONFIG.appUrl || location.href; ln.target = '_top'; ln.textContent = 'Abrir MetaNutrición'; pg.style.padding = '24px'; pg.appendChild(ln); document.body.appendChild(pg); return; }
     loadCoachKey();
     if (CONFIG.demo) demoBar();
+    if (/^#demo\b/.test(location.hash)) { enterDemo(); return; }
     if (/^#inicio/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     if (CONFIG.demo && !location.hash) { state.mode = 'dx'; state.dx = null; render(); return; }
     if (CONFIG.demo && /^#coach/.test(location.hash)) { startCoach(); return; }
@@ -3755,17 +3977,21 @@ if (typeof module !== 'undefined') module.exports = MN;
   }
   // Inicio: el logo, «Volver al inicio» y el botón Atrás del navegador hasta una dirección sin #.
   function goHome() {
+    if (demoPub) { location.replace(location.pathname + location.search); return; }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     state.act = null; state.ci = false;
     var stored = lsGet(CLIENTSTORE);
     if (state.mode === 'client' && state.preview) { state.preview = false; state.client = null; prog = null; startCoach(); }
     else if (state.mode === 'client') { state.ctab = 'hoy'; render(); }
     else if (stored && !coachKey) { enterClient(stored, false); }
-    else if (coachKey || (!CONFIG.coachPublicKey && !CONFIG.demo)) { if (state.mode !== 'coach') startCoach(); else { state.tab = 'resumen'; render(); } }
+    else if (coachKey || (!CONFIG.coachPublicKey && !CONFIG.demo)) { if (state.mode !== 'coach') startCoach(); else { state.tab = 'semana'; render(); } }
     else { state.mode = 'dx'; if (state.dx) { state.dx.step = 0; state.dx.anim = 'back'; } render(); }
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', function () {
+    // Al salir de la demo se recarga la página: así no queda en memoria nada de la persona ficticia.
+    if (demoPub && !/^#demo\b/.test(location.hash)) { location.reload(); return; }
+    if (/^#demo\b/.test(location.hash)) { enterDemo(); return; }
     if (!location.hash || location.hash === '#' || /^#inicio/.test(location.hash)) { goHome(); return; }
     if (/^#diagnostico/.test(location.hash)) { state.mode = 'dx'; state.dx = null; render(); window.scrollTo(0, 0); }
     else if (/^#(gracias|entrar)/.test(location.hash)) { openActivation(); window.scrollTo(0, 0); }
