@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Xk2CP/sjBtYYAff3bdE99e9U+3Dqo8r3yzsm0ZK4CZc=' 'sha256-Y/nHTsP4JVO77v+x6GZHl7UPp82VdeUmdTiwXbruaEo=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-BpGLWzUQ1o8rrsYDPrhdSlu0fIvi/Xo+FwzFN8nBbo4=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-z5kiD6kiplOs+isfPuvedCVJZFymmY2iVCieQ/g9Bfg=' 'sha256-Y/nHTsP4JVO77v+x6GZHl7UPp82VdeUmdTiwXbruaEo=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-j6RglsJkunafypMYosxnT9L+R2nuFO+4w0Ly2JXKSjk=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -637,6 +637,18 @@ dl.gains { margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
 .cmp-yes { color: var(--ink); }
 .cmp-h .cmp-yes, .cmp-h > span:last-child { color: var(--mint); }
 @media (max-width: 480px) { .cmp-r { grid-template-columns: 1fr 1fr; } .cmp-r > b { grid-column: 1 / -1; } .cmp-h > span:first-child { display: none; } }
+.tour-back { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 40; }
+.tour { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 24px)); z-index: 41; background: var(--raise); border: 1px solid var(--hair-2); border-radius: var(--r); box-shadow: var(--e3); padding: 18px 18px 14px; display: grid; gap: 8px; }
+.tour h3 { margin: 0; font: 700 20px/1.2 var(--font-display); }
+.tour p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.5; }
+.tour-dots { display: flex; gap: 5px; }
+.tour-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--hair-2); }
+.tour-dots i.on { width: 18px; background: var(--mint); }
+.tour-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+.tour-nav { display: flex; gap: 8px; }
+.bnav { z-index: 42; }
+.bnav-b.tour-hi { color: var(--mint); outline: 2px solid var(--mint); outline-offset: -2px; border-radius: 14px; }
+@media (prefers-reduced-motion: no-preference) { .tour { animation: tourIn .25s var(--ease); } @keyframes tourIn { from { opacity: 0; transform: translate(-50%, 8px); } } }
 .now-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .demo-pub { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 10px 14px; background: #F5B841; color: #1a1406; font-size: 14px; border-radius: 0 0 var(--r-sm) var(--r-sm); }
 .demo-pub b { font-weight: 700; }
@@ -986,8 +998,8 @@ var CONFIG = {
   planes: [
     {id: 'coaching', nombre: 'Programa MetaNutrición', precio: 29.90, pago: 'https://buy.stripe.com/14A4gzcKg0x8bCneLddAk04',
      resumen: '12 semanas de app y acompañamiento para aprender a comer mejor a tu ritmo.',
-     items: ['Acceso a la app durante 12 semanas: menú semanal, recetas y lista de la compra', 'Revisión semanal de tu check-in por WhatsApp (te respondo antes del martes)',
-             'Una videollamada de 15 minutos al mes (semanas 1, 5 y 9)', 'Una lección práctica y un reto cada semana para adaptar tus hábitos', 'Seguimiento de tu peso, cintura y constancia en la app']}
+     items: ['Acceso a la app durante 12 semanas: menú semanal, recetas y lista de la compra', 'Reporte semanal por WhatsApp: cada domingo me envías tu check-in y te respondo antes del martes',
+             'Videollamada mensual de 15 minutos conmigo: una cada mes, tres en total', 'Una lección práctica y un reto cada semana para adaptar tus hábitos', 'Seguimiento de tu peso, cintura y constancia en la app']}
   ],
   precioDespues: 39.90, // precio cuando se acaben las plazas de lanzamiento y para renovar (0 = no se muestra)
   // Acceso automático después de pagar (ver docs/acceso-automatico.md). Vacío = el acceso lo envía el coach a mano, como antes.
@@ -3048,10 +3060,40 @@ if (typeof module !== 'undefined') module.exports = MN;
       var own = null; if (!preview) { try { own = JSON.parse(lsGet(CLIENTSTORE + '-' + p.id) || 'null'); } catch (e) {} lsSet(CLIENTSTORE, token); }
       if (!own && !p.w) { own = MN.pickWeek(d); if (!preview) lsSet(CLIENTSTORE + '-' + p.id, JSON.stringify(own)); }
       state.week = own || p.w; state.day = (new Date().getDay() + 6) % 7;
+      state.tour = !preview && !lsGet(TOURSTORE) ? 0 : null;
       render();
       if (p.v === 2 && !preview) revalidate();
     });
   }
+  /* ---------- Recorrido por la app: al activar el acceso y la primera vez que se entra en este móvil ----------
+     Se puede saltar en cualquier momento y volver a ver desde Progreso. Solo guarda que ya se vio. */
+  var TOURSTORE = 'metanutricion-recorrido';
+  var TOUR = [
+    ['hoy', 'Bienvenida a tu programa', 'Te enseño la app en un minuto. Puedes saltarlo y volver a verlo cuando quieras desde Progreso.'],
+    ['hoy', 'Hoy', 'Cada día ves tu menú, marcas cómo ha ido, sumas tus vasos de agua y apuntas tu entreno. Con un par de toques es suficiente.'],
+    ['hoy', 'Tu reporte semanal por WhatsApp', 'Cada domingo haces tu check-in de un minuto (peso, cintura y cómo te has sentido) y lo envías por WhatsApp. Tu coach lo revisa y te responde antes del martes. Así se desbloquea la lección de la semana.'],
+    ['hoy', 'Tu videollamada mensual', 'Una vez al mes te aparece aquí el aviso para reservar 15 minutos con tu coach. En la llamada revisamos cómo vas y ajustamos tu plan.'],
+    ['menu', 'Menú', 'Tu semana completa con recetas y gramos. Si un plato no te apetece, cámbialo por otra combinación que cumple lo mismo. También tienes comidas libres caseras.'],
+    ['compra', 'Compra', 'La lista sale de tu menú, ordenada por secciones del súper y con el gasto estimado. Toca un producto para ver qué comprar y poner el precio de tu súper.'],
+    ['aprende', 'Aprende', 'Cada semana, una lección práctica corta y un reto. Lo que aprendes es tuyo: lo podrás seguir aplicando cuando termine el programa.'],
+    ['progreso', 'Progreso', 'Tu peso, tu cintura, tu constancia y tus logros. Desde aquí envías tu resumen a tu coach y puedes volver a ver este recorrido.']];
+  function tourView() {
+    var i = state.tour, st = TOUR[i], last = i === TOUR.length - 1;
+    return '<div class="tour-back" aria-hidden="true"></div><div class="tour" role="dialog" aria-modal="true" aria-labelledby="tourT">' +
+      '<div class="tour-dots" aria-label="Paso ' + (i + 1) + ' de ' + TOUR.length + '">' + TOUR.map(function (_, j) { return '<i' + (j === i ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
+      '<h3 id="tourT">' + esc(st[1]) + '</h3><p>' + esc(st[2]) + '</p>' +
+      '<div class="tour-row">' + (last ? '<span></span>' : '<button class="btn ghost small" id="tourSkip">Saltar</button>') +
+      '<span class="tour-nav">' + (i > 0 ? '<button class="btn small" id="tourPrev">Atrás</button>' : '') +
+      '<button class="btn primary small" id="tourNext">' + (last ? 'Empezar' : i === 0 ? 'Enséñamela' : 'Siguiente') + '</button></span></div></div>';
+  }
+  function tourGo(i) {
+    if (i < 0) i = 0;
+    if (i >= TOUR.length) { tourEnd(); return; }
+    state.tour = i; state.ctab = TOUR[i][0]; state.lesson = 0; state.open = -1; render(); window.scrollTo(0, 0);
+    var n = document.getElementById('tourNext'); if (n) n.focus();
+  }
+  function tourEnd() { state.tour = null; lsSet(TOURSTORE, '1'); state.ctab = 'hoy'; render(); window.scrollTo(0, 0); }
+
   /* ---------- Demo pública (#demo): la app de cliente con una persona ficticia ----------
      Datos inventados y marcados como ejemplo. No se guarda nada (lsSet no escribe), no se llama a Supabase,
      y los enlaces a WhatsApp, a la agenda, al calendario y al pago se bloquean con un aviso. */
@@ -3062,7 +3104,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     state.mode = 'client'; state.preview = true; state.tab = 'menu'; state.open = -1; state.act = null; state.ci = false;
     state.client = {id: 'demo', exp: '2099-12-31', n: d.nombre, st: addDays(todayISO(), -21), auto: false, plan: 'coaching'};
     prog = null; state.ctab = 'hoy'; state.msub = 'semana'; state.lesson = 0; state.quiz = {}; state.sim = {week: 4, sunday: false};
-    state.d = d; state.week = MN.pickWeek(d); state.day = (new Date().getDay() + 6) % 7;
+    state.d = d; state.week = MN.pickWeek(d); state.day = (new Date().getDay() + 6) % 7; state.tour = 0;
     render(); window.scrollTo(0, 0);
   }
   function demoToast(msg) {
@@ -3245,8 +3287,9 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (tab === 'progreso') h += progressView(plan, wk);
     h += '<nav class="bnav" aria-label="Secciones">' + [['hoy','Hoy','M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],['compra','Compra','M3 4h2l2.5 11h11L21 7H7M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01'],
       ['aprende','Aprende','M3 6l9-3 9 3-9 3zM7 8v5c0 1.5 2.5 3 5 3s5-1.5 5-3V8'],['progreso','Progreso','M4 19V5M4 19h16M8 15l4-4 3 3 5-6']].map(function (x) {
-      return '<button class="bnav-b" data-ctab="' + x[0] + '" aria-current="' + (tab === x[0] ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
+      return '<button class="bnav-b' + (state.tour != null && tab === x[0] ? ' tour-hi' : '') + '" data-ctab="' + x[0] + '" aria-current="' + (tab === x[0] ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
     }).join('') + '</nav>';
+    if (state.tour != null && TOUR[state.tour]) h += tourView();
     return h;
   }
 
@@ -3258,10 +3301,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     var mv = prog.done[t], pend = ciPending(wk), r = wk - 1, ci = prog.ci[r];
     // Orden de Hoy: check-in pendiente arriba; luego lo de cada día (menú, entreno, agua); lo semanal, en una sola lista abajo.
     var h = '<div class="cards">';
-    if (pend) h += '<article class="panel card wide ci-due"><h3 class="card-t">' + (isSunday() ? 'Es domingo: toca tu check-in' : 'Tienes pendiente tu check-in') + '</h3>' +
-      '<p class="meta">Un minuto: peso, cintura y cómo ha ido tu semana ' + r + '. Con esto tu coach ve tu avance y se desbloquea la lección de esta semana.</p>' +
+    if (pend) h += '<article class="panel card wide ci-due"><h3 class="card-t">' + (isSunday() ? 'Es domingo: toca tu reporte semanal' : 'Tienes pendiente tu reporte semanal') + '</h3>' +
+      '<p class="meta">Un minuto: peso, cintura y cómo ha ido tu semana ' + r + '. Lo envías por WhatsApp, tu coach te responde antes del martes y se desbloquea la lección de esta semana.</p>' +
       '<button class="btn primary" id="ciOpen">Hacer mi check-in</button></article>';
-    else if (ci && !ci.sent) h += '<article class="panel card wide ci-due"><h3 class="card-t">Envía tu check-in a tu coach</h3><p class="meta">Lo tienes guardado. Falta mandarlo por WhatsApp para que lo vea.</p>' + ciSendLink(r) + '</article>';
+    else if (ci && !ci.sent) h += '<article class="panel card wide ci-due"><h3 class="card-t">Envía tu reporte semanal a tu coach</h3><p class="meta">Lo tienes guardado. Falta mandarlo por WhatsApp para que lo revise.</p>' + ciSendLink(r) + '</article>';
     h += vcCard(wk);
     if (dayIdx === 6 || dayIdx === 2) h += prepCard(plan, dayIdx === 6 ? 0 : 3, dayIdx === 6 ? 2 : 4, true);
     h += '<article class="panel card wide"><div class="today-head"><div><h3 class="card-t">Tu menú de hoy</h3><p class="meta">' + day.name + ' · unos ' + mins + ' min de cocina</p></div></div>' +
@@ -3289,7 +3332,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     return h;
   }
 
-  /* ---------- Videollamada del plan Coaching: al empezar y cada 4 semanas, en domingo ---------- */
+  /* ---------- Videollamada mensual (semanas 1, 5 y 9 = una por mes del trimestre), en domingo ---------- */
   // Acceso automático: solo el plan Coaching. Enlaces creados a mano por el coach: también (el coach decide a quién se lo da).
   function vcOn() { var c = state.client; return !!c && (c.plan === 'coaching' || !c.auto); }
   // Semana de videollamada que toca ahora (la de la lista o la siguiente, por si se le pasó), o 0.
@@ -3298,10 +3341,10 @@ if (typeof module !== 'undefined') module.exports = MN;
   function vcCard(wk) {
     var V = CONFIG.videollamada || {}, s = vcDue(wk);
     if (!vcOn() || !s) return '';
-    var b = prog.vc[s], min = +V.minutos || 20, title = s === 1 ? 'Reserva tu videollamada de inicio' : 'Toca tu videollamada de la semana ' + s;
+    var b = prog.vc[s], min = +V.minutos || 20, nMes = ((V.semanas || []).indexOf(s) + 1) || 1, title = nMes === 1 ? 'Reserva tu videollamada de este mes' : 'Toca tu videollamada del mes ' + nMes;
     if (b && b.at) return '<article class="panel card wide"><h3 class="card-t">Tu videollamada con tu coach</h3><p class="meta">Domingo ' + esc(fmtDate(b.at)) + ' a las ' + esc(b.h) + ' · ' + min + ' minutos. Tu coach te confirma por WhatsApp y te manda el enlace.</p><button class="btn small" id="vcReset">Cambiar la hora</button></article>';
     if (b && b.ok) return '<article class="panel card wide"><h3 class="card-t">Videollamada reservada</h3><p class="meta">Te llega la confirmación con el enlace de la llamada por email.</p><button class="btn small" id="vcReset">Reservar otra hora</button></article>';
-    var h = '<article class="panel card wide ci-due" data-vcweek="' + s + '"><h3 class="card-t">' + title + '</h3><p class="meta">' + min + ' minutos, en domingo, para revisar cómo vas y ajustar tu plan.</p>';
+    var h = '<article class="panel card wide ci-due" data-vcweek="' + s + '"><h3 class="card-t">' + title + '</h3><p class="meta">' + 'Tu videollamada mensual: ' + min + ' minutos, en domingo, para revisar cómo vas y ajustar tu plan.</p>';
     if (/^https:\/\//.test(V.agenda || '')) return h + '<div class="row"><a class="btn primary" target="_blank" rel="noopener" href="' + esc(V.agenda) + '">Elegir día y hora</a><button class="btn small" id="vcOk">Ya la he reservado</button></div></article>';
     var opt = function (v, t) { return '<option value="' + esc(v) + '">' + esc(t) + '</option>'; };
     return h + '<div class="row"><label class="f">Domingo<select id="vcDay">' + vcSundays().map(function (x) { return opt(x, fmtDate(x)); }).join('') + '</select></label>' +
@@ -3376,7 +3419,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     var txt = 'Check-in de ' + state.d.nombre + ', semana ' + r + ' de 12:\n· Peso ' + dec(c.kg) + ' kg · cintura ' + dec(c.cm) + ' cm\n· Menú cumplido ' + c.s + (c.s === 1 ? ' día' : ' días') + (c.m ? ' (+' + c.m + ' a medias)' : '') + ' · entrenos ' + c.tr[0] + ' de ' + c.tr[1] + ' · agua ' + c.ag + ' días\n' +
       '· Hambre ' + c.ha + '/5 · energía ' + c.en + '/5 · sueño ' + c.su + '/5 · estrés ' + c.es + '/5\n· Pasos: ' + lab(PASOS_OPTS, c.pa) + ' · lo que más costó: ' + lab(DIF_OPTS, c.di).toLowerCase() +
       (c.no ? '\n· Nota: ' + c.no : '') + '\n\nCódigo de seguimiento: ' + ciCode(r);
-    return '<a class="btn ' + (small ? 'primary small' : 'primary') + '" data-cisent="' + r + '" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar a mi coach por WhatsApp</a>';
+    return '<a class="btn ' + (small ? 'primary small' : 'primary') + '" data-cisent="' + r + '" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar mi reporte por WhatsApp</a>';
   }
   // Tarjeta «Cocina una vez, come 3 días».
   function prepCard(plan, from, to, compact) {
@@ -3465,6 +3508,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     var txt = 'Resumen de ' + state.d.nombre + ' (semana ' + wk + ' de 12): peso inicial ' + fmtKg(state.d.peso) + ', actual ' + fmtKg(last) + ' (' + (diff > 0 ? '+' : '') + dec(Math.round(diff * 10) / 10) + ' kg). ' +
       days + ' días cumplidos, ' + Object.keys(prog.train || {}).length + ' entrenos, racha de ' + streak() + ', ' + lessonsRead + ' lecciones y ' + retos + ' retos. Adherencia media ' + adherenceAvg(wk) + ' %.' +
       (state.d.meta ? ' Meta: ' + fmtKg(+state.d.meta) + '.' : '') + (Object.keys(prog.waist).length ? ' Cintura: ' + Object.keys(prog.waist).map(function (k) { return 'S' + k + ' ' + dec(prog.waist[k]); }).join(', ') + ' cm.' : '');
+    h += '<article class="panel card wide"><div class="card-k">Cómo funciona la app</div><p class="meta">Repasa en un minuto todo lo que puedes hacer.</p><button class="btn small" id="tourAgain">Ver el recorrido otra vez</button></article>';
     h += '<article class="panel card wide"><div class="card-k">Revisión con tu coach</div><p class="meta">Envía tu resumen por WhatsApp para la revisión del trimestre o si tienes dudas.</p>' +
       '<a class="btn primary small" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar resumen por WhatsApp</a></article>' +
       (state.preview ? '' : '<article class="panel card wide"><div class="card-k">Este dispositivo</div><p class="meta">Si usas un móvil u ordenador compartido, cierra la sesión. Tu progreso guardado aquí no se borra.</p><button class="btn small" id="logout">Cerrar sesión</button></article>') + '</div>';
@@ -3706,6 +3750,10 @@ if (typeof module !== 'undefined') module.exports = MN;
       }
       render(); window.scrollTo(0, 0); return;
     }
+    if (b.id === 'tourNext') { tourGo(state.tour + 1); return; }
+    if (b.id === 'tourPrev') { tourGo(state.tour - 1); return; }
+    if (b.id === 'tourSkip') { tourEnd(); return; }
+    if (b.id === 'tourAgain') { tourGo(0); return; }
     if (b.id === 'toggleTrain') { var t3 = todayISO(); prog.train = prog.train || {}; if (prog.train[t3]) delete prog.train[t3]; else prog.train[t3] = 1; saveProg(); render(); return; }
     if (b.id === 'toggleDone') { var t2 = todayISO(); if (prog.done[t2]) delete prog.done[t2]; else prog.done[t2] = 1; saveProg(); render(); return; }
     if (b.id === 'saveKg') { var kg = parseFloat(String($('kgIn').value).replace(',', '.')); if (kg >= 35 && kg <= 250) { prog.w[progWeek()] = kg; saveProg(); render(); } else $('kgIn').focus(); return; }
