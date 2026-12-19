@@ -28,7 +28,7 @@ ul { padding-left: 20px; }
 <main>
 <a class="back" href="./">← Volver a la app</a>
 <h1>Privacidad y aviso legal</h1>
-<p class="meta">Última actualización: 10 de diciembre de 2026</p>
+<p class="meta">Última actualización: 19 de diciembre de 2026</p>
 
 <h2>Quién está detrás</h2>
 <p>MetaNutrición es un servicio de coaching de hábitos alimentarios prestado por Juan Felipe Morales, coach de hábitos (no dietista-nutricionista).</p>
@@ -40,17 +40,26 @@ ul { padding-left: 20px; }
   <li>Esos datos viajan dentro de tu enlace personal, firmados para que nadie pueda cambiarlos. El enlace no está cifrado: quien lo tenga puede leerlos, así que no lo compartas.</li>
   <li>Lo que registras en la app (peso semanal, cintura, agua, lecciones, retos) se guarda solo en tu móvil. No lo vemos ni lo almacenamos en ningún servidor.</li>
   <li>Las respuestas del diagnóstico gratis se quedan en tu móvil. Se guardan ahí para que, después de pagar, puedas enviarlas a tu coach con un toque.</li>
-  <li>Cada domingo la app te pide un check-in: peso, cintura, cómo has comido, entrenado, dormido y cómo te has sentido (hambre, energía, estrés), pasos y lo que más te ha costado. Es la información que tu coach necesita para hacer el seguimiento.</li>
+  <li>Cada domingo la app te pide un check-in: peso, cintura, cómo has comido, entrenado, dormido y cómo te has sentido (hambre, energía, estrés), pasos y lo que más te ha costado. Con ella tu asistente IA revisa tu semana (ver «Asistente IA»).</li>
   <li>Solo recibimos tus datos cuando tú decides enviarlos, con los botones «Enviar a mi coach por WhatsApp» o «Enviar resumen por WhatsApp». Tu coach guarda tus check-ins en su propio dispositivo para ver tu evolución durante el programa y los borra al terminar el servicio, salvo que pidas renovarlo. Por WhatsApp se rigen también por la política de privacidad de WhatsApp.</li>
-  <li>El servicio se presta en línea: por la app, por WhatsApp y por videollamada.</li>
+  <li>El servicio se presta en línea, dentro de la app: plan, asistente IA, revisión semanal e informes de progreso en PDF. El informe en PDF se crea en tu móvil con tus registros y no se envía a ningún servidor. WhatsApp queda para incidencias con la app o con tu pago.</li>
 </ul>
 
 <h2>Tu acceso al área privada</h2>
 <p>Cuando pagas, guardamos un registro de tu acceso: tu email, tu nombre, el plan, las fechas de inicio y fin, el importe y la referencia del pago en Stripe. Nunca guardamos ahí datos de salud: tu diagnóstico se queda en tu móvil y el menú se calcula allí. Para entrar, te enviamos un código a tu email; así sabemos que el email es tuyo sin pedirte contraseña.</p>
 <p>Este registro se guarda en Supabase (Supabase, Inc.), en un servidor de la Unión Europea, y los emails del código se envían con un proveedor de envío de correo. Los dos actúan como encargados del tratamiento, con contrato de protección de datos. Lo tratamos para cumplir el contrato del servicio y lo conservamos mientras dure tu programa y hasta 12 meses después (para renovaciones o reclamaciones), salvo que pidas borrarlo antes. Las facturas siguen en Stripe el tiempo que exige la ley fiscal.</p>
 
+<h2 id="asistente">Asistente IA</h2>
+<p>La app incluye un asistente de inteligencia artificial. Es una IA, no una persona: puede equivocarse y no sustituye a un profesional sanitario. Solo funciona si lo activas y das tu consentimiento explícito en la propia pantalla del asistente.</p>
+<ul>
+  <li><b>Qué se envía:</b> cada vez que le escribes o pides tu revisión del domingo, la app envía tu pregunta, los últimos mensajes de la conversación y un resumen de tu plan y tus check-ins (edad, sexo, altura, peso, cintura, objetivo, preferencias de comida, constancia y cómo te has sentido). No se envían tu nombre ni tu email. También se envía tu código de acceso, para comprobar que tu plan está activo.</li>
+  <li><b>Quién lo recibe:</b> nuestra función en Supabase (servidor en la Unión Europea) lo pasa al servicio de IA de Anthropic (Anthropic, PBC), que genera la respuesta. Anthropic actúa como encargado del tratamiento, con contrato de protección de datos, y procesa la petición fuera del Espacio Económico Europeo (Estados Unidos), con las garantías de las cláusulas contractuales tipo de la Comisión Europea. Según sus condiciones comerciales, no usa estos datos para entrenar sus modelos y solo los conserva un tiempo limitado por seguridad y prevención de abusos.</li>
+  <li><b>Qué se guarda:</b> nosotros no guardamos tus mensajes ni las respuestas. Solo guardamos cuántos mensajes has enviado cada día (con tu código de acceso) para limitar el uso. La conversación se queda en tu móvil.</li>
+  <li><b>Base legal:</b> tu consentimiento explícito para los datos de salud. Puedes retirarlo cuando quieras con «Desactivar el asistente y borrar la conversación»; el resto de la app sigue funcionando.</li>
+</ul>
+
 <h2>Para qué los usamos</h2>
-<p>Solo para preparar tu plan orientativo y hacer el seguimiento que contrataste. Tus datos de salud (peso, medidas, condiciones de salud) se tratan con tu consentimiento explícito, que das al marcar la casilla del diagnóstico y puedes retirar cuando quieras. El resto se trata para cumplir el contrato del servicio. No vendemos ni cedemos tus datos a terceros.</p>
+<p>Solo para preparar tu plan orientativo, responderte en el asistente y hacer el seguimiento que contrataste. Tus datos de salud (peso, medidas, condiciones de salud) se tratan con tu consentimiento explícito, que das al marcar la casilla del diagnóstico y puedes retirar cuando quieras. El resto se trata para cumplir el contrato del servicio. No vendemos ni cedemos tus datos a terceros.</p>
 
 <h2>Pagos</h2>
 <p>Los pagos se hacen en una página segura de Stripe (Stripe Payments Europe, Ltd., Irlanda). Stripe recibe tu nombre, email y los datos de pago; nosotros nunca vemos ni guardamos los datos de tu tarjeta. A Stripe no le enviamos ningún dato de salud: solo el plan elegido y por qué canal nos conociste. Las facturas se conservan el tiempo que exige la ley fiscal. Puedes consultar la <a href="https://stripe.com/es/privacy" target="_blank" rel="noopener">privacidad de Stripe</a>.</p>
