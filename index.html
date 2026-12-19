@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kG37/FPhV5Y3foqG/ZjyKVveqCMXlzpOhanmdS6TB+s=' 'sha256-Y/nHTsP4JVO77v+x6GZHl7UPp82VdeUmdTiwXbruaEo=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-Z1eJbChWyp72JJX+plXJ01zQn+HThmGmcdnizS+ATSo=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rvUoRvwZywMAo4IWLkKrMVTA2jJNcIBWF2Rk2XAaG8M=' 'sha256-4PiOe1Ys5yzmX3JcsZMr5hQpiYh7hlaQxhObw7zaioY=' 'sha256-qF4+LaGo3J1nFmCzVnzwOFj40U2x7C9BjolepRzoByk=' 'sha256-POPvCpWY5tWnB8rZClZiL/NbSYtsLODcS8X1BxBm8nk=' 'sha256-ZncxVjIKCXUGKA8zm0TCvB+6oywUidXnrsJzYPRKZqo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="MetaNutrición: tu programa de hábitos alimentarios de 12 semanas.">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MetaNutrición">
 <meta property="og:title" content="MetaNutrición · Diagnóstico gratis en 2 minutos">
-<meta property="og:description" content="Descubre tus calorías, tu ritmo saludable y cómo entrenar. Programa de hábitos de 12 semanas con seguimiento por WhatsApp.">
+<meta property="og:description" content="Descubre tus calorías, tu ritmo saludable y cómo entrenar. Programa de hábitos de 12 semanas con asistente IA y revisión semanal en la app.">
 <meta property="og:url" content="https://app.metanutricion.es/">
 <meta property="og:image" content="https://app.metanutricion.es/icon-512.png">
 <meta property="og:locale" content="es_ES">
@@ -855,6 +855,58 @@ body.coach .seg-b { white-space: nowrap; }
 .pw input { width: 100%; padding-right: 76px; }
 .pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--mint); font: 600 14px/1 var(--font, inherit); padding: 10px; cursor: pointer; }
 .act input[readonly] { color: var(--soft); }
+
+/* ---------- Asistente IA, revisión semanal e informe PDF ---------- */
+.bnav.six { grid-template-columns: repeat(6, 1fr); }
+.bnav.six .bnav-b { font-size: 10.5px; }
+.bnav.six .bnav-b svg { width: 21px; height: 21px; }
+.panel.asi, .panel.asi-intro { padding: 18px 16px; }
+.asi-intro h2, .asi-head h2 { margin: 0 0 2px; }
+button.linkish { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 13.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--muted); }
+.asi-intro ul { margin: 8px 0 12px; padding-left: 20px; display: grid; gap: 4px; }
+.asi-head { display: grid; gap: 0; }
+.asi-head .meta { margin: 0; }
+.asi-log { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; min-height: 120px; }
+.asi-msg { max-width: 88%; padding: 10px 13px; border-radius: 16px; line-height: 1.5; font-size: 15px; overflow-wrap: anywhere; }
+.asi-msg p { margin: 0 0 6px; } .asi-msg p:last-child { margin-bottom: 0; }
+.asi-msg ul, .asi-msg ol { margin: 4px 0 6px; padding-left: 20px; }
+.asi-msg.me { align-self: flex-end; background: color-mix(in srgb, var(--brand) 22%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent); border-bottom-right-radius: 6px; }
+.asi-msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 6px; white-space: pre-wrap; }
+.asi-msg.bot p, .asi-msg.bot ul, .asi-msg.bot ol { white-space: normal; }
+.asi-msg.typing { color: var(--muted); font-style: italic; }
+.asi-empty { text-align: center; padding: 18px 8px; }
+.asi-sug { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.asi-chip { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; cursor: pointer; min-height: 34px; }
+.asi-chip:active { transform: scale(.97); }
+.asi-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+.asi-form textarea { width: 100%; min-height: 46px; max-height: 160px; resize: vertical; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; }
+.asi-form button { min-height: 46px; }
+.asi-note { margin-top: 10px; font-size: 12.5px; }
+.rev-card h3 { margin: 0 0 6px; }
+.rev-list { margin: 6px 0 10px; padding-left: 20px; display: grid; gap: 4px; }
+.note.warn { border-color: color-mix(in srgb, var(--bad) 55%, transparent); color: var(--ink); }
+.informe { display: none; }
+@media print {
+  @page informe { size: A4 portrait; margin: 14mm; }
+  body.print-informe { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+  body.print-informe #printArea { page: informe; }
+  #printArea .informe { display: block; page: informe; color: #0A0F0D; font-size: 11.5pt; line-height: 1.45; }
+  .informe .inf-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #007A56; padding-bottom: 8px; margin-bottom: 14px; }
+  .informe .inf-brand { font-weight: 800; font-size: 18pt; color: #007A56; }
+  .informe h1 { font-size: 16pt; margin: 0; } .informe h2 { font-size: 12.5pt; margin: 0 0 6px; color: #007A56; }
+  .informe .inf-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .informe .inf-kpi { border: 1px solid #cfd8d4; border-radius: 8px; padding: 8px; break-inside: avoid; }
+  .informe .inf-kpi b { display: block; font-size: 15pt; }
+  .informe .inf-kpi span { font-size: 9pt; color: #555; }
+  .informe .inf-kpi small { display: block; font-size: 8.5pt; color: #555; }
+  .informe .inf-sec { margin-bottom: 14px; break-inside: avoid; }
+  .informe .inf-tab { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .informe .inf-tab th, .informe .inf-tab td { border-bottom: 1px solid #dde4e1; padding: 4px 6px; text-align: left; vertical-align: top; }
+  .informe .inf-tab th { color: #555; font-weight: 600; }
+  .informe .inf-foot { border-top: 1px solid #cfd8d4; padding-top: 6px; font-size: 8.5pt; color: #555; }
+  .informe .wchart { max-height: 70mm; }
+  .informe .wline { stroke: #007A56; } .informe .wdot { fill: #fff; stroke: #007A56; } .informe .wlab { fill: #555; } .informe .wbase { stroke: #bbb; }
+}
 </style>
 </head>
 <body>
@@ -993,9 +1045,12 @@ var CONFIG = {
   coachPublicKey: 'VDNJlk9PFL6bYSHMQB1-aHT1SRqzQTUjt6BzvupT_P0.MQ_aHJ_f7pRcV8_JAVqKa_r-9XsdZ6FerLDFMu4IBVQ',  // tu clave pública de coach (pestaña Cliente). Con ella, solo tus dispositivos pueden crear planes.
   youtube: '',         // tu canal, p. ej. 'https://www.youtube.com/@metanutricion'
   whatsapp: '34641094154',        // tu número con prefijo, sin espacios ni +, p. ej. '34600111222'
-  // Videollamadas del plan Coaching, siempre en domingo. agenda: enlace de tu página de reservas de Google Calendar
-  // (p. ej. 'https://calendar.app.google/xxxx'). Si está vacío, la persona elige día y hora y te lo pide por WhatsApp.
-  videollamada: {agenda: 'https://calendar.app.google/G81bmp1XLgUv7dLT9', semanas: [1, 5, 9], horas: ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'], minutos: 15},
+  // Videollamadas: DESACTIVADAS (Juan, 19/12/2026). En su lugar, informe de progreso en PDF en las semanas 4, 8 y 12.
+  // Para volver a activarlas: semanas: [1, 5, 9] y agenda: 'https://calendar.app.google/G81bmp1XLgUv7dLT9'.
+  videollamada: {agenda: '', semanas: [], horas: ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'], minutos: 15},
+  // Asistente IA dentro de la app (chat + revisión del domingo). Necesita la función de Supabase «asistente» desplegada
+  // y el secreto ANTHROPIC_API_KEY (ver docs/asistente-ia.md). false = la app vuelve al reporte por WhatsApp.
+  asistente: true,
   amazonTag: '',       // tu identificador de afiliado de Amazon, si lo tienes
   imgBase: '',         // carpeta con tus fotos de producto (p. ej. 'img/'): img/pollo.jpg, img/arroz.jpg...
   freeDay: 5,          // día de la comida libre: 0 lunes ... 5 sábado, 6 domingo
@@ -1008,9 +1063,9 @@ var CONFIG = {
   // El enlace de pago tiene en Stripe un límite de 20 pagos: al llegar a 20 se cierra solo.
   planes: [
     {id: 'coaching', nombre: 'Programa MetaNutrición', precio: 29.90, pago: 'https://buy.stripe.com/14A4gzcKg0x8bCneLddAk04',
-     resumen: '12 semanas de app y acompañamiento para aprender a comer mejor a tu ritmo.',
-     items: ['Acceso a la app durante 12 semanas: menú semanal, recetas y lista de la compra', 'Reporte semanal por WhatsApp: cada domingo me envías tu check-in y te respondo antes del martes',
-             'Videollamada mensual de 15 minutos conmigo: una cada mes, tres en total', 'Una lección práctica y un reto cada semana para adaptar tus hábitos', 'Seguimiento de tu peso, cintura y constancia en la app']}
+     resumen: '12 semanas de app con asistente IA para aprender a comer mejor a tu ritmo.',
+     items: ['Acceso a la app durante 12 semanas: menú semanal, recetas y lista de la compra', 'Asistente IA en la app, a cualquier hora: resuelve tus dudas con los datos de tu plan',
+             'Revisión de tu semana cada domingo: haces tu check-in y recibes al momento hasta 3 ajustes', 'Informe de progreso en PDF, fácil de leer, en las semanas 4, 8 y 12', 'Una lección práctica y un reto cada semana para adaptar tus hábitos', 'Seguimiento de tu peso, cintura y constancia en la app']}
   ],
   precioDespues: 39.90, // precio cuando se acaben las plazas de lanzamiento y para renovar (0 = no se muestra)
   pagoDespues: 'https://buy.stripe.com/fZu5kD6lSa7I35ReLddAk05', // enlace de pago de 39,90 €: la app lo usa sola cuando quedan 0 plazas
@@ -1028,7 +1083,7 @@ var CONFIG = {
   plazasLibres: 20,    // plazas que quedan. Se actualiza solo al abrir la app (Supabase cuenta los pagos de 29,90 €); este número es solo el de respaldo. Con 0, la oferta pasa sola a precioDespues.
   entregaHoras: 24,    // en cuánto tiempo prometes enviar el acceso después del pago
   garantiaDias: 7,     // días de garantía de devolución
-  coach: {nombre: 'Juan Morales', texto: 'Coach de hábitos y director de un gimnasio en Madrid. Te acompaño en línea, por WhatsApp y videollamada, durante las 12 semanas.', foto: ''}  // foto: p. ej. 'coach.jpg' subida al repositorio
+  coach: {nombre: 'Juan Morales', texto: 'Coach de hábitos y director de un gimnasio en Madrid. He creado el método de MetaNutrición y el asistente que te acompaña en la app durante las 12 semanas.', foto: ''}  // foto: p. ej. 'coach.jpg' subida al repositorio
 };
 </script>
 
@@ -1113,7 +1168,7 @@ var PROGRAM = {
      p:['El peso sube y baja cada día por agua, sal y digestión: mira la tendencia de varias semanas.',
         'Si pierdes centímetros de cintura, estás perdiendo grasa aunque el peso no se mueva.',
         'Antes de comer menos, revisa si de verdad cumples el menú 5 de 7 días.',
-        'Si llevas 3 semanas sin cambios cumpliendo, escríbeme y ajustamos.'],
+        'Si llevas 3 semanas sin cambios cumpliendo, pregúntale a tu asistente: revisará contigo raciones y pasos.'],
      q:[['¿Qué mirar para ver si avanzas?',['El peso de un solo día','La tendencia y las medidas','Nada'],1],
         ['Si la cintura baja pero el peso no...',['Estás perdiendo grasa','No funciona','Hay que dejarlo'],0],
         ['Tras 3 semanas sin cambios cumpliendo...',['Ajustamos el plan contigo','Comes la mitad','Lo dejas'],0]]},
@@ -1125,7 +1180,7 @@ var PROGRAM = {
      q:[['¿Qué 4 piezas tiene una comida?',['Proteína, carbohidrato, grasa y verdura','Pan, postre, café y fruta','Solo proteína'],0],
         ['Si cambias arroz por patata...',['Cambias una pieza del mismo tipo','Rompes el plan','Tienes que ayunar'],0],
         ['¿Para qué sirve montar tu menú?',['Para comer sin depender de nadie','Para nada','Para gastar más'],0]]},
-    {t:'Mantener lo conseguido', e:'🏁', reto:'Envía tu resumen final por WhatsApp para la revisión.',
+    {t:'Mantener lo conseguido', e:'🏁', reto:'Descarga tu informe final en PDF y apunta los 3 hábitos que vas a mantener.',
      p:['Mantener es seguir con los hábitos, no volver a como comías antes.',
         'Pésate una vez a la semana y vigila la tendencia.',
         'Sigue usando la lista de la compra y la comida libre semanal.',
@@ -2364,7 +2419,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     ['picoteo', 'Picoteo o como por ansiedad', 'Comidas con proteína y fibra que sacian y una lección para distinguir hambre de antojo. Si sientes que la comida te controla, te diré con honestidad que lo hables con un profesional sanitario.'],
     ['dejo', 'Empiezo y lo dejo', 'Un check-in cada domingo y un plan que sigue aunque falles un día. La constancia se entrena, semana a semana.'],
     ['fuera', 'Como mucho fuera de casa', 'Tápers fáciles para los días de oficina y pautas para elegir bien en el menú del día.'],
-    ['solo', 'Lo hago por mi cuenta y me desmotivo', 'No vas por tu cuenta: tu coach lee tu semana y te responde.'],
+    ['solo', 'Lo hago por mi cuenta y me desmotivo', 'No vas por tu cuenta: cada domingo tu asistente revisa tu semana, y resuelve tus dudas cuando las tengas.'],
     ['primera', 'Es mi primera vez', 'Empiezas con un método claro desde el primer día, sin malos hábitos de dietas anteriores que deshacer.']
   ];
   var SIENTO_OPTS = [['energia', 'Con energía todo el día'], ['ropa', 'A gusto con mi ropa'], ['fuerte', 'Más fuerte'], ['paz', 'En paz con la comida'], ['orgullo', 'Orgullo de haberlo conseguido']];
@@ -2417,7 +2472,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     var c = CONFIG.coach || {}; if (!c.nombre) return '';
     var ini = c.nombre.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
     var pic = c.foto ? '<img class="coach-pic" src="' + esc(c.foto) + '" alt="" width="56" height="56">' : '<span class="coach-pic" aria-hidden="true">' + esc(ini) + '</span>';
-    return '<div class="coach-card">' + pic + '<div><div class="card-k">Tu coach</div><b>' + esc(c.nombre) + '</b><p class="meta" style="margin:2px 0 0">' + esc(c.texto || '') + '</p></div></div>';
+    return '<div class="coach-card">' + pic + '<div><div class="card-k">Quién está detrás</div><b>' + esc(c.nombre) + '</b><p class="meta" style="margin:2px 0 0">' + esc(c.texto || '') + '</p></div></div>';
   }
   // Origen del cliente según el enlace: #diagnostico-ig, -gym, -wa, -tt, -yt.
   var SRC = {ig: 'Instagram', gym: 'el gimnasio', wa: 'WhatsApp', tt: 'TikTok', yt: 'YouTube', demo: 'la demo'};
@@ -2468,7 +2523,7 @@ if (typeof module !== 'undefined') module.exports = MN;
       return single ? '<div class="plan" aria-checked="true">' + inner + '</div>' : '<button class="plan" role="radio" data-plan="' + esc(p.id) + '" aria-checked="' + (p.id === sel.id) + '">' + inner + '</button>';
     };
     return '<section class="dx-sec offer" id="dxOffer"><h3>' + (ps.length === 1 ? 'Tu programa de 12 semanas' : 'Elige cómo quieres hacerlo') + '</h3>' +
-      '<p class="meta">Todo en línea: app, WhatsApp y videollamada.' + (sl ? ' ' + sl : '') + '</p>' +
+      '<p class="meta">Todo dentro de la app: plan, asistente IA, revisión semanal e informes en PDF.' + (sl ? ' ' + sl : '') + '</p>' +
       (ps.length === 1 ? '<div class="plans">' + card(ps[0], true) + '</div>' : '<div class="plans" role="radiogroup" aria-label="Planes">' + ps.map(function (p) { return card(p, false); }).join('') + '</div>') +
       '<p class="meta" style="margin:0"><a class="linkish" href="#demo">Ver la app por dentro antes de decidir (demo con datos de ejemplo)</a></p>' +
       '<p class="meta" style="margin:0">Lo que aprendes es tuyo: podrás seguir aplicándolo cuando terminen las 12 semanas. El acceso a la app y el acompañamiento duran 3 meses.</p>' +
@@ -2648,7 +2703,7 @@ if (typeof module !== 'undefined') module.exports = MN;
   function dxProjection(d, g) {
     var end = dxDate(84);
     if (d.objetivo === 'man') return '<section class="dx-sec"><h3>Tu ritmo saludable</h3><div class="goal-range">Peso estable (±1 kg), más fuerza y menos cintura</div>' +
-      '<p class="meta" style="margin:0">El ' + end + ' revisas tu cambio con tu coach.</p></section>';
+      '<p class="meta" style="margin:0">El ' + end + ' revisas tu cambio en tu informe final.</p></section>';
     var W = 320, H = 150, px = 34, py = 16, w0 = d.peso, ys = [w0, w0 + g.lo, w0 + g.hi], ymin = Math.min.apply(null, ys) - 0.6, ymax = Math.max.apply(null, ys) + 0.6;
     var X = function (wk) { return px + wk / 12 * (W - px - 26); }, Y = function (kg) { return py + (ymax - kg) / (ymax - ymin) * (H - py * 2); };
     var top = [], bot = [];
@@ -2668,7 +2723,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     }).join('');
     return '<section class="dx-sec"><h3>Tu ritmo saludable</h3><div class="goal-range">' +
       (d.objetivo === 'def' ? signedKg(g.hi) + ' a ' + signedKg(g.lo) : signedKg(g.lo) + ' a ' + signedKg(g.hi)) + '</div>' + svg + '<div class="pj-steps">' + steps + '</div>' +
-      '<p class="meta" style="margin:0">Si cumples el plan 5 de cada 7 días. Cada cuerpo va a su ritmo y no es una promesa: es la referencia con la que tu coach ajusta. Si empiezas esta semana, tu semana 12 acaba el ' + end + '.</p>' +
+      '<p class="meta" style="margin:0">Si cumples el plan 5 de cada 7 días. Cada cuerpo va a su ritmo y no es una promesa: es la referencia con la que se revisa tu avance cada semana. Si empiezas esta semana, tu semana 12 acaba el ' + end + '.</p>' +
       (g.weeksNeeded ? '<p class="meta" style="margin:0">Tu meta de ' + fmtKg(g.meta) + ' está a unas ' + g.weeksNeeded + ' semanas a un ritmo saludable' + (g.weeksNeeded > 12 ? ': estas 12 semanas son la primera etapa.' : '.') + '</p>' : '') +
       g.notes.map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') + '</section>';
   }
@@ -2681,7 +2736,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     }
     if (plan) cards.push(['Precio real', eur(plan.precio / 84) + ' al día', 'El plan ' + plan.nombre + ' son ' + eur2(plan.precio) + ' € por 12 semanas' + (plan.precio / 84 < 1.5 ? ', menos que un café al día' : '') + '.' + (c ? ' Tu compra de la semana con este menú: unos ' + eur(c.week) + '.' : '')]);
     cards.push(['Tiempo y cabeza', 'Cero decisiones', 'Menú de 7 días' + (d.tiempo === 'poco' ? ' con platos de 20 minutos' : '') + ' y lista de la compra por secciones hechos para ti. Una compra a la semana y sabes qué comer cada día.']);
-    cards.push(['Constancia', 'No vas por tu cuenta', 'Cada domingo haces tu check-in y ves tu avance' + (plan && plan.id !== 'esencial' ? ', y tu coach lo lee y te responde por WhatsApp' : '') + '. La constancia es lo que cambia el resultado, no la fuerza de voluntad.']);
+    cards.push(['Constancia', 'No vas por tu cuenta', 'Cada domingo haces tu check-in y ves tu avance' + (plan && plan.id !== 'esencial' ? ', y tu asistente lo revisa y te propone ajustes al momento' : '') + '. La constancia es lo que cambia el resultado, no la fuerza de voluntad.']);
     return '<section class="dx-sec"><h3>Lo que cambia cuando tienes un plan y alguien que te acompaña</h3><dl class="gains">' + cards.map(function (x) {
       return '<div class="gain"><dt>' + x[0] + '</dt><dd><b>' + esc(x[1]) + '</b><span class="meta">' + esc(x[2]) + '</span></dd></div>';
     }).join('') + '</dl>' +
@@ -2693,8 +2748,8 @@ if (typeof module !== 'undefined') module.exports = MN;
       ['Variedad', 'Es fácil repetir siempre lo mismo', 'Recetas y combinaciones para cambiar sin tener que pensar'],
       ['Compra', 'Lista de memoria o improvisada', 'Lista hecha a partir de tu menú, con el gasto estimado de la semana'],
       ['Seguimiento', 'Depende de que te acuerdes de apuntarlo', 'Check-in de un minuto cada domingo y tu evolución en gráficos'],
-      ['Constancia', 'Si un día fallas, es fácil dejarlo', 'Retos semanales y la revisión de tu coach cada semana'],
-      ['Dudas', 'Buscas en internet y cada fuente dice una cosa', 'Escribes a tu coach y tienes una videollamada al mes'],
+      ['Constancia', 'Si un día fallas, es fácil dejarlo', 'Retos semanales y la revisión de tu semana cada domingo'],
+      ['Dudas', 'Buscas en internet y cada fuente dice una cosa', 'Preguntas a tu asistente IA, que responde con los datos de tu plan, y recibes un informe en PDF cada mes'],
       ['Aprendizaje', 'Por tu cuenta, a tu ritmo', '12 lecciones prácticas para que el método sea tuyo']];
     return '<div class="cmp" role="table" aria-label="Por tu cuenta o con MetaNutrición"><div class="cmp-r cmp-h" role="row"><span role="columnheader"></span><span role="columnheader">Por tu cuenta</span><span role="columnheader">Con MetaNutrición</span></div>' +
       rows.map(function (r) { return '<div class="cmp-r" role="row"><b role="rowheader">' + r[0] + '</b><span role="cell">' + esc(r[1]) + '</span><span role="cell" class="cmp-yes">' + esc(r[2]) + '</span></div>'; }).join('') + '</div>' +
@@ -2722,10 +2777,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     var c = CONFIG.coach || {}, first = esc(d.nombre.split(' ')[0]), coach = esc((c.nombre || 'Tu coach').split(' ')[0]);
     var food = d.dieta !== 'omni' ? 'tu alimentación ' + d.dieta : d.excl.length ? 'tus alergias' : 'lo que te gusta';
     return '<section class="dx-sec letter"><h3>Una nota de ' + coach + '</h3>' +
-      '<p>' + first + ', he visto tu diagnóstico. Si empezamos juntos, tu primera semana será así:</p><ol>' +
+      '<p>' + first + ', he visto tu diagnóstico. Si empiezas, tu primera semana será así:</p><ol>' +
       '<li>Comer tus ' + n0(t.kcal) + ' kcal en ' + d.comidas + ' comidas, con un menú que ya tiene en cuenta ' + food + (d.tiempo === 'poco' ? ' y tu poco tiempo para cocinar' : '') + '.</li>' +
       '<li>' + (tr.start ? 'Empezar con 2 días de fuerza' : tr.sessions.length + ' días de fuerza') + ' ' + (tr.lugar === 'casa' ? 'en casa' : 'en el gimnasio') + ' y ' + tr.steps + ' pasos al día.</li>' +
-      '<li>El domingo, tu primer check-in en la app: peso, cintura y cómo te has sentido. Con eso vemos qué ajustar.</li></ol>' +
+      '<li>El domingo, tu primer check-in en la app: peso, cintura y cómo te has sentido. Tu asistente lo revisa y te dice qué ajustar.</li></ol>' +
       '<p>No hace falta hacerlo perfecto. Hace falta hacerlo la mayoría de los días.</p><p class="sign">' + esc(c.nombre || '') + '</p></section>';
   }
   // Microcompromiso antes de ver el precio: cuántos días de cada 7 va a cumplir.
@@ -2733,7 +2788,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     var v = +d.compromiso || 0, msg = {3: 'Bien: empezamos con 3 y lo vamos subiendo. Lo importante es que sea real.', 4: 'Cuatro días es un buen punto de partida. Lo subimos cuando lo tengas dominado.',
       5: 'Cinco de siete es justo el ritmo de tu proyección.', 6: 'Seis días: ambicioso y posible. Si un día fallas, el plan sigue.', 7: 'Siete días. Recuerda: si un día fallas, no se empieza de cero.'}[v];
     return '<section class="dx-sec commit" id="dxCommit"><h3>Antes de elegir: ¿cuántos días de cada 7 te comprometes a cumplir tu menú?</h3>' +
-      '<p class="meta">Sé realista. Tu coach ajusta el plan a lo que puedas mantener.</p><div class="commit-row" role="radiogroup" aria-label="Días de compromiso">' +
+      '<p class="meta">Sé realista. El plan funciona con lo que puedas mantener.</p><div class="commit-row" role="radiogroup" aria-label="Días de compromiso">' +
       [3, 4, 5, 6, 7].map(function (n) { return '<button class="commit-b" data-commit="' + n + '" role="radio" aria-checked="' + (v === n) + '"><b>' + n + '</b><span>días</span></button>'; }).join('') + '</div>' +
       (msg ? '<p class="commit-msg">' + msg + '</p>' : '') + '</section>';
   }
@@ -3139,12 +3194,13 @@ if (typeof module !== 'undefined') module.exports = MN;
   var TOUR = [
     ['hoy', 'Bienvenida a tu programa', 'Te enseño la app en un minuto. Puedes saltarlo y volver a verlo cuando quieras desde Progreso.'],
     ['hoy', 'Hoy', 'Cada día ves tu menú, marcas cómo ha ido, sumas tus vasos de agua y apuntas tu entreno. Con un par de toques es suficiente.'],
-    ['hoy', 'Tu reporte semanal por WhatsApp', 'Cada domingo haces tu check-in de un minuto (peso, cintura y cómo te has sentido) y lo envías por WhatsApp. Tu coach lo revisa y te responde antes del martes. Así se desbloquea la lección de la semana.'],
-    ['hoy', 'Tu videollamada mensual', 'Una vez al mes te aparece aquí el aviso para reservar 15 minutos con tu coach. En la llamada revisamos cómo vas y ajustamos tu plan.'],
+    ['hoy', 'Tu revisión del domingo', 'Cada domingo haces tu check-in de un minuto (peso, cintura y cómo te has sentido). Tu asistente lo revisa al momento y te propone hasta 3 ajustes. Así se desbloquea la lección de la semana.'],
+    ['asistente', 'Tu asistente', 'Pregúntale lo que quieras sobre tu plan, a cualquier hora: qué cenar hoy, cómo cambiar un plato o qué hacer con un antojo. Responde con tus datos. Es una IA, no una persona.'],
     ['menu', 'Menú', 'Tu semana completa con recetas y gramos. Si un plato no te apetece, cámbialo por otra combinación que cumple lo mismo. También tienes comidas libres caseras.'],
     ['compra', 'Compra', 'La lista sale de tu menú, ordenada por secciones del súper y con el gasto estimado. Toca un producto para ver qué comprar y poner el precio de tu súper.'],
     ['aprende', 'Aprende', 'Cada semana, una lección práctica corta y un reto. Lo que aprendes es tuyo: lo podrás seguir aplicando cuando termine el programa.'],
-    ['progreso', 'Progreso', 'Tu peso, tu cintura, tu constancia y tus logros. Desde aquí envías tu resumen a tu coach y puedes volver a ver este recorrido.']];
+    ['progreso', 'Progreso', 'Tu peso, tu cintura, tu constancia y tus logros. En las semanas 4, 8 y 12 descargas aquí tu informe en PDF, y puedes volver a ver este recorrido.']];
+  if (CONFIG.asistente !== true) TOUR = TOUR.filter(function (x) { return x[0] !== 'asistente'; });
   function tourView() {
     var i = state.tour, st = TOUR[i], last = i === TOUR.length - 1;
     return '<div class="tour-back" aria-hidden="true"></div><div class="tour" role="dialog" aria-modal="true" aria-labelledby="tourT">' +
@@ -3319,7 +3375,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     }
     return '<article class="panel card wide"><div class="card-k">Tu adherencia</div><div class="kgrow"><div><div class="adh-big ' + (avg >= 80 ? 'ok' : '') + '">' + avg + ' %</div>' +
       '<span class="meta">Media del programa. Meta: 80 % o más.</span></div></div><div class="adh-bars" aria-hidden="true">' + bars + '</div><div class="adh-lab" aria-hidden="true">' + labs + '</div>' +
-      '<p class="meta">Cuenta tu menú cumplido, tus entrenos, el agua, la lección, el reto y el pesaje del domingo. Con un 80 % de adherencia, el plan funciona: si aun así no ves avance, tu coach lo revisa y lo ajusta contigo.</p></article>';
+      '<p class="meta">Cuenta tu menú cumplido, tus entrenos, el agua, la lección, el reto y el pesaje del domingo. Con un 80 % de adherencia, el plan funciona: si aun así no ves avance, tu asistente lo revisa contigo.</p></article>';
   }
 
   function clientApp(plan) {
@@ -3353,8 +3409,9 @@ if (typeof module !== 'undefined') module.exports = MN;
     if (tab === 'compra') h += shopView(plan) + suppView();
     if (tab === 'aprende') h += learnView(wk);
     if (tab === 'progreso') h += progressView(plan, wk);
-    h += '<nav class="bnav" aria-label="Secciones">' + [['hoy','Hoy','M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],['compra','Compra','M3 4h2l2.5 11h11L21 7H7M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01'],
-      ['aprende','Aprende','M3 6l9-3 9 3-9 3zM7 8v5c0 1.5 2.5 3 5 3s5-1.5 5-3V8'],['progreso','Progreso','M4 19V5M4 19h16M8 15l4-4 3 3 5-6']].map(function (x) {
+    if (tab === 'asistente' && asiOn()) h += asiView();
+    h += '<nav class="bnav' + (asiOn() ? ' six' : '') + '" aria-label="Secciones">' + [['hoy','Hoy','M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'],['menu','Menú','M4 5h16M4 12h16M4 19h10'],['compra','Compra','M3 4h2l2.5 11h11L21 7H7M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01'],
+      ['aprende','Aprende','M3 6l9-3 9 3-9 3zM7 8v5c0 1.5 2.5 3 5 3s5-1.5 5-3V8'],['progreso','Progreso','M4 19V5M4 19h16M8 15l4-4 3 3 5-6']].concat(asiOn() ? [['asistente','Asistente','M4 5h16v11H9l-5 4zM8 9h8M8 12h5']] : []).map(function (x) {
       return '<button class="bnav-b' + (state.tour != null && tab === x[0] ? ' tour-hi' : '') + '" data-ctab="' + x[0] + '" aria-current="' + (tab === x[0] ? 'page' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg><span>' + x[1] + '</span></button>';
     }).join('') + '</nav>';
     if (state.tour != null && TOUR[state.tour]) h += tourView();
@@ -3370,10 +3427,10 @@ if (typeof module !== 'undefined') module.exports = MN;
     // Orden de Hoy: check-in pendiente arriba; luego lo de cada día (menú, entreno, agua); lo semanal, en una sola lista abajo.
     var h = '<div class="cards">';
     if (pend) h += '<article class="panel card wide ci-due"><h3 class="card-t">' + (isSunday() ? 'Es domingo: toca tu reporte semanal' : 'Tienes pendiente tu reporte semanal') + '</h3>' +
-      '<p class="meta">Un minuto: peso, cintura y cómo ha ido tu semana ' + r + '. Lo envías por WhatsApp, tu coach te responde antes del martes y se desbloquea la lección de esta semana.</p>' +
+      '<p class="meta">Un minuto: peso, cintura y cómo ha ido tu semana ' + r + '. ' + (asiOn() ? 'Tu asistente lo revisa al momento, te propone ajustes y se desbloquea la lección de esta semana.' : 'Lo envías por WhatsApp, tu coach te responde antes del martes y se desbloquea la lección de esta semana.') + '</p>' +
       '<button class="btn primary" id="ciOpen">Hacer mi check-in</button></article>';
-    else if (ci && !ci.sent) h += '<article class="panel card wide ci-due"><h3 class="card-t">Envía tu reporte semanal a tu coach</h3><p class="meta">Lo tienes guardado. Falta mandarlo por WhatsApp para que lo revise.</p>' + ciSendLink(r) + '</article>';
-    h += vcCard(wk);
+    else if (ci && !ci.sent) h += '<article class="panel card wide ci-due"><h3 class="card-t">' + (asiOn() ? 'Recibe la revisión de tu semana' : 'Envía tu reporte semanal a tu coach') + '</h3><p class="meta">' + (asiOn() ? 'Tu check-in está guardado. Tu asistente lo revisa y te propone hasta 3 ajustes para esta semana.' : 'Lo tienes guardado. Falta mandarlo por WhatsApp para que lo revise.') + '</p>' + (state.revErr ? '<div class="err" role="alert">' + esc(state.revErr) + '</div>' : '') + ciSendBtn(r) + '</article>';
+    h += revCard(wk) + informeCard(wk, true);
     if (dayIdx === 6 || dayIdx === 2) h += prepCard(plan, dayIdx === 6 ? 0 : 3, dayIdx === 6 ? 2 : 4, true);
     h += '<article class="panel card wide"><div class="today-head"><div><h3 class="card-t">Tu menú de hoy</h3><p class="meta">' + day.name + ' · unos ' + mins + ' min de cocina</p></div></div>' +
       '<div class="today-meals">' + meals.map(function (m) {
@@ -3389,7 +3446,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     // Tu semana: lección, reto, check-in y constancia en una sola lista.
     var adh = adherence(wk);
     var ciRow = wk < 2 ? '<span class="meta">El domingo</span>' : pend ? '<button class="btn primary small" id="ciOpen">Hacer · 1 min</button>' :
-      ci && ci.sent ? '<span class="ok">' + ICON.check + ' Enviado</span>' : ciSendLink(r, true);
+      ci && ci.sent ? '<span class="ok">' + ICON.check + (asiOn() ? ' Revisado' : ' Enviado') + '</span>' : ciSendBtn(r, true);
     h += '<article class="panel card wide"><h3 class="card-t">Tu semana ' + wk + ' de ' + PROGRAM.weeks + '</h3><ul class="week-list">' +
       '<li><span>Lección: ' + esc(L.t) + '</span>' + (pend ? '<span class="meta">Tras tu check-in</span>' : '<button class="btn ' + (read ? 'small' : 'primary small') + '" data-lesson="' + wk + '">' + (read ? 'Repasar' : 'Empezar · 3 min') + '</button>') + '</li>' +
       '<li><label class="reto"><input type="checkbox" id="retoChk"' + (prog.reto[wk] ? ' checked' : '') + '><span>Reto: ' + esc(L.reto) + '</span></label></li>' +
@@ -3443,7 +3500,7 @@ if (typeof module !== 'undefined') module.exports = MN;
         return '<button class="scale-b" data-ci="' + k + ':' + (i + 1) + '" role="radio" aria-checked="' + (f[k] === i + 1) + '">' + o + '</button>'; }).join('') + '</div></div>';
     };
     return '<div class="panel ci"><button class="opt-btn" id="ciBack">← Volver</button><h2>Check-in de tu semana ' + r + '</h2>' +
-      '<p class="lead">Un minuto. Con esto tu coach ve tu avance y ajusta tu plan. Todo es obligatorio salvo la nota.</p>' +
+      '<p class="lead">Un minuto. ' + (asiOn() ? 'Con esto tu asistente revisa tu semana y te propone ajustes.' : 'Con esto tu coach ve tu avance y ajusta tu plan.') + ' Todo es obligatorio salvo la nota.</p>' +
       '<p class="ci-auto">Esta semana has registrado: menú cumplido <b>' + st.s + (st.s === 1 ? ' día' : ' días') + '</b>' + (st.m ? ' y <b>' + st.m + '</b> a medias' : '') + ' · entrenos <b>' + st.tr[0] + ' de ' + st.tr[1] + '</b> · agua completa <b>' + st.ag + (st.ag === 1 ? ' día' : ' días') + '</b>.</p>' +
       '<div class="row"><label class="f">Peso de hoy en ayunas (kg)<input type="number" id="ciKg" step="0.1" min="35" max="250" inputmode="decimal" value="' + esc(f.kg || '') + '"></label>' +
       '<label class="f">Cintura a la altura del ombligo (cm)<input type="number" id="ciCm" step="0.5" min="40" max="200" inputmode="decimal" value="' + esc(f.cm || '') + '"></label></div>' +
@@ -3452,7 +3509,7 @@ if (typeof module !== 'undefined') module.exports = MN;
         return '<button class="scale-b" data-ci="pa:' + o[0] + '" role="radio" aria-checked="' + (f.pa === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="f-group"><div class="f-lab">Lo que más te ha costado</div><div class="scale wrap" role="radiogroup" aria-label="Lo que más te ha costado">' + DIF_OPTS.map(function (o) {
         return '<button class="scale-b" data-ci="di:' + o[0] + '" role="radio" aria-checked="' + (f.di === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
-      '<label class="f">Algo que quieras contar a tu coach (opcional)<textarea id="ciNo" maxlength="280" rows="3">' + esc(f.no || '') + '</textarea></label>' +
+      '<label class="f">Algo que quieras contar ' + (asiOn() ? 'o preguntar a tu asistente' : 'a tu coach') + ' (opcional)<textarea id="ciNo" maxlength="280" rows="3">' + esc(f.no || '') + '</textarea></label>' +
       '<div class="err" role="alert" id="ciErr">' + esc(state.ciErr || '') + '</div><button class="btn primary big" id="ciSave">Guardar mi check-in</button></div>';
   }
   function ciRead() {
@@ -3577,11 +3634,250 @@ if (typeof module !== 'undefined') module.exports = MN;
       days + ' días cumplidos, ' + Object.keys(prog.train || {}).length + ' entrenos, racha de ' + streak() + ', ' + lessonsRead + ' lecciones y ' + retos + ' retos. Adherencia media ' + adherenceAvg(wk) + ' %.' +
       (state.d.meta ? ' Meta: ' + fmtKg(+state.d.meta) + '.' : '') + (Object.keys(prog.waist).length ? ' Cintura: ' + Object.keys(prog.waist).map(function (k) { return 'S' + k + ' ' + dec(prog.waist[k]); }).join(', ') + ' cm.' : '');
     h += '<article class="panel card wide"><div class="card-k">Cómo funciona la app</div><p class="meta">Repasa en un minuto todo lo que puedes hacer.</p><button class="btn small" id="tourAgain">Ver el recorrido otra vez</button></article>';
-    h += '<article class="panel card wide"><div class="card-k">Revisión con tu coach</div><p class="meta">Envía tu resumen por WhatsApp para la revisión del trimestre o si tienes dudas.</p>' +
-      '<a class="btn primary small" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar resumen por WhatsApp</a></article>' +
-      (state.preview ? '' : '<article class="panel card wide"><div class="card-k">Este dispositivo</div><p class="meta">Si usas un móvil u ordenador compartido, cierra la sesión. Tu progreso guardado aquí no se borra.</p><button class="btn small" id="logout">Cerrar sesión</button></article>') + '</div>';
+    h += informeCard(wk, false);
+    if (!asiOn()) h += '<article class="panel card wide"><div class="card-k">Revisión con tu coach</div><p class="meta">Envía tu resumen por WhatsApp para la revisión del trimestre o si tienes dudas.</p>' +
+      '<a class="btn primary small" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.whatsapp || '') + '?text=' + encodeURIComponent(txt) + '">Enviar resumen por WhatsApp</a></article>';
+    h +=       (state.preview ? '' : '<article class="panel card wide"><div class="card-k">Este dispositivo</div><p class="meta">Si usas un móvil u ordenador compartido, cierra la sesión. Tu progreso guardado aquí no se borra.</p><button class="btn small" id="logout">Cerrar sesión</button></article>') + '</div>';
     return h;
   }
+
+  /* ---------- Asistente IA: chat con los datos de la persona y revisión del check-in del domingo ----------
+     El consentimiento y la conversación se guardan solo en este móvil. Al preguntar se envían al servidor la pregunta,
+     los últimos mensajes y una ficha SIN nombre ni email (objetivo, plan, semana, check-ins); el servidor no guarda nada de eso.
+     En la demo y en la vista de prueba del coach responde con textos de ejemplo y no llama a ningún servidor. */
+  var ASISTORE = 'metanutricion-asistente-';
+  var ACT_NAME = {'1.2': 'sedentaria', '1.375': 'ligera (1 a 3 días por semana)', '1.55': 'moderada (3 a 5 días por semana)', '1.725': 'alta (6 a 7 días por semana)', '1.9': 'muy alta'};
+  var ASI_SUG = ['¿Qué ceno hoy si llego tarde y sin ganas de cocinar?', '¿Puedo cambiar el arroz de hoy por pasta?', 'Tengo antojo de dulce, ¿qué hago?', '¿Cómo voy esta semana?'];
+  function asiOn() { return CONFIG.asistente === true; }
+  function asiLive() { return asiOn() && sbOn() && !state.preview && !demoPub && !!lsGet(CLIENTSTORE); }
+  function asiLoad() {
+    if (state.asi && state.asi.id === state.client.id) return state.asi;
+    var o = null;
+    if (!state.preview) { try { o = JSON.parse(lsGet(ASISTORE + state.client.id) || 'null'); } catch (e) { o = null; } }
+    o = o && typeof o === 'object' ? o : {};
+    var m = Array.isArray(o.m) ? o.m.filter(function (x) { return x && (x.r === 'u' || x.r === 'a') && typeof x.t === 'string'; }).slice(-60) : [];
+    state.asi = {id: state.client.id, ok: typeof o.ok === 'string' ? o.ok : '', m: m, left: null, busy: false, err: ''};
+    return state.asi;
+  }
+  function asiSave() { var a = state.asi; if (a && !state.preview) lsSet(ASISTORE + a.id, JSON.stringify({ok: a.ok, m: a.m.slice(-60)})); }
+  function optLab(opts, v) { return (opts.filter(function (o) { return o[0] === v; })[0] || ['', ''])[1]; }
+  function optList(opts, vals) { return opts.filter(function (o) { return (vals || []).indexOf(o[0]) >= 0; }).map(function (o) { return o[1]; }).join(', '); }
+  function scaleLab(c, k) { var s = CI_SCALES.filter(function (x) { return x[0] === k; })[0]; return s && c[k] ? s[2][c[k] - 1].toLowerCase() : 'sin dato'; }
+  // Un check-in en una línea legible (para el asistente y para el informe).
+  function ciText(r) {
+    var c = prog.ci[r];
+    return 'Semana ' + r + ' (' + fmtDate(c.f) + '): ' + (c.kg ? 'peso ' + dec(c.kg) + ' kg, ' : 'sin peso, ') + (c.cm ? 'cintura ' + dec(c.cm) + ' cm, ' : '') +
+      'constancia ' + (c.adh || 0) + ' %, menú cumplido ' + c.s + ' días' + (c.m ? ' (+' + c.m + ' a medias)' : '') + ', entrenos ' + c.tr[0] + ' de ' + c.tr[1] +
+      ', agua completa ' + c.ag + ' días, hambre ' + scaleLab(c, 'ha') + ', energía ' + scaleLab(c, 'en') + ', sueño ' + scaleLab(c, 'su') + ', estrés ' + scaleLab(c, 'es') +
+      ', pasos ' + optLab(PASOS_OPTS, c.pa).toLowerCase() + ', lo que más costó: ' + optLab(DIF_OPTS, c.di).toLowerCase() + (c.no ? ', nota: «' + c.no + '»' : '') + '.';
+  }
+  // Ficha para el asistente: sin nombre, email ni teléfono.
+  function asiFicha(plan, wk) {
+    var d = state.d, t = plan.t, L = PROGRAM.lessons[wk - 1], out = [];
+    out.push('Objetivo: ' + MN.GOAL_NAME[d.objetivo].toLowerCase() + '. ' + (d.sexo === 'h' ? 'Hombre' : 'Mujer') + ', ' + d.edad + ' años, ' + d.altura + ' cm, ' + dec(d.peso) + ' kg al empezar' + (d.meta ? ', peso meta ' + dec(d.meta) + ' kg' : '') + '.');
+    out.push('Actividad: ' + (ACT_NAME[String(d.actividad)] || d.actividad) + '. Nivel de entreno: ' + String(MN.LEVEL_NAME[d.nivel] || '').toLowerCase() + '. Entreno propuesto: ' + d.entreno + ' días por semana ' + (d.lugar === 'casa' ? 'en casa' : 'en el gimnasio') + '.');
+    out.push('Plan diario: ' + n0(t.kcal) + ' kcal, proteína ' + n0(t.p) + ' g, carbohidratos ' + n0(t.c) + ' g, grasas ' + n0(t.f) + ' g, en ' + d.comidas + ' comidas.');
+    out.push('Alimentación: ' + ({omni: 'omnívora', vegetariana: 'vegetariana', vegana: 'vegana'}[d.dieta] || d.dieta) + (d.excl && d.excl.length ? '. Sin: ' + optList(EXCL_OPTS, d.excl).toLowerCase() : '') + (d.noGusta ? '. No le gusta: ' + d.noGusta : '') + (d.tiempo === 'poco' ? '. Tiene poco tiempo para cocinar entre semana' : '') + '.');
+    if ((d.frena || []).length) out.push('Lo que le ha frenado otras veces: ' + optList(FRENA_OPTS, d.frena).toLowerCase() + '.');
+    if ((d.siento || []).length) out.push('Cómo se quiere sentir en 12 semanas: ' + optList(SIENTO_OPTS, d.siento).toLowerCase() + '.');
+    if (d.motivo) out.push('Su motivo, en sus palabras: «' + d.motivo + '».');
+    if (+d.compromiso) out.push('Se comprometió a cumplir su menú ' + d.compromiso + ' de cada 7 días.');
+    out.push('Semana del programa: ' + wk + ' de ' + PROGRAM.weeks + '. Lección de esta semana: «' + L.t + '» (' + (prog.lessons[wk] && prog.lessons[wk].read ? 'leída' : 'sin leer') + '). Reto: ' + L.reto + (prog.reto[wk] ? ' (cumplido)' : '') + '.');
+    var day = plan.days[(new Date().getDay() + 6) % 7];
+    out.push('Menú de hoy (' + String(day.name).toLowerCase() + '): ' + day.meals.filter(function (m) { return m.recipe; }).map(function (m) {
+      return m.slot + ': ' + m.recipe.n + ' (' + m.items.map(function (it) { return it.g + ' g de ' + String(MN.FOODS[it.id].n).toLowerCase(); }).join(', ') + ')'; }).join('; ') + '.');
+    var st = weekStats(wk);
+    out.push('Esta semana lleva: menú cumplido ' + st.s + ' días' + (st.m ? ' y ' + st.m + ' a medias' : '') + ', entrenos ' + st.tr[0] + ' de ' + st.tr[1] + ', agua completa ' + st.ag + ' días. Racha actual: ' + streak() + ' días.');
+    var cis = Object.keys(prog.ci).map(Number).sort(function (a, b) { return a - b; }).slice(-4);
+    out.push(cis.length ? 'Últimos check-ins:\n' + cis.map(function (r) { return '- ' + ciText(r); }).join('\n') : 'Todavía no ha hecho ningún check-in.');
+    return out.join('\n');
+  }
+  // Formato mínimo de las respuestas: **negrita**, listas con «- » y párrafos. Todo pasa antes por esc().
+  function asiFormat(t) {
+    return String(t).trim().split(/\n{2,}/).map(function (p) {
+      var lines = p.split('\n'), bold = function (s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); };
+      if (lines.every(function (l) { return /^\s*([-*•]|\d+[.)])\s+/.test(l); })) {
+        var ol = /^\s*\d/.test(lines[0]);
+        return '<' + (ol ? 'ol' : 'ul') + '>' + lines.map(function (l) { return '<li>' + bold(l.replace(/^\s*([-*•]|\d+[.)])\s+/, '')) + '</li>'; }).join('') + '</' + (ol ? 'ol' : 'ul') + '>';
+      }
+      return '<p>' + lines.map(bold).join('<br>') + '</p>';
+    }).join('');
+  }
+  function asiBubble(m) { return '<div class="asi-msg ' + (m.r === 'u' ? 'me' : 'bot') + '">' + (m.r === 'u' ? '<p>' + esc(m.t).replace(/\n/g, '<br>') + '</p>' : asiFormat(m.t)) + '</div>'; }
+  function asiView() {
+    var a = asiLoad();
+    if (!a.ok) return '<div class="panel asi-intro"><h2>Tu asistente</h2>' +
+      '<p class="lead">Pregúntale lo que quieras sobre tu plan: qué comer hoy, cómo cambiar un plato, qué hacer con un antojo o cómo vas. Responde con tus datos y con el método del programa, a cualquier hora.</p>' +
+      '<ul class="ticks"><li>' + ICON.check + '<span>Es una inteligencia artificial, no una persona. Puede equivocarse.</span></li>' +
+      '<li>' + ICON.check + '<span>No sustituye a un profesional sanitario: no diagnostica ni trata enfermedades.</span></li>' +
+      '<li>' + ICON.check + '<span>Para responderte envía tu pregunta y un resumen de tu plan y tus check-ins, sin tu nombre ni tu email, a nuestro servidor y al servicio de IA de Anthropic (fuera de la UE). No se guardan: la conversación se queda solo en este móvil.</span></li>' +
+      '<li>' + ICON.check + '<span>Cada domingo, después de tu check-in, aquí recibes la revisión de tu semana.</span></li></ul>' +
+      '<label class="consent"><input type="checkbox" id="asiConsent"><span>Doy mi consentimiento explícito para que se usen mis datos de salud (peso, cintura y cómo me siento) para responderme en el asistente. Puedo retirarlo cuando quiera desde esta pantalla. <a href="privacidad.html#asistente" target="_blank" rel="noopener">Privacidad</a></span></label>' +
+      '<div class="err" role="alert" id="asiErr">' + esc(a.err || '') + '</div><button class="btn primary" id="asiStart">Activar mi asistente</button></div>';
+    return '<div class="panel asi"><div class="asi-head"><h2>Tu asistente</h2><p class="meta">Asistente IA del método MetaNutrición' + (a.left != null ? ' · te quedan ' + a.left + ' mensajes hoy' : '') + '</p></div>' +
+      '<div class="asi-log" id="asiLog" aria-live="polite">' + (a.m.length ? a.m.map(asiBubble).join('') : '<p class="meta asi-empty">Escribe tu duda o toca una de estas:</p>') + '</div>' +
+      (a.m.length < 2 && !a.busy ? '<div class="asi-sug">' + ASI_SUG.map(function (s, i) { return '<button class="asi-chip" data-asisug="' + i + '">' + esc(s) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="err" role="alert" id="asiErr">' + esc(a.err || '') + '</div>' +
+      '<div class="asi-form"><textarea id="asiIn" rows="2" maxlength="1000" placeholder="Escribe tu pregunta" aria-label="Tu pregunta"' + (a.busy ? ' disabled' : '') + '></textarea>' +
+      '<button class="btn primary" id="asiSend"' + (a.busy ? ' disabled' : '') + '>Enviar</button></div>' +
+      '<p class="meta asi-note">Respuestas generadas por IA. Pueden equivocarse: ante cualquier duda de salud, consulta a un profesional sanitario.' +
+      (CONFIG.whatsapp ? ' ¿Un problema con la app o con tu pago? <a href="' + waLink('Hola, tengo una incidencia con la app de MetaNutrición: ') + '" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.' : '') + '</p>' +
+      '<button class="linkish" id="asiOff">Desactivar el asistente y borrar la conversación</button></div>';
+  }
+  function asiScroll() { var l = $('asiLog'); if (l && l.lastElementChild) l.lastElementChild.scrollIntoView({block: 'end', behavior: 'smooth'}); }
+  function asiUrl() { return CONFIG.supabase.url.replace(/\/+$/, '') + '/functions/v1/asistente'; }
+  function asiPost(body) {
+    body.token = lsGet(CLIENTSTORE);
+    return fetch(asiUrl(), {method: 'POST', headers: {'Content-Type': 'application/json', 'apikey': CONFIG.supabase.key}, body: JSON.stringify(body), credentials: 'omit', cache: 'no-store'});
+  }
+  function asiErrMsg(status, j) {
+    if (j && j.error) return j.error;
+    return status === 401 || status === 403 ? 'Tu acceso no está activo. Vuelve a entrar en la app.' : 'El asistente no está disponible ahora. Prueba de nuevo en un momento.';
+  }
+  // Respuestas de ejemplo para la demo pública y la vista de prueba del coach (no llaman a ningún servidor).
+  function asiDemo(q) {
+    var s = q.toLowerCase(), d = state.d, t = MN.buildPlan(d, state.week).t;
+    if (/cen|tarde|cocinar/.test(s)) return 'Para una noche así, tira de tu plan B: una tortilla de 2 huevos con verdura congelada salteada y una tostada. En 10 minutos lo tienes y sigues dentro de tus ' + n0(t.kcal) + ' kcal.\n\n- Mañana, si puedes, deja 2 cenas hechas en tanda.\n\n(Respuesta de ejemplo de la demo.)';
+    if (/arroz|pasta|cambiar|cambio/.test(s)) return 'Sí. Arroz y pasta son la misma pieza del plato: carbohidrato. Cambia uno por otro con los mismos gramos en crudo y la comida sigue cumpliendo. En Menú tienes **Ver combinaciones** con más opciones equivalentes.\n\n(Respuesta de ejemplo de la demo.)';
+    if (/dulce|antojo|ansiedad|picar/.test(s)) return 'Bebe un vaso de agua y espera 10 minutos: muchos antojos se pasan. Si sigue, tómate un yogur natural con canela o una pieza de fruta. Y recuerda que el fin de semana tienes tu comida libre casera.\n\n(Respuesta de ejemplo de la demo.)';
+    return 'Vas en la semana ' + progWeek() + ' de 12. Esta semana llevas ' + weekStats(progWeek()).s + ' días de menú cumplido: el objetivo es 5 de 7. Elige hoy una comida fácil de cumplir y márcala al terminar.\n\n(Respuesta de ejemplo de la demo.)';
+  }
+  function asiSend(txt) {
+    var a = asiLoad(); txt = String(txt || '').trim().slice(0, 1000);
+    if (!txt || a.busy) return;
+    a.err = ''; a.m.push({r: 'u', t: txt}); a.busy = true; asiSave(); render();
+    var log = $('asiLog'), bub = document.createElement('div'), got = '';
+    bub.className = 'asi-msg bot typing'; bub.textContent = 'Escribiendo…'; if (log) { var em = log.querySelector('.asi-empty'); if (em) em.remove(); log.appendChild(bub); } asiScroll();
+    var show = function () { bub.classList.remove('typing'); bub.textContent = got; asiScroll(); };
+    var done = function (err) {
+      a.busy = false;
+      if (got.trim()) a.m.push({r: 'a', t: got.trim()});
+      else { a.m.pop(); a.err = err || 'No he podido responder ahora. Prueba de nuevo en un momento.'; }
+      asiSave(); render(); asiScroll();
+      if (!got.trim() && $('asiIn')) $('asiIn').value = txt;
+    };
+    if (!asiLive()) {
+      var demo = asiDemo(txt), i = 0;
+      var tick = function () { i += 7; got = demo.slice(0, i); show(); if (i < demo.length) setTimeout(tick, 18); else done(); };
+      setTimeout(tick, 500); return;
+    }
+    asiPost({modo: 'chat', ficha: asiFicha(MN.buildPlan(state.d, state.week), progWeek()), mensajes: a.m.slice(-12)}).then(function (r) {
+      if (!r.ok) {
+        if (r.status === 429) a.left = 0;
+        return r.json().catch(function () { return {}; }).then(function (j) { done(asiErrMsg(r.status, j)); });
+      }
+      var q = r.headers.get('x-quedan'); if (q != null && q !== '') a.left = +q;
+      if (!r.body || !r.body.getReader) return r.text().then(function (x) { got = x; done(); });
+      var rd = r.body.getReader(), dec8 = new TextDecoder();
+      var pump = function () {
+        return rd.read().then(function (p) {
+          if (p.done) { got += dec8.decode(); done(); return; }
+          got += dec8.decode(p.value, {stream: true}); show(); return pump();
+        });
+      };
+      return pump();
+    }).catch(function () { done(got ? '' : 'Sin conexión. Revisa tu internet y prueba de nuevo.'); });
+  }
+  /* ---------- Revisión semanal: el check-in del domingo va al asistente en lugar de por WhatsApp ---------- */
+  function revDemo(r) {
+    var c = prog.ci[r];
+    return {logro: 'Has hecho tu check-in y llevas ' + c.s + ' días de menú cumplido: eso ya es constancia.', lectura: 'Con una sola semana todavía no hay tendencia. La veremos a partir de la tercera.',
+      ajustes: ['Deja 3 comidas hechas el domingo para los días con menos tiempo.', 'Bebe un vaso de agua antes de picar entre horas.'], alerta: '', mensaje: 'Vas bien. Esta semana, un poco mejor que la anterior: con eso basta. (Revisión de ejemplo de la demo.)'};
+  }
+  function revText(r, v) {
+    return '**Revisión de tu semana ' + r + '**\n\n' + v.logro + '\n\n' + v.lectura + (v.ajustes && v.ajustes.length ? '\n\n' + v.ajustes.map(function (x) { return '- ' + x; }).join('\n') : '') +
+      (v.alerta ? '\n\n**Importante:** ' + v.alerta : '') + '\n\n' + v.mensaje;
+  }
+  function ciRevise(r) {
+    var c = prog.ci[r]; if (!c || state.revBusy) return;
+    state.revBusy = r; state.revErr = ''; render();
+    var finish = function (v, err) {
+      state.revBusy = 0;
+      if (v && typeof v === 'object') {
+        var clean = function (s, n) { return String(s || '').slice(0, n); };
+        c.rev = {logro: clean(v.logro, 400), lectura: clean(v.lectura, 500), ajustes: (Array.isArray(v.ajustes) ? v.ajustes : []).slice(0, 3).map(function (x) { return clean(x, 300); }), alerta: clean(v.alerta, 400), mensaje: clean(v.mensaje, 600)};
+        c.sent = 1; saveProg();
+        var a = asiLoad(); a.m.push({r: 'a', t: revText(r, c.rev)}); asiSave();
+      } else state.revErr = err || 'No he podido preparar tu revisión. Prueba de nuevo en un momento.';
+      render();
+    };
+    if (!asiLive()) { setTimeout(function () { finish(revDemo(r)); }, 900); return; }
+    asiPost({modo: 'revision', ficha: asiFicha(MN.buildPlan(state.d, state.week), progWeek()), checkin: ciText(r)}).then(function (x) {
+      return x.json().catch(function () { return {}; }).then(function (j) { finish(x.ok && j.revision ? j.revision : null, x.ok ? (j.aviso || '') : asiErrMsg(x.status, j)); });
+    }).catch(function () { finish(null, 'Sin conexión. Revisa tu internet y prueba de nuevo.'); });
+  }
+  // Botón para enviar el check-in: al asistente si está activo; si no, por WhatsApp como antes.
+  function ciSendBtn(r, small) {
+    if (!asiOn()) return ciSendLink(r, small);
+    if (state.revBusy === r) return '<button class="btn ' + (small ? 'small' : '') + '" disabled>Preparando tu revisión…</button>';
+    if (!asiLoad().ok) return '<button class="btn primary' + (small ? ' small' : '') + '" data-ctab="asistente">Activa tu asistente para recibir tu revisión</button>';
+    return '<button class="btn primary' + (small ? ' small' : '') + '" data-cirev="' + r + '">Recibir mi revisión</button>';
+  }
+  function revCard(wk) {
+    var r = wk - 1, c = prog.ci[r];
+    if (!asiOn() || !c || !c.rev) return '';
+    var v = c.rev;
+    return '<article class="panel card wide rev-card"><h3 class="card-t">Tu revisión de la semana ' + r + '</h3>' +
+      '<p><b>' + esc(v.logro) + '</b></p><p class="meta">' + esc(v.lectura) + '</p>' +
+      (v.ajustes.length ? '<div class="card-k">Para esta semana</div><ul class="rev-list">' + v.ajustes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (v.alerta ? '<div class="note warn">' + esc(v.alerta) + '</div>' : '') + '<p>' + esc(v.mensaje) + '</p>' +
+      '<button class="btn small" data-ctab="asistente">Preguntar a mi asistente</button></article>';
+  }
+
+  /* ---------- Informe de progreso en PDF (semanas 4, 8 y 12) ----------
+     Se monta en este móvil con los registros de la persona y se guarda como PDF con la opción de imprimir del navegador. */
+  var INFORME_SEMANAS = [4, 8, 12];
+  function informeSemana(wk) { var s = 0; INFORME_SEMANAS.forEach(function (x) { if (wk >= x) s = x; }); return s; }
+  function informeCard(wk, onToday) {
+    var s = informeSemana(wk); prog.inf = prog.inf || {};
+    if (onToday) {
+      if (INFORME_SEMANAS.indexOf(wk) < 0 || prog.inf[wk]) return '';
+      return '<article class="panel card wide ci-due"><h3 class="card-t">Ya tienes tu informe de progreso</h3><p class="meta">Tus semanas 1 a ' + wk + ' en una página: peso, cintura, constancia y cómo te has sentido. Guárdalo en PDF para ver tu avance.</p>' +
+        '<button class="btn primary" data-informe="' + wk + '">Descargar mi informe en PDF</button></article>';
+    }
+    return '<article class="panel card wide"><div class="card-k">Tu informe de progreso</div>' + (s ?
+      '<p class="meta">Un resumen fácil de leer de tus semanas 1 a ' + Math.max(s, Math.min(wk, PROGRAM.weeks)) + ': peso, cintura, constancia y cómo te has sentido. Se crea en tu móvil y lo guardas en PDF.</p><button class="btn primary small" data-informe="' + wk + '">Descargar mi informe en PDF</button>' :
+      '<p class="meta">Tu primer informe en PDF llega en la semana 4. Después, en la 8 y al terminar, en la 12.</p>') + '</article>';
+  }
+  function informeHtml(plan, wk) {
+    var d = state.d, ws = weights(), last = ws.length ? ws[ws.length - 1].kg : d.peso, diff = Math.round((last - d.peso) * 10) / 10;
+    var wks = Object.keys(prog.waist).map(Number).sort(function (a, b) { return a - b; }), w0 = wks.length ? prog.waist[wks[0]] : null, w1 = wks.length ? prog.waist[wks[wks.length - 1]] : null;
+    var cis = Object.keys(prog.ci).map(Number).sort(function (a, b) { return a - b; });
+    var days = Object.keys(prog.done).filter(function (k) { return prog.done[k] === 1; }).length, trains = Object.keys(prog.train || {}).filter(function (k) { return prog.train[k]; }).length;
+    var lessons = Object.keys(prog.lessons).filter(function (k) { return prog.lessons[k].read; }).length, avg = adherenceAvg(wk);
+    var best = cis.reduce(function (b, r) { return !b || (prog.ci[r].adh || 0) > (prog.ci[b].adh || 0) ? r : b; }, 0);
+    var lastRev = cis.slice().reverse().map(function (r) { return prog.ci[r].rev; }).filter(Boolean)[0];
+    var sg = function (x, u) { return (x > 0 ? '+' : x < 0 ? '−' : '') + dec(Math.abs(Math.round(x * 10) / 10)) + ' ' + u; };
+    var kpi = function (k, v, s) { return '<div class="inf-kpi"><span>' + k + '</span><b>' + v + '</b><small>' + s + '</small></div>'; };
+    var good = [];
+    if (w0 != null && w1 != null && w1 < w0) good.push('Tu cintura ha bajado ' + dec(Math.round((w0 - w1) * 10) / 10) + ' cm: es la mejor señal de que pierdes grasa.');
+    if (avg >= 70) good.push('Tu constancia media es del ' + avg + ' %: estás por encima del 70 %, el ritmo que hace avanzar.');
+    if (best) good.push('Tu mejor semana fue la ' + best + ', con un ' + (prog.ci[best].adh || 0) + ' % de constancia.');
+    if (streak() >= 5) good.push('Llevas una racha de ' + streak() + ' días seguidos cumpliendo.');
+    if (!good.length) good.push('Has empezado y sigues registrando tu semana: es el primer paso para ver tendencias.');
+    return '<div class="informe"><header class="inf-head"><div><div class="inf-brand">MetaNutrición</div><h1>Tu informe de progreso</h1>' +
+      '<p>' + esc(d.nombre) + ' · semanas 1 a ' + wk + ' de ' + PROGRAM.weeks + ' · ' + MN.GOAL_NAME[d.objetivo] + ' · ' + fmtDate(todayISO()) + '</p></div></header>' +
+      '<section class="inf-kpis">' +
+      kpi('Peso', fmtKg(last), ws.length ? sg(diff, 'kg') + ' desde el inicio (' + fmtKg(d.peso) + ')' : 'Sin pesajes todavía') +
+      kpi('Cintura', w1 != null ? dec(w1) + ' cm' : '—', w0 != null && wks.length > 1 ? sg(w1 - w0, 'cm') + ' desde la semana ' + wks[0] : 'Mídela cada domingo') +
+      kpi('Constancia media', avg + ' %', 'Objetivo: 70 % o más') +
+      kpi('Días de menú cumplido', String(days), trains + ' entrenos · ' + lessons + ' lecciones') + '</section>' +
+      '<section class="inf-sec"><h2>Tu peso semana a semana</h2>' + weightChart(ws) + '</section>' +
+      '<section class="inf-sec"><h2>Lo que va bien</h2><ul>' + good.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></section>' +
+      (cis.length ? '<section class="inf-sec"><h2>Tus check-ins</h2><table class="inf-tab"><thead><tr><th>Semana</th><th>Peso</th><th>Cintura</th><th>Constancia</th><th>Hambre</th><th>Energía</th><th>Sueño</th><th>Estrés</th></tr></thead><tbody>' +
+        cis.map(function (r) { var c = prog.ci[r]; return '<tr><td>' + r + '</td><td>' + (c.kg ? dec(c.kg) + ' kg' : '—') + '</td><td>' + (c.cm ? dec(c.cm) + ' cm' : '—') + '</td><td>' + (c.adh || 0) + ' %</td><td>' + scaleLab(c, 'ha') + '</td><td>' + scaleLab(c, 'en') + '</td><td>' + scaleLab(c, 'su') + '</td><td>' + scaleLab(c, 'es') + '</td></tr>'; }).join('') +
+        '</tbody></table></section>' : '') +
+      (lastRev && lastRev.ajustes.length ? '<section class="inf-sec"><h2>Tus próximos pasos</h2><ul>' + lastRev.ajustes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' : '') +
+      '<footer class="inf-foot">Informe orientativo creado en tu móvil con tus propios registros. No es un informe médico. MetaNutrición · app.metanutricion.es</footer></div>';
+  }
+  function informePrint(wk) {
+    var plan = MN.buildPlan(state.d, state.week);
+    prog.inf = prog.inf || {}; if (INFORME_SEMANAS.indexOf(wk) >= 0) { prog.inf[wk] = todayISO(); saveProg(); }
+    $('printArea').innerHTML = informeHtml(plan, wk);
+    document.body.classList.add('print-informe');
+    window.print();
+  }
+  window.addEventListener('afterprint', function () { if (document.body.classList.contains('print-informe')) { document.body.classList.remove('print-informe'); render(); } });
 
   /* ---------- Coach: panel de seguimiento con los check-ins (códigos MN2) ---------- */
   // Se guarda solo en el dispositivo del coach. Nada sale a ningún servidor.
@@ -3665,7 +3961,7 @@ if (typeof module !== 'undefined') module.exports = MN;
     var list = ids.map(function (id) { return {id: id, c: db[id], s: segStatus(db[id])}; }).sort(function (a, b) { return order[a.s.st[0]] - order[b.s.st[0]]; });
     var cnt = function (k) { return list.filter(function (x) { return x.s.st[0] === k; }).length; }, vcs = list.filter(function (x) { return x.s.vc && x.s.st[0] !== 'fin'; }).length;
     var h = '<div class="panel data-tools"><div class="wk-kpis"><div><b>' + cnt('resp') + '</b><span class="meta">por responder</span></div><div><b>' + (cnt('pend') + cnt('bad')) + '</b><span class="meta">sin reporte</span></div>' +
-      '<div><b>' + vcs + '</b><span class="meta">videollamadas este mes</span></div><div><b>' + cnt('fin') + '</b><span class="meta">terminan</span></div></div>' +
+      (((CONFIG.videollamada || {}).semanas || []).length ? '<div><b>' + vcs + '</b><span class="meta">videollamadas este mes</span></div>' : '') + '<div><b>' + cnt('fin') + '</b><span class="meta">terminan</span></div></div>' +
       '<p class="meta" style="margin:0">Pega los reportes de WhatsApp en Check-ins y aquí verás qué hacer. Solo aparecen quienes te han enviado al menos un reporte; los pagos nuevos los ves en Stripe.</p></div>';
     if (!list.length) return h + '<div class="panel data-tools"><p class="meta" style="margin:0">Aún no hay reportes. El primero llega el domingo de la primera semana de cada cliente.</p><button class="btn primary small" data-tab="seguimiento">Pegar reportes</button></div>';
     return h + '<div class="wk-list">' + list.map(function (x) {
@@ -3797,6 +4093,16 @@ if (typeof module !== 'undefined') module.exports = MN;
       state.mode = 'dx'; state.client = null; state.d = null; prog = null; state.dx = null; render(); window.scrollTo(0, 0); return;
     }
     if (b.id === 'ciOpen') { state.ci = true; state.ciErr = ''; render(); window.scrollTo(0, 0); return; }
+    if (b.id === 'asiStart') {
+      var a0 = asiLoad();
+      if (!$('asiConsent') || !$('asiConsent').checked) { a0.err = 'Marca la casilla de consentimiento para activar tu asistente.'; render(); return; }
+      a0.ok = todayISO(); a0.err = ''; asiSave(); render(); window.scrollTo(0, 0); return;
+    }
+    if (b.id === 'asiSend') { asiSend(($('asiIn') || {}).value); return; }
+    if (b.dataset.asisug != null) { asiSend(ASI_SUG[+b.dataset.asisug]); return; }
+    if (b.id === 'asiOff') { var a1 = asiLoad(); a1.ok = ''; a1.m = []; a1.err = ''; asiSave(); render(); window.scrollTo(0, 0); return; }
+    if (b.dataset.cirev != null) { ciRevise(+b.dataset.cirev); return; }
+    if (b.dataset.informe != null) { informePrint(+b.dataset.informe); return; }
     if (b.id === 'ciBack') { ciRead(); state.ci = false; render(); return; }
     if (b.dataset.ci) { ciRead(); var kv = b.dataset.ci.split(':'); state.ciDraft[kv[0]] = kv[0] === 'di' ? kv[1] : +kv[1]; state.ciErr = ''; render(); return; }
     if (b.id === 'ciSave') { ciSave(progWeek()); return; }
